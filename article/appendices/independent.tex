@@ -2,11 +2,11 @@
 
 Here we prove the $2d+2$ formula for $d\ge5$ directly by removing
 vertices of largest current degree. We use only the spectral and
-geometric arguments of Section~\ref{sec:tools} and the cap
+geometric arguments of Section~\ref*{sec:tools} and the cap
 calculation.
 
 When $H[Y]$ has a supercritical component, a useful consequence
-of Lemma~\ref{lem:spectrum} is
+of Lemma~\ref*{lem:spectrum} is
 \begin{equation}\label{eq:profile}
  \sum_{p\in Y}u_p(|z-p|^2-1)=0
  \quad\text{for every }z\in\R^d,\quad
@@ -47,10 +47,10 @@ For $d\ge5$, any $2d+2$ separated points with $e(X)\le3d$
 contain a copy of $V_d$.
 \end{proposition}
 \begin{proof}
-Suppose otherwise. In \eqref{eq:delete} we have $s\le d-1$,
+Suppose otherwise. In \textup{(\ref*{eq:delete})} we have $s\le d-1$,
 since $s=d$ would leave $d+2$ mutually touching points.
-Thus $|T|\ge d+3$. By Lemmas~\ref{lem:spectrum}
-and~\ref{lem:sphere} there is a supercritical component $B$ in
+Thus $|T|\ge d+3$. By Lemmas~\ref*{lem:spectrum}
+and~\ref*{lem:sphere} there is a supercritical component $B$ in
 $H[T]$, and $s=d-1$ or $d-2$.
 
 If $s=d-1$, then $e(T)\le3$. Besides its top eigenvalue,
@@ -59,7 +59,7 @@ vertices and a triangle each have just one positive eigenvalue
 on a nontrivial connected component. For the triangle this follows
 from its positive determinant and zero trace. Hence $B=P_4$.
 All deletions have degree three, so pairs of adjacent vertices
-in $H$ have degree sum at most $6\le d+1$. By \eqref{eq:weight}
+in $H$ have degree sum at most $6\le d+1$. By \textup{(\ref*{eq:weight})}
 all weights are at most one, contradicting Lemma~\ref{lem:paths}.
 
 If $s=d-2$, there are at most six edges left, and eigenvalue
@@ -68,10 +68,10 @@ of length at least five, since $C_4$ has at most two positive
 eigenvalues. A $C_5$ would touch all $d-1$ remaining points.
 These are affinely independent since their components are
 subcritical, so $I-N$ on them is positive definite and
-\eqref{eq:form} applies. Lemma~\ref{lem:geometry} excludes this.
+\textup{(\ref*{eq:form})} applies. Lemma~\ref*{lem:geometry} excludes this.
 We are left with $C_6$ and $d-2$ isolated vertices $A$.
 Again all deletions have degree three, and
-Lemmas~\ref{lem:geometry} and~\ref{lem:paths} force every cycle
+Lemmas~\ref*{lem:geometry} and~\ref{lem:paths} force every cycle
 weight to be one.
 
 The Gram matrix of the six points about their centroid is
@@ -109,6 +109,6 @@ two noncontacts and can have at most one more. This allows only six.
 \end{proof}
 
 Consequently any set with $2d^2+1$ or more contacts contains $V_d$.
-By \eqref{eq:cap} both additional points must be caps, and they must
+By \textup{(\ref*{eq:cap})} both additional points must be caps, and they must
 touch. This gives at most $2d^2+1$, attained precisely when $M_d$
 is integral. Otherwise opposite caps attain the upper bound $2d^2$.

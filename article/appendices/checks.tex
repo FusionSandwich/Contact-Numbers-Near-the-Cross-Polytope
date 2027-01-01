@@ -4,23 +4,23 @@ For the ten-ball upper bound run \texttt{ten.py} with Strachan's
 nine-point value as input. The remaining Python files check
 Section~\ref{sec:ninesingular} (\texttt{rigid.py}, \texttt{cert3.py}),
 Corollary~\ref{cor:fiveconstant} (\texttt{audit.py}) and the tables
-and constructions of Sections~\ref{sec:twentyeight} and
-\ref{sec:eighteenseven} (\texttt{tables.py}). Use Python 3.12
+and constructions of Sections~\ref*{sec:twentyeight} and
+\ref*{sec:eighteenseven} (\texttt{tables.py}). Use Python 3.12
 with assertions enabled. The ten-point exclusion has also been
 independently reimplemented and completely replayed in JavaScript
 (\texttt{proofs/release-audit/verify\_v6\_low\_dimensions.mjs});
 it rejects all 9,198 completed adjacency arrays using the circle
 and graph tests alone, with a separate exact lower witness.
 
-The earlier program \texttt{checks/run\_checks.py} checks the rotation parameters of Lemma~\ref{lem:prism}
-and the 36 pairs of candidates in Section~\ref{sec:circle}.
+The earlier program \texttt{checks/run\_checks.py} checks the rotation parameters of Lemma~\ref*{lem:prism}
+and the 36 pairs of candidates in Section~\ref*{sec:circle}.
 It verifies the repeated path coordinates and the hybrid conditions
 in dimensions five and six, the distances of $\Exc$, the touching
 caps in dimension eight, and the six-cycle Gram spectrum in
-Appendix~\ref{app:independent}. It also tests the mirror substitutions
-of Appendix~\ref{app:previous} on rational examples.
+Section~\ref{app:independent}. It also tests the mirror substitutions
+of Appendix~\ref*{app:previous} on rational examples.
 
-For a separate check on Section~\ref{sec:rigidity}, form one row
+For a separate check on Section~\ref*{sec:rigidity}, form one row
 per contact $i<j$ in lexicographic order. Place $x_i-x_j$ in the
 five columns of $i$, its negative in the five columns of $j$, and
 zeros elsewhere. For the five completions multiply the coordinates
@@ -29,8 +29,8 @@ axis order with positive vertex before negative, followed by the
 two added points. For two caps use the all-positive word and
 negate its initial $h$ signs for the second cap. In the hybrid
 negate just the initial sign of the cap and use
-\eqref{eq:hybrid-sol} for the other point. For $\Exc$ multiply
-\eqref{eq:exception} by $10\sqrt2$ and use the three pairs, $P,Q$,
+\textup{(\ref*{eq:hybrid-sol})} for the other point. For $\Exc$ multiply
+\textup{(\ref*{eq:exception})} by $10\sqrt2$ and use the three pairs, $P,Q$,
 then the words $+++,+--,-+-,--+$ in that order.
 
 Determine contacts in exact arithmetic before reducing modulo 101.
@@ -54,7 +54,7 @@ matching upper bound.
 
 
 The optional JavaScript checker for
-Sections~\ref{sec:three_constructions}--\ref{sec:three_trees}
+Sections~\ref*{sec:three_constructions}--\ref*{sec:three_trees}
 checks the coordinates, the $495$ eight-subset systems in
 dimension five, two subset counts and the deletion table.
 It also tests planted invalid inputs.

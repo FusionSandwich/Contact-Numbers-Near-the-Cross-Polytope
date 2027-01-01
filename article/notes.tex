@@ -1,0 +1,80 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{paperTT}{}
+\DeclareFontShape{TU}{paperTT}{m}{n}{<-> \UnicodeFontFile{lmmono10-regular}{}}{}
+\renewcommand{\ttdefault}{paperTT}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Contact numbers near the cross-polytope - Technical companion},
+  pdfauthor={Joshua Smandych}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{3}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Exc}{\mathcal E}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\ind}{\varepsilon_d}
+
+\title[Contact numbers near the cross-polytope]{Contact numbers near the cross-polytope\\Technical companion}
+\author{Joshua Smandych}
+\date{1 January 2027}
+\renewcommand{\thesection}{S\arabic{section}}
+\makeatletter
+\input{main-numbers}
+\makeatother
+\begin{document}
+\raggedbottom
+\maketitle
+This companion uses the notation of the main paper. Numbers prefixed
+by S refer to this document. Unprefixed section, theorem and equation
+numbers refer to the main paper. We first give explicit recovery
+estimates and determine their dependence on dimension. The last two
+sections give an alternative proof for two additions and describe
+the exact checks in the proof archive.
+\input{sections/quant}
+\input{sections/onset}
+\input{sections/d4_bounds}
+\input{sections/five_constant}
+\input{sections/poly}
+\input{sections/sharp}
+\input{sections/singular}
+\input{appendices/independent}
+\input{appendices/checks}
+\section*{Declarations}
+\paragraph{Author contributions and use of AI.}
+Joshua Smandych selected the problems and directed the investigation.
+AI systems, including OpenAI Codex, contributed mathematical arguments,
+searched for counterexamples, wrote and tested verification programs and
+Lean code, and helped draft and revise the text. AI-assisted reviews
+are part of this process. Responsibility for the manuscript rests with
+the author. The finite proofs use exact computations. A separate Lean argument proves the contact counts for
+\(1\le k\le4\). The main paper describes its scope.
+\paragraph{Data and code availability.}
+The \href{https://github.com/FusionSandwich/Contact-Numbers-Near-the-Cross-Polytope}{repository}
+provides the proof archive and Lean projects. The final section of this
+companion gives the verification details.
+
+\section*{Rights and license}
+\copyright\ 2026 Joshua Smandych, solely as to the author's original material and rights he holds. The author elects the MIT + NO CLAUDE License (MITNC-1.0; not standard MIT), subject to its full text supplied with the source. This does not alter rights or licenses of third-party material.
+
+
+\renewcommand{\bibliofont}{\small\raggedright}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

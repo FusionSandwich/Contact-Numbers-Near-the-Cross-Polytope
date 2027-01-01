@@ -14,7 +14,7 @@ point by at most $40d^{3/2}\delta$ suffices.
 \end{theorem}
 
 \begin{proof}
-Use the deletion potential of Section~\ref{sec:fouradd}. Let $M_{xy}=1-|x-y|^2$ and $A$ be $M$ with off-diagonal short entries set to zero. Let $H$ be its off-diagonal support, with $k$ edges, where $k\le3d+1$ for $j=2$ and $k\le4d+2\le5d-8$ for $j=3$. On every restriction
+Use the deletion potential of Section~\ref*{sec:fouradd}. Let $M_{xy}=1-|x-y|^2$ and $A$ be $M$ with off-diagonal short entries set to zero. Let $H$ be its off-diagonal support, with $k$ edges, where $k\le3d+1$ for $j=2$ and $k\le4d+2\le5d-8$ for $j=3$. On every restriction
 \[
  \|A-M\|\le n\delta,\quad \operatorname{rank}M\le d+2,\quad
  z^TMz=2|\textstyle\sum z_x x|^2\quad(\textstyle\sum z_x=0).
@@ -25,7 +25,7 @@ Norms are Euclidean or induced operator norms. Assume diameter at most $n^4$. In
 
 Write $t=\delta^{1/1000}$, so $n\le t^{-1/1000}$. A restriction is bad if $\lambda_{\min}(A)<-t$. In a bad set every component except the bad one has minimum eigenvalue at least $t/(2n)$. Normalize nonnegative bottom eigenvectors on distinct components to sum one. The first has energy below $-t/n$, while a second of eigenvalue below $t/(2n)$ has energy at most $t/(2n)$. Subtraction contradicts the error bound on the sum-zero space.
 
-Use pruning and deletion as in Section~\ref{sec:three_deletion} with badness in place of negativity. Every outside component of the pruned block has the stated positive lower bound, since it acquired the bound at some pruning or initialization. Restriction preserves it. The new issue for the potential is excluding a persistent edge or cycle when $s\le d+j-5$ vertices have been deleted.
+Use pruning and deletion as in Section~\ref*{sec:three_deletion} with badness in place of negativity. Every outside component of the pruned block has the stated positive lower bound, since it acquired the bound at some pruning or initialization. Restriction preserves it. The new issue for the potential is excluding a persistent edge or cycle when $s\le d+j-5$ vertices have been deleted.
 
 \paragraph{The cycle estimate.}
 
@@ -90,7 +90,7 @@ Since $u_i(Du)_i\le f_i\cdot(DF_0)_i$ by the off-diagonal signs, the first term 
 
 Restore every omitted point with no edge of $H$ to at least one of these groups. A restored point $x$ satisfies $|(Ma)_x|\le\delta$ for the corresponding probability vector. Since $2a^TGa=a^TM_Za+2a^Tb\le 2n^{20}\epsilon$, its barycentre differs from $o$ by at most $n^{10}\sqrt\epsilon$. The Gram expansion in the exterior row gives $|b_x|\le n^{16}\sqrt\epsilon$. Thus on the enlarged set $M\succeq-n^{20}\sqrt\epsilon I$.
 
-Let $i$ be the new number omitted. Each such point has an edge to every group. We still have $k\ge(i+1)q$ and $k\ge(i-1)q+d+j-1$ with the \emph{old} $q=d+j-p$. Indeed the groups are connected and an independent set of $H$ has size at most $d+1$ by testing $A=I$ on a sum-zero affine dependence and using $n\delta<1$. If $p>j$ then $i<p$. For $j=3$ this follows as in Proposition~\ref{prop:threebudget}. For $j=2$, at $p=3$ the first bound would require $4(d-1)$ edges, and for $4\le p\le d-2$ the second at $i=p$ gives at least $4d-5$ by concavity. For $j=2$ we have $i\le1+2d/(d+2-p)$, so after one round $p\le1+d/2$ and after two $p\le5$, unless already at most two. For $j=3$ we have
+Let $i$ be the new number omitted. Each such point has an edge to every group. We still have $k\ge(i+1)q$ and $k\ge(i-1)q+d+j-1$ with the \emph{old} $q=d+j-p$. Indeed the groups are connected and an independent set of $H$ has size at most $d+1$ by testing $A=I$ on a sum-zero affine dependence and using $n\delta<1$. If $p>j$ then $i<p$. For $j=3$ this follows as in Proposition~\ref*{prop:threebudget}. For $j=2$, at $p=3$ the first bound would require $4(d-1)$ edges, and for $4\le p\le d-2$ the second at $i=p$ gives at least $4d-5$ by concavity. For $j=2$ we have $i\le1+2d/(d+2-p)$, so after one round $p\le1+d/2$ and after two $p\le5$, unless already at most two. For $j=3$ we have
 \[
  i\le1+(4d-10)/(d+3-p).
 \]
@@ -108,7 +108,7 @@ If an outsider has $d$ short pole pairs, its distance to the corresponding cap i
 
 Put $F=f_d(n)$ and recall that there are at least $F$ short pairs. The core supplies at most $2d(d-1)$ and $b$ noncaps among the outsiders cost at least $b+\binom{j-b}2$ short pairs from $jd+\binom j2$ in the nonintegral case, where a noncap has fewer than $d$ short pole pairs. The minimum loss is $j-1$. Thus every cross pair of the core is short and we have exactly $F$. In the integral case all outsiders round to caps. Otherwise $b=0$ or $1$ for $j=2$, and $b=1$ or $2$ for $j=3$. Each noncap is short to $d-1$ poles and every other outsider. The graph is connected.
 
-For each noncap use one adjacent cap to normalize signs as in \eqref{j3:hybrid}. Write $x=(u,x_2,\ldots,x_d)$ with $|x_i-a|\le\eta$ for $i>1$, and let the rounded cap have first sign positive and $h$ other negative signs. With $r=\sqrt{d+1}$ and $L=d+1-r-2h$, we have
+For each noncap use one adjacent cap to normalize signs as in \textup{(\ref*{j3:hybrid})}. Write $x=(u,x_2,\ldots,x_d)$ with $|x_i-a|\le\eta$ for $i>1$, and let the rounded cap have first sign positive and $h$ other negative signs. With $r=\sqrt{d+1}$ and $L=d+1-r-2h$, we have
 \[
  |u-1+(L-1)a|\le n^9\eta,\qquad
  |u^2+(d-1)a^2-1-2a|\le20n\eta .
@@ -122,7 +122,7 @@ Hence $a_*>0$ and $x$ is within $n^{17}\eta$ of $(u_*,a_*,\ldots,a_*)$. This rou
 
 For the arithmetic estimate, every rounded point including a pole admits a common coordinate denominator in $\mathbb Z[r]$ (one per point). Use $1$, $r-1$, or $d-1+(L-1)^2$ respectively. All numerators and denominators have absolute value at most $n^4$ at both $r$ and $-r$, directly from $0\le h\le d-1$. For a pair clear the squared product of denominators from the squared distance minus two. The resulting element of $\mathbb Z[r]$ has magnitude at most $n^{19}$ at both signs. If nonzero it has magnitude at least $n^{-19}$ by the integral norm for irrational $r$, or by integrality for integer $r$. The actual denominator has magnitude at most $n^{16}$. This proves the claimed gap.
 
-The rounding errors change each relevant squared distance by less than $n^{-50}/2$, so the rounded set is separated and preserves all short pairs. No additional pair can touch by the exact theorem. For $j=3$ this also excludes the one-cap case by Lemma~\ref{lem:companions}. Labelled uniqueness follows from exact core recognition, the signed pole contacts specifying each cap, and the single solution for each remaining outsider using one cap and its $d-1$ poles.
+The rounding errors change each relevant squared distance by less than $n^{-50}/2$, so the rounded set is separated and preserves all short pairs. No additional pair can touch by the exact theorem. For $j=3$ this also excludes the one-cap case by Lemma~\ref*{lem:companions}. Labelled uniqueness follows from exact core recognition, the signed pole contacts specifying each cap, and the single solution for each remaining outsider using one cap and its $d-1$ poles.
 
 Return to unit lengths. The rounding estimates with
 $\rho=2\delta^{1/10^{11}}$ put the total displacement after

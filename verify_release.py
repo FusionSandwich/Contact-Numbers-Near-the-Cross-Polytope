@@ -73,13 +73,19 @@ def recorded_build():
 
 def main():
     records = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-    expected = {"Paper-A.pdf", "Supplement.pdf", "Article-source.zip", "Proofs-and-checks.zip"}
+    expected = {"Paper-A.pdf", "Technical-companion.pdf", "Supplement.pdf", "Article-source.zip", "Proofs-and-checks.zip"}
     for row in records:
         value, name = row.split("  ")
         expected.remove(name)
         require(digest((ROOT / name).read_bytes()) == value, name)
     require(not expected, "Incomplete checksums")
-    for k, b in archive("Article-source.zip").items():
+    article = archive("Article-source.zip")
+    required = {"main.tex", "notes.tex", "main-numbers.tex", "check_numbers.py", "supplement.tex"}
+    require(required <= article.keys(), "Missing article or companion source")
+    with zipfile.ZipFile(ROOT / "Article-source.zip") as z:
+        require(z.read("SHA256.json") == (ROOT / "article/SHA256.json").read_bytes(),
+                "Article inventory differs from checkout")
+    for k, b in article.items():
         require((ROOT / "article" / k).read_bytes() == b, k)
     proof_data()
     recorded_build()

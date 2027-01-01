@@ -1,44 +1,30 @@
 \section{The four-addition contact maximum in every positive dimension}
 \label{sec:v6-four-all}
-Let \(f_d(n)\) denote the maximum number of unordered unit-distance pairs
-in an arbitrary \(n\)-point set in \(\mathbb R^d\) at mutual distances at
-least one. Write \(\eta_d=1\) if \(d+1\) is an odd square and \(0\)
-otherwise.
+We now use the high-dimensional result of Theorem~\ref{th:four}
+and fill the remaining dimensions. As in the introduction, $\ind$
+records whether $d+1$ is an odd square.
 
 \begin{theorem}[Four additions in every positive dimension]\label{th:v6-all-four}
 For positive integer \(d\),
 \[
 f_d(2d+4)=\begin{cases}
 5,14,25,42,64,89,117,150,& d=1,\ldots,8\text{ respectively},\\
-2d^2+2d+2+4\eta_d,&d\ge9.
-\end{cases}\label{eq:v6-all-four}
+2d^2+2d+2+4\ind,&d\ge9.
+\end{cases}
 \]
 \end{theorem}
-The upper bound is unrestricted. Some dimensions use exact finite
-computations as constituent parts of the mathematical proofs. The
-statement concerns contact counts, not a classification of equality
-configurations. The finite computations and their mathematical hypotheses
-are detailed in the supplement. The proof below explains how the
-dimension ranges fit together.
+This theorem gives the maximum over all packings. It leaves the
+classification of maximizers open. Appendix~\ref{app:v6-source-chain}
+identifies the finite proof files for each range.
 
 \subsection{Normalization and lower bounds}
-For \(n=2d+4\), normalize the distance threshold to \(\sqrt 2\).
-The matrix
-\[
- M_{ij}=1-\tfrac12\|x_i-x_j\|^2
- =1-\tfrac12\|x_i\|^2-\tfrac12\|x_j\|^2+x_i\cdot x_j
-\]
-has rank at most \(d+2\), diagonal one and negative off-diagonal
-entries precisely on the noncontact graph. On the coefficient
-hyperplane \(\sum_i z_i=0\), its quadratic form is
-\(\|\sum_i z_i x_i\|^2\), so its negative index is at most one.
-If it has a negative direction, every kernel vector has sum zero.
-The unit-distance normalization used in other proof modules is
-equivalent after replacing each $x_i$ by $x_i/\sqrt2$ and using entries $1-\|x_i/\sqrt2-x_j/\sqrt2\|^2$.
-Every strict improvement on the high-dimensional formula has at
-most \(5d+3-4\eta_d\) noncontacts. The lower witnesses in the
-large-dimensional modules use the signed poles and the cap/companion
-construction; their arithmetic and provenance are retained.
+Return to contact distance $\sqrt2$. By \eqref{j3:rank} the matrix
+$M_{ij}=1-\|x_i-x_j\|^2/2$ has rank at most $d+2$ and at most
+one negative eigenvalue. Its diagonal entries are one and its
+negative entries mark the noncontacts. In the presence of a negative
+direction all kernel vectors have sum zero by Lemma~\ref{lem:spectrum}.
+A strict improvement on $2d^2+2d+2+4\ind$ allows at most
+$5d+3-4\ind$ noncontacts.
 
 For \(d=9,10\), an alternative rational witness is simple. In addition
 to the \(2d\) signed coordinate poles, take four vectors
@@ -52,22 +38,15 @@ two. The count is \(2d(d-1)+4(d-1)+6=2d^2+2d+2\).
 The supplied exact checker tests every distance.
 
 \subsection{Classical and small-dimensional cases}
-Increasingly order a separated set on the line. Only consecutive pairs
-can contact, giving \(f_1(n)=n-1\). Harborth's planar theorem \cite{Harborth} gives
-\(f_2(n)=\lfloor3n-\sqrt{12n-3}\rfloor\); these are classical inputs,
-not claims of novelty. In three dimensions use the exact ten-point
-exclusion from Theorem~\ref{th:ten}, whose 9,198 complete adjacency
-arrays fail before distance propagation. In dimension four the
-corrected finite enumeration \cite{FiniteCompanion} leaves four arrays at the 23-miss
-budget; the axial-reflection and parallel-square-plane contradictions
-exclude them. In particular the obsolete inward-rounded filter is
-not used. The d5 affine-support enumeration has two Petersen-geometry
-survivors, excluded by the incompatible added-point contact; d6 has
-none. The corresponding exact lower witnesses give 42,64,89.
-Dimensions seven and eight use the separate analytical upper proofs
-in Theorems~\ref{th:seven} and~\ref{th:eight}, including the nested deletion, exterior-column
-and weighted-simplex arguments, with attaining counts 117,150.
-These cases must not be extrapolated from the high polynomial.
+Appendix~\ref{app:low} gives the line and plane cases.
+For $d=3$ use Theorem~\ref{th:ten}. In dimensions four through six
+the corrected enumeration \cite{FiniteCompanion} leaves four graphs in
+dimension four, two in dimension five and none in dimension six at
+the respective last improving budgets. Axial reflection and
+the parallel square planes exclude the four graphs in dimension four.
+In dimension five neither Petersen configuration permits the required
+extra contact. The witnesses attain $42,64,89$, respectively.
+Theorems~\ref{th:seven} and~\ref{th:eight} give $117$ and $150$.
 
 \subsection{One joint upper proof in dimensions nine and ten}
 \label{subsec:v6-nine-ten}
@@ -213,11 +192,8 @@ Schur matrix has rank at most one and strictly negative
 off-diagonal entries, so it is \(-uu^\mathsf T\) for positive
 \(u_i\). At any point the four incident magnitudes divided by the corresponding $u_i$ are positive with all pair products one, by uniqueness of the common point. They therefore equal one, as do the three analogous ratios for the spokes. Every point-line incidence magnitude equals \(u_i\);
 the diagonal equations give \(u_i^2=1/2\) on ordinary lines
-and \(1/3\) on special lines. Euclidean rank eleven additionally
-forces \(My=\mathbf1\) to be soluble with
-\(\mathbf1^\mathsf T y=0\), by factoring
-\(M=XBX^\mathsf T\) with rows \((1,x_i^\mathsf T,\|x_i\|^2)\)
-and \((B^{-1})_{11}=0\).
+and \(1/3\) on special lines. The pivot and the nonzero Schur matrix give rank eleven, so
+\eqref{j3:mass} requires $My=\mathbf1$ with $\mathbf1^\mathsf T y=0$.
 Transformed line right-hand sides are \(1+3u_i\) or
 \(1+4u_i\). In \(H_1\), their proportionality to \(u\)
 would imply \(3+\sqrt2=4+\sqrt3\), impossible.
@@ -282,20 +258,6 @@ cover at most 21 large rows. Hence $E\le21/5$ and $\lambda<2$,
 whereas \eqref{eq:concentration} gives $5\le U/E\le f(\lambda)<21/5$.
 All incidence tests here use at most nine original labels.
 The completion step uses Lemma~\ref{lem:companions} and the construction in Section~\ref{sec:fouradd}.
-This exhausts the dimension partition of \eqref{eq:v6-all-four}.
-
-\subsection{Equality, stability and scope}
-The additional exact values do not by themselves extend the
-four-addition stability theorem below \(d=29\).
-Additional equality containment is available at some dimensions;
-lowering that stability cutoff requires checking each equality
-type and recovery hypothesis separately. The new nine--ten and
-eleven--twelve modules settle the value alone, not all equality
-classes. The offset-three formula for \(d\ge6\) is
-\(2d^2+d+1+2\eta_d\), with small-dimensional exceptions
-\(4,12,21,37,57\) for \(d=1,\ldots,5\). Offset one and two,
-general \(2d+k\) and population regimes \(3d+k,4d+k,5d+k\)
-are separate claims, not deductions from the four-addition value.
-The finite problem is distinct from the unrestricted asymptotic
-Erd\H{o}s 1084 question.
-
+Together with Theorem~\ref{th:four}, this completes the proof of
+Theorem~\ref{th:v6-all-four}. The stability conclusion of
+Theorem~\ref{th:dichotomy} still requires $d\ge29$.

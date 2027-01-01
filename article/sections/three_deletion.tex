@@ -1,11 +1,8 @@
 \section{The noncontact deletion argument for two or three outsiders}\label{sec:three_deletion}
 
-In the scaled coordinates, write \(G\) for the noncontact graph \(H\) of Section~\ref{sec:tools}. The matrix \(N\) is exactly the same noncontact matrix as in that section, and the corresponding complementary matrix is \(M=I-N\). For clarity, we record its rank and the facts about components used in the additional deletion argument. Define
-\[
- M_{xy}=1-\tfrac12\norm{x-y}^2,\qquad N=I-M .
-\]
-The entries of \(N\) are nonnegative and positive precisely on the
-edges. We use the same notation on induced subsets. We have
+In the scale of Section~\ref{sec:three_constructions}, write $G$ for
+the noncontact graph and $M=I-N$. Then $M_{xy}=1-\|x-y\|^2/2$.
+On any induced subset,
 \begin{equation}\label{j3:rank}
  \rank M\le d+2,\qquad
  z^TMz=\Big\|\sum_x z_x x\Big\|^2\quad(\one^Tz=0).
@@ -26,9 +23,9 @@ equation specifies their inner products with \(z\), including
 \(M_T z=h\) has \(h^Tz=1\), by the same factorization.
 
 \begin{lemma}\label{j3:components}
-We use the equivalent terms \emph{light}, \emph{critical} and \emph{heavy} for the subcritical, critical and supercritical components. Call a connected induced set light, critical or heavy according as
-the largest eigenvalue of \(N\) on it is less than, equal to or
-greater than one.
+Call a connected induced set \emph{light}, \emph{critical} or
+\emph{heavy} according as its largest $N$-eigenvalue is below,
+equal to or above one.
 \begin{enumerate}
 \item If there is a heavy component, all other components are light.
 A critical component has a one-dimensional \(M\)-kernel generated
@@ -41,65 +38,22 @@ points, there are at least \(l-d\) critical components.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-For a symmetric nonnegative connected matrix, maximizing the
-Rayleigh quotient and taking absolute values gives a nonnegative
-top eigenvector. A zero entry propagates to every neighbour by
-the eigenvector equation, so all entries are positive. Simplicity
-follows by taking a linear combination with a zero entry and
-again using absolute values. This also shows that a proper
-principal part of a critical connected matrix is strictly light,
-by extending trial vectors by zero. Two distinct components with
-top eigenvalues at least one, one strictly larger, would give a
-negative direction of sum zero by combining their top vectors,
-contrary to \eqref{j3:rank}.
-
-Normalize the positive critical vector to have sum one and take
-its weighted barycentre \(o\). The weighted mean squared distance
-from each member to the set is two by the kernel equation.
-For any test point \(y\) that mean is \(\norm{y-o}^2+V\), with
-\(V\) the weighted variance. Averaging once more gives \(V=1\).
-This proves the centre assertion by separation.
-Finally, without a heavy component \(M\) is positive semidefinite.
-There is a nonzero affine dependence when \(l\ge d+2\), hence a
-kernel vector by \eqref{j3:rank}. A critical component therefore exists,
-and all the points are on its sphere. Their Gram matrix about the
-centre is \(M\), of rank at most \(d\). Its nullity is the number
-of critical components.
+Rescaling by $\sqrt2$ leaves $N$ unchanged. Hence the first and
+third assertions follow from Lemma~\ref{lem:spectrum} and
+Perron--Frobenius. By strict Perron--Frobenius monotonicity,
+every proper principal submatrix of $N[C]$ for a connected critical
+set $C$ has spectral radius less than one. For the second, take the positive kernel vector
+$y$ of sum one on the critical set $C$ and put $o=\sum_{x\in C}y_x x$.
+The variance calculation in Lemma~\ref{lem:extract} now gives
+\[
+ \sum_{x\in C}y_x\|z-x\|^2=\|z-o\|^2+1 .
+\]
+The left side is two on $C$ and at least two elsewhere in the
+configuration, with equality outside $C$ precisely for common contacts.
 \end{proof}
 
-Let \(n=2d+j\), \(j=2,3\). There must be a heavy component \(S\),
-since \(2(n-d)>n\). Write \(W=X\setminus S\), \(w=|W|\).
-We record a bound on \(w\) including the small endpoints.
-
-\begin{lemma}\label{j3:width}
-We have \(3w\le2d\), and \(w\le d-3\) for \(d=5,6\).
-\end{lemma}
-\begin{proof}
-For \(w>0\), \(M_W\) is positive definite, so \(W\) is affinely
-independent by \eqref{j3:rank}. All members of \(S\) are at distance
-\(\sqrt2\) from all of \(W\). They lie on a sphere in dimension
-\(D=d-w+1\) around the circumcentre of \(W\) in its affine span,
-by subtracting squared distance equations. The squared radius of
-this sphere is at most \(2-(w-1)/w\), since the variance of \(W\)
-about its centroid is the sum of unordered squared distances
-divided by \(w^2\). The radius is positive and \(D\ge1\).
-After normalization the \(l=|S|\ge2D+w\) unit vectors have mutual
-inner products at most \(s=1/(w+1)\).
-
-Over all ordered pairs let \(t\) denote the inner product.
-The sums of \(t\) and \(t^3\) are nonnegative, being squared norms
-of sums of vectors or their third tensor powers. Also
-\(\sum t^2\ge l^2/D\) by the trace inequality for the Gram matrix.
-Summing \((t+1)(t-s)\), nonpositive off the diagonal, gives
-\(l(w+1-D)\le2Dw\).
-For \(w\ge2D-1\) the substitution \(l\ge2D+w\) contradicts this,
-since \((2D+w)(w+1-D)-2Dw=w(w+1-D)+2D-2D^2\)
-is positive there. Thus \(w\le2D-2\).
-The only further exclusions needed are \(D=3,w=3,4\).
-Here \(s\le1/4\) and \(l\ge9\). Sum
-\((t-1/4)(t+2/3)^2\). The same inequalities give
-\(l^2/4\le25l/12\), a contradiction.
-\end{proof}
+Let $n=2d+j$, $j=2,3$. Write $S$ for the heavy component,
+$W=X\setminus S$ and $w=|W|$. We use the bound of Lemma~\ref{j3:width}.
 
 \subsection{Pruning at cut vertices}
 

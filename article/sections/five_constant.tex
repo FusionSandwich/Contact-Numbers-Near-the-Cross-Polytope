@@ -1,0 +1,45 @@
+\section{An explicit displacement constant for thirteen points}
+\begin{corollary}\label{cor:fiveconstant}
+For $(d,n)=(5,13)$, Theorem~\ref*{th:fiveall} extends the stability
+conclusion of Theorem~\ref*{th:stable}. The displacement bound
+can be taken to be $4\delta$. For an explicit threshold one may use
+Theorem~\ref{th:basin} with $p=1$, $a=\beta/2$ and
+$R=\min\{\beta/(2\sqrt{26}),1/(150\sqrt2)\}$, using
+$\beta$ from Theorem~\ref{th:conditioning}. For the specified graph a
+sufficient local hypothesis is that, in the scale of
+\textup{(\ref*{j3:exception})}, the maximum absolute coordinate error
+after least-squares alignment to the displayed model is at most
+$1/150$.
+\end{corollary}
+\begin{proof}
+Let $Y$ be \textup{(\ref*{j3:exception})} with $-e_5$ added. In this scale
+the observed squared edge lengths lie in $[2,2+2\delta]$.
+Write the aligned observation as $Y+z$ and $U=\|z\|_\infty$
+on all 65 scalar coordinates. Use the $57$ by $65$ matrix
+$(Lz)_{ij}=(y_i-y_j)\cdot(z_i-z_j)$ on its contacts, and
+let $T$ contain as columns the five translations and ten
+coordinate rotations evaluated at $Y$. By rigidity and alignment,
+\[
+ B=(L^TL+TT^T)^{-1}L^T,\qquad BLz=z ,
+\]
+since $T^Tz=0$. The following rational calculation is supplied
+in \texttt{audit.py}:
+\[
+ K=\max_{i,\ s=\pm1}\sum_j\max(0,sB_{ij})
+   =\frac{290503}{136175}<\frac{15}7.
+\]
+For reproducibility, augment $L^TL+TT^T$ by $L^T$, divide each
+successive pivot row by its diagonal entry and clear its column
+in every other row. All pivots are positive. Take the larger of
+the positive and absolute negative sums in each resulting right
+row, then the maximum. This is the only numerical input to the
+corollary.
+
+Now $Lz=r-q$, with $0\le r_{ij}\le\delta$ and
+$q_{ij}=|z_i-z_j|^2/2\le10U^2$. Applying $B$ separately gives
+$U\le K\delta+10KU^2$. For $U\le1/150$ this implies
+$U\le(5/2)\delta$. Returning to unit distances gives displacement
+at most $\sqrt{5/2}\,U\le4\delta$. For the count hypothesis alone,
+compactness and Theorem~\ref*{th:fiveall} supply the graph and the
+stated local hypothesis for all sufficiently small $\delta$.
+\end{proof}

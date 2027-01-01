@@ -59,38 +59,47 @@ on orthogonal axes.
 \end{proof}
 
 \subsection{How many points lie outside the supercritical component?}
-Return to the hypotheses of Theorem~\ref{th:contain}. There is a
-supercritical component $S$ by Lemma~\ref{lem:spectrum}. Put
-$W=X\setminus S$ and $w=|W|$. We claim $w\le d-3$.
+We give one bound for both the present proof and the three-point
+extension in Section~\ref{sec:three_deletion}.
 
-Suppose $w\ge d-2$. As in \cite[Lemma~4(a)]{Backlands}, $W$ is
-affinely independent by positive definiteness of $I-N[W]$ and
-\eqref{eq:form}. All of $S$ touches all of $W$, hence lies on a
-sphere of radius $\rho$ in the flat of dimension $D=d-w+1$
-through the circumcentre of $W$ perpendicular to its affine span.
-The circumradius $R$ of $W$ satisfies
+\begin{lemma}\label{j3:width}
+Let $X\subset\R^d$ be separated, with $d\ge5$ and $|X|\ge2d+2$. Write $S$ for the supercritical
+component given by Lemma~\ref{lem:spectrum}, $W=X\setminus S$ and
+$w=|W|$. Then $3w\le2d$ and $w\le d-3$.
+\end{lemma}
+\begin{proof}
+Suppose $w>0$. As in \cite[Lemma~4(a)]{Backlands}, $W$ is affinely
+independent by positive definiteness of $I-N[W]$ and \eqref{eq:form}.
+Every point of $S$ touches all of $W$. Thus $S$ lies on a sphere
+in a flat of dimension $D=d-w+1$, perpendicular to the affine span
+of $W$ at its circumcentre. If the sphere has radius $\rho$, then
 \[
- 1-\rho^2=R^2\ge w^{-2}\sum_{\{p,q\}\subset W}|p-q|^2
- \ge (w-1)/(2w)
+ 1-\rho^2\ge w^{-2}\sum_{\{p,q\}\subset W}|p-q|^2
+ \ge(w-1)/(2w)
 \]
-by comparison with the mean squared distance to the centroid.
-There are $m=|S|=d+D+1>2$ points, so $2\le D\le3$.
-On rescaling to unit radius the inner products are at most
-$\kappa=1-1/(2\rho^2)\le1/(w+1)$, with equality for contacts.
-We have $\kappa>-1$ since $m>2$. At a fixed vertex project its
-contacts onto the space perpendicular to its radius and normalize.
-Their inner products are at most
-\[
- \frac{\kappa-\kappa^2}{1-\kappa^2}
- =\frac{\kappa}{1+\kappa}\le\frac15 .
-\]
-There are at most two such vectors in a line and four in a plane,
-since $1/5<\cos(2\pi/5)$. Counting noncontacts within $S$ gives
-\[
- 2e(S)\ge m(m-1-2(D-1))=(d+D+1)(d+2-D)
- \ge(d+4)(d-1)>6d+2 ,
-\]
-a contradiction.
+by comparison with the mean squared distance to the centroid of $W$.
+Write $l=|S|$. Since $w\le d+1$, we have $l\ge d+1$, so $\rho>0$ and $D\ge1$.
+After normalization the $l\ge2D+w$ unit vectors have pairwise
+inner products at most $1-1/(2\rho^2)\le s=1/(w+1)$.
+
+Over all ordered pairs let \(t\) denote the inner product.
+The sums of \(t\) and \(t^3\) are nonnegative, being squared norms
+of sums of vectors or their third tensor powers. Also
+\(\sum t^2\ge l^2/D\) by the trace inequality for the Gram matrix.
+Summing \((t+1)(t-s)\), nonpositive off the diagonal, gives
+\(l(w+1-D)\le2Dw\).
+For \(w\ge2D-1\) the substitution \(l\ge2D+w\) contradicts this,
+since \((2D+w)(w+1-D)-2Dw=w(w+1-D)+2D-2D^2\)
+is positive there. Thus \(w\le2D-2\).
+Equivalently, $3w\le2d$. This gives $w\le d-3$ by integrality for
+$d\ge7$. For $d=5,6$ the only remaining possibilities to exclude are \(D=3,w=3,4\).
+Here \(s\le1/4\) and \(l\ge9\). Sum
+\((t-1/4)(t+2/3)^2\). The same inequalities give
+\(l^2/4\le25l/12\), a contradiction.
+\end{proof}
+
+We return to $|X|=2d+2$ and $e(X)\le3d+1$, keeping $S,W,w$
+as in Lemma~\ref{j3:width}.
 
 \subsection{Nested blocks}
 Call a set $Y$ \emph{robust} if it has a supercritical component
