@@ -1,0 +1,341 @@
+\section{Eleven points in four
+dimensions}\label{eleven-points-in-four-dimensions}
+
+\begin{theorem}\label{th:eleven}We have $f_4(11)=37$.\end{theorem}
+
+We use the ten-point bound of Theorem~\ref{th:values} and the six-cycle exclusion
+reproduced below. The nine-point strengthening, choice of deletions and
+final rank argument below give the upper bound for eleven points. There
+is no graph census in this proof.
+
+\subsection{Construction and
+notation}\label{construction-and-notation}
+
+Use
+\href{https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/blob/773e4f9bb940a4178cdef5fb266856883a3fe4ab/referee/second/d4_n11.py}{the construction accompanying Moreno Ruiz's paper}. Take the two poles \(\pm e_4/2\). In the first
+three coordinates take nine unit vectors and multiply them by
+\(\sqrt3/2\). Use three equatorial vectors at azimuths \(0,120,240\)
+degrees and three at each height \(\pm\sqrt5/3\), of horizontal radius
+\(2/3\), at azimuths \(60,180,300\) degrees. For the unit vectors the
+contact test is dot product \(1/3\). This is the largest off-diagonal
+product. It occurs on the six edges of the two smaller triangles and on
+twelve edges from them to the equator. Add the pole edge and all
+eighteen pole-to-sphere edges to get 37.
+
+For a separated set use \(H\) for the \textbf{noncontact graph}, \(k\)
+for its edge count and degrees always in \(H\). Thus nonadjacent
+vertices touch. Call a pair \textbf{long} if its squared distance
+exceeds two. We work at contact distance one except where a scaling is
+stated.
+
+We recall the following consequences of the affine-dependence and
+component lemmas above.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  On \(n\) points let \(W\) have zero diagonal and off-diagonal entries
+  \(\|x_i-x_j\|^2-1\). Its graph is \(H\). The matrix \(I-W\) has rank
+  at most six by expanding squared distances. It is positive
+  semidefinite on the zero-sum subspace. A component with spectral
+  radius above one is called heavy. If present it is unique and every
+  other component has radius less than one, by combining two Perron
+  vectors to have sum zero. Thus the heavy component must supply the
+  full multiplicity at least \(n-6\) of eigenvalue one of \(W\).
+\item
+  Without a heavy component, for \(n\ge6\) the points lie on a sphere of
+  radius \(1/\sqrt2\). Indeed \(I-W\) is positive semidefinite and an
+  affine dependence gives a kernel vector. A positive kernel vector on a
+  radius-one component gives the sphere centre by taking its weighted
+  barycentre. Now \((I-W)/2\) is the Gram matrix there. Its nullity is
+  at least \(n-4\), one per radius-one component, each of order at least
+  two. Thus at most eight points lie on such a sphere, and eight force
+  four orthogonal antipodal pairs, an orthoplex. The same Gram argument
+  applies to any subset on such a sphere.
+\item
+  Three anchors have at most four common contacts. If a common contact
+  exists the anchors are noncollinear, since a line meets its unit
+  sphere in at most two points. Their circumradius squared is at least
+  \(1/3\) by the centroid identity. Thus common contacts lie on a circle
+  of squared radius at most \(2/3\). Consecutive gaps are at least
+  \(\arccos(1/4)>2\pi/5\). For four points on it \textbf{both diagonals
+  are long unless the points form a unit square}. Indeed if the radius
+  is \(R\) the minimum angular gap is \(\theta=2\arcsin(1/(2R))\).
+  Existence of four points gives \(\theta\le\pi/2\). The shorter arc of
+  either diagonal has angle at least \(2\theta\), so its squared chord
+  is at least \(4R^2\sin^2\theta=4-1/R^2\). For \(R>1/\sqrt2\) this is
+  greater than two. At \(R=1/\sqrt2\) the four points form a square with
+  diagonals of squared length two.
+\end{enumerate}
+
+\subsection{Seven points on a small
+sphere}\label{seven-points-on-a-small-sphere}
+
+Suppose an orthoplex-free set either has nine points with \(k\le9\), or
+ten with \(k\le13\). \textbf{No seven of its points lie on a sphere of
+radius \(1/\sqrt2\).} This is the earlier critical-sphere reduction at
+the ten-point budget. We give both cases.
+
+Otherwise exactly seven are on the sphere. Multiply all lengths by
+\(\sqrt2\) and take the centre as origin. Their Gram matrix is \(I-W\)
+in the original notation. There are exactly three critical components
+(radius one in \(W\)), with orthogonal spans. Each outsider must miss at
+least one vertex per component, since averaging its contact equations
+over the positive dependence would put it on the sphere. Two or three
+outsiders therefore leave room for at most three or four internal
+noncontacts respectively.
+
+With three internal edges the seven are three antipodal pairs and a
+singleton, say \(\pm e_1,\pm e_2,\pm e_3,e_4\). Each outsider missing
+only three sphere points touches one per pair and the singleton. Writing
+\(t=(\|x\|^2-1)/2\), the coordinates are \((\pm t,\pm t,\pm t,t)\) with
+\(t>0\) by separation from the pairs. The equation \(4t^2=1+2t\) gives
+\(t=(1+\sqrt5)/4\). No two such caps touch, since \(4ht^2\ne2\) at every
+positive integral Hamming distance \(h\). With two outsiders there is no
+spare noncontact. With three there is one spare, so either all three are
+caps or two are caps and the spare was already used. Both counts are
+impossible.
+
+With four internal edges we must have three outsiders, pairwise
+touching, each missing exactly one per critical component. The
+components are two antipodal pairs and a critical three-vertex path.
+Indeed the three components use at least six vertices, and a seventh
+isolated vertex cannot account for a fourth edge. Write the path as
+\(e_1,-a e_1-b e_2,e_2\) with \(a,b>0\), \(a^2+b^2=1\), and the pairs on
+axes 3 and 4. Each outsider is \[
+ x=t(\xi_1,\xi_2,\pm1,\pm1),\quad
+ \xi\in\{(1,1),(1,-(1+a)/b),(-(1+b)/a,1)\}.
+\] Here \(1/t=\sqrt{1+2+\|\xi\|^2}-1>1\). Contact between outsiders
+requires their unscaled words \(x/t,y/t'\) to have dot product
+\(1/t+1/t'>2\). Different plane types give a product below two even with
+equal signs on both axes. In one type the three two-bit words would have
+a common positive pairwise Hamming distance, impossible in a square.
+This proves the assertion.
+
+\subsection{A nine-point
+strengthening}\label{a-nine-point-strengthening}
+
+\textbf{An orthoplex-free nine-point set has at least ten noncontacts.}
+Suppose \(k\le9\). There is a heavy component with eigenvalue-one
+multiplicity at least three. A weighted path has simple eigenvalues and
+a weighted cycle has multiplicities at most two, since one initial
+coordinate on a path or two successive coordinates on a cycle determine
+an eigenvector. Thus some vertex has degree at least three.
+
+Delete a maximum-degree vertex. The eight points left have at most six
+edges, and a heavy component by Section~\ref{construction-and-notation}. If the new maximum degree is at most
+two, the heavy component must be a cycle carrying multiplicity at least
+two at one. Cycles of length three or four have at most two positive
+eigenvalues, including the Perron root (for four use bipartiteness). A
+five-cycle would have three common anchors, impossible by Section~\ref{construction-and-notation}. A
+six-cycle leaves two isolated vertices. This is precisely the impossible
+spherical triangular prism of the triangular-prism exclusion below.
+
+So delete a second vertex of degree at least three. The remaining seven
+have at most three edges and are heavy by Section~\ref{seven-points-on-a-small-sphere}. To have two positive
+eigenvalues a connected graph needs at least four vertices, since an
+edge, a three-vertex path and a positively weighted triangle each have
+just one positive eigenvalue. The only possibility is a four-vertex path
+with three isolates (a star also has only one positive eigenvalue). Both
+deletions cost exactly three. The original maximum degree was three, so
+the two deleted points touch each other.
+
+Call the three isolated anchors \(a_0,a_1,a_2\). They form a unit
+triangle centred at zero. The four others \(B_0,\ldots,B_3\) lie on its
+orthogonal circle of squared radius \(2/3\). The complement of the
+four-path is a four-path, so in cyclic order the angles are
+\(0,\theta,2\theta,3\theta\), with \(\cos\theta=1/4\). Each deleted
+point \(z\) touches exactly four of these seven. It cannot touch all
+three anchors by Section~\ref{construction-and-notation}. Touching three circle points would force zero
+circle-plane projection and \(\|z\|^2=1/3\), impossible since its mean
+squared distance to the anchors would be \(2/3\). Hence it touches two
+of each. Its two circle contacts maximize the same nonzero linear
+functional on the circle vertices, so are a consecutive pair,
+\textbf{including the closing pair}.
+
+For clarity we give the full four-pair calculation. Put \(s=\|z\|^2\)
+and let \(a_k\) be the missed anchor. The two plane projections are \[
+ (2-3s)a_k,\qquad
+ \frac{3(s-1/3)}{4(1+\cos((i-j)\theta))}(B_i+B_j)
+\] when \(B_i,B_j\) are touched. These follow by subtracting the equal
+distance equations. The missed anchor requires \(s>2/3\). Equating the
+sum of squared projection lengths to \(s\) gives roots \(1/3,7/6\) for
+the first three consecutive pairs and \(1/3,8/9\) for the closing pair.
+Thus the candidates are \[
+ Z_{ik}=-\tfrac32a_k+\tfrac12(B_i+B_{i+1})\ (0\le i\le2),\qquad
+ Z_{3k}=-\tfrac23a_k+\tfrac43(B_3+B_0).
+\] Using \(a_k\cdot a_l=1/3\) or \(-1/6\) and
+\(B_i\cdot B_j=(2/3)\cos((i-j)\theta)\) gives the following squared
+distances. The four cosines at steps zero through three are
+\(1,1/4,-7/8,-11/16\).
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}
+\toprule\noalign{}
+Pair indices & Same missed anchor & Different missed anchors \\
+\midrule\noalign{}
+
+
+
+Same index below 3 & 0 & \(9/4\) \\
+Two indices below 3 differing by one & \(5/8\) & \(23/8\) \\
+0 and 2 & \(25/16\) & \(61/16\) \\
+3 and either 0 or 2 & \(5/3\) & \(8/3\) \\
+3 and 1 & \(5/2\) & \(7/2\) \\
+Both 3 & 0 & \(4/9\) \\
+\bottomrule\end{tabular}\end{center}
+
+No distance is one. This contradicts contact of the deleted points and
+proves the strengthening.
+
+\subsection{Choosing the deletions on eleven
+points}\label{choosing-the-deletions-on-eleven-points}
+
+Suppose now \(k\le17\). A full orthoplex is impossible. Each of three
+outsiders would touch at most four of its vertices, and no two
+four-contact caps touch by Section~\ref{seven-points-on-a-small-sphere}. With \(b\) outsiders that are not caps,
+the total is at most \(24+12-b+3-\binom{3-b}{2}\le37\).
+
+Every ten-point subset has at least thirteen noncontacts by the
+preceding ten-point bound. Summing gives \(9k\ge11\cdot13\), hence
+\(k=16\) or \(17\). Maximum degree is at most \(k-13\) and at least
+\(\lceil2k/11\rceil\), so equals \(k-13\) in both cases.
+
+Mark the vertices of degree four in the original graph. They form a
+clique in \(H\), since deleting two nonadjacent ones would leave at most
+nine noncontacts on nine points, contrary to Section~\ref{a-nine-point-strengthening}. For a long pair \(x,y\)
+there are at most four common contacts. Indeed the bisector sphere has
+dimension at most two and squared radius less than \(1/2\), so the
+centred vectors in three-space have pairwise strictly negative products.
+At most four are possible, since an affine dependence split into
+positive and negative parts gives two equal convex combinations with
+negative mutual product. Consequently \[
+ |N_H(x)\cup N_H(y)|\ge7,
+\] where the union includes \(x,y\). In particular every long pair has a
+marked end. There are at most three marks. Four would each miss just one
+point outside their clique and have at least three common contacts. By
+Section~\ref{construction-and-notation} two opposite pairs in this clique are long. But each pair of the four
+has two common graph neighbours and hence neighbourhood union at most
+six.
+
+Delete a maximum-degree vertex \(v\), marked if any marks exist. The
+ten-point remainder \(S\) has thirteen edges and maximum degree at most
+three, by Section~\ref{a-nine-point-strengthening}. Choose a degree-three vertex \(u\) in \(S\), taking a
+remaining mark if possible (each has degree three in \(S\)). The graph
+on \(U=S-u\) has nine vertices, ten edges and maximum degree at most
+three.
+
+\textbf{There are two nonadjacent degree-three vertices in \(U\).}
+Otherwise all degree-three vertices there form a clique. There are at
+least two by the degree sum. Remove one of them, \(x\). The eight
+remaining vertices now have maximum degree two and seven edges. As in Section~\ref{a-nine-point-strengthening}
+the heavy component must be a cycle of length at least six. Thus we have
+either a seven-cycle and an isolate or a six-cycle and a separate edge.
+Every cycle vertex joined to \(x\) was cubic in \(U\), so these
+neighbours form a clique on the cycle. There are at most two,
+necessarily consecutive if two. There is at least one because \(x\) had
+three neighbours. If two, delete one of them from \(U\) instead of
+\(x\). The broken cycle is a path, and \(x\) joins its end to the
+isolate or separate edge. This gives a single path on eight points. If
+one, \(x\) joins both ends of the separate edge and deleting its cycle
+neighbour leaves a triangle and a five-vertex path. Neither graph
+supplies a heavy component with multiplicity at least two at one. This
+proves the assertion.
+
+Delete these two cubic vertices from \(U\). The remaining set \(T\) has
+seven vertices and four graph edges. It contains at most one original
+mark, since \(v,u\) removed the first two whenever present. It is heavy
+by Section~\ref{seven-points-on-a-small-sphere} applied to \(S\).
+
+\subsection{The rank-three
+obstruction}\label{the-rank-three-obstruction}
+
+The heavy component on \(T\) needs at least four vertices and can have
+at most five by its edge count. With four vertices it has three common
+anchors. The four vertices have at most three contacts among themselves,
+so the two disjoint long diagonals from Section~\ref{construction-and-notation} would require two marks in
+\(T\). This is impossible.
+
+With five vertices it is a tree and the two anchors are isolated. The
+five points lie on a two-sphere of squared radius \(3/4\) about the
+midpoint of the unit anchor segment. Take four unmarked points among the
+five. After unit normalization their Gram matrix \(G\) has off-diagonal
+entries in \([-1/3,1/3]\), since their squared distances before
+normalization lie in \([1,2]\). Then \[
+ 16/3=(\operatorname{tr}G)^2/3\le\operatorname{tr}(G^2)
+ \le4+12/9=16/3.
+\] Equality gives three eigenvalues \(4/3\) and a zero. Thus
+\(G=(4/3)(I-ww^T)\) for a unit \(w\) with entries \(\pm1/2\). The
+noncontacts join precisely the equal signs. The tree has no triangle, so
+the signs split two and two, giving two disjoint edges of squared length
+two. All five cannot be unmarked, since the same trace test would give
+\(25/3\le5+20/9\). Thus the fifth point \(y\) is marked. It joins one
+end of each of the two edges in the tree.
+
+Multiply lengths by \(\sqrt2\). The two pairs have length two and all
+cross distances \(\sqrt2\), so they have the same midpoint and
+perpendicular axes (average the four squared cross distances). With this
+midpoint as origin the pairs are \(\pm e_1,\pm e_2\). The anchors touch
+all four and one another, hence are \(e_3,e_4\) in suitable coordinates.
+Orient the first axes so \(y\) touches \(e_1,e_2\). It also touches both
+anchors, so \(y=t(1,1,1,1)\), \(t=(1+\sqrt5)/4\) as in Section~\ref{seven-points-on-a-small-sphere}. In particular
+the two pairs \(y,-e_i\) for \(i=1,2\) are long, since their squared
+lengths in these units are \(2+4t>4\).
+
+There are now three original marks \(v,u,y\). Each \(-e_i\) is unmarked.
+The neighbourhood union bound for \(y,-e_i\) therefore forces \textbf{no
+common graph neighbour}, since their degrees sum to at most seven. Both
+\(v\) and \(u\) are graph neighbours of \(y\), so both touch
+\(-e_1,-e_2\).
+
+Neither \(v\) nor \(u\) can be on the unit sphere through the pairs and
+anchors. Indeed the ten-point sets obtained by deleting \(u\) or \(v\)
+each have thirteen edges, so Section~\ref{seven-points-on-a-small-sphere} applies to both. Thus neither can touch
+both ends of either pair. Both must miss \(e_1,e_2\), and each already
+misses \(y\) and the other mark. This accounts for all four misses of
+each, so both touch \(e_3,e_4\). The four equations and separation now
+give \[
+ v=u=t(-1,-1,1,1),
+\] a contradiction. This rules out 38 or more contacts. Together with Section~\ref{construction-and-notation}
+it proves the theorem. \(\square\)
+
+\subsubsection{Six-cycle and the spherical
+prism}\label{six-cycle-and-the-spherical-prism}
+
+In the six-cycle case of the nine-point argument, the six cycle points touch two isolated terminal anchors,
+which themselves touch. The anchors have centered squared radius
+\(1/4\), so the cycle points lie on a two-sphere of squared radius
+\(3/4\) in the perpendicular three-space. Their unit-contact graph is
+the complement of a six-cycle, a triangular prism. After unit
+normalization, each contact has inner product \(c=1/3\), and all other
+inner products are at most \(c\).
+
+Let the two contact triangles be \(a_1,a_2,a_3\) and \(b_1,b_2,b_3\),
+with matching contacts \(a_i\cdot b_i=c\). Both triangles have Gram
+matrix \((1-c)I+cJ>0\). Thus an orthogonal \(R\) maps \(a_i\) to
+\(b_i\). Put \(\varepsilon=\det R\) and let \(\varepsilon R\in SO(3)\)
+have rotation axis \(n\) and rotation cosine \(h\). Equal diagonal
+contacts give \(n\cdot a_i=t s_i\) with \(s_i\in\{\pm1\}\) and common
+\(t>0\). Inverting the triangle Gram matrix gives \[
+ t^2=\begin{cases}
+ 5/9&\text{all axis signs equal},\\
+ 5/21&\text{mixed axis signs}.
+ \end{cases}
+\] The rotation equation and symmetric cross average are \[
+ h=\frac{\varepsilon c-t^2}{1-t^2},\qquad
+ M_{ij}=\varepsilon\bigl(
+ h c+(1-h)t^2s_i s_j\bigr).
+\] For \((\varepsilon,\text{signs})=(+,\text{all})\), one finds
+\(M_{ij}=2/3>c\). For \((-,\text{all})\), \(h=-2\), which cannot be a
+rotation cosine. For \((-,\text{mixed})\), an opposite-sign pair has
+\(M_{ij}=2/3>c\). For \((+,\text{mixed})\), the equal-sign pair has
+\(h=1/8\) and \(M_{ij}=1/4\), but Rodrigues' antisymmetric term has
+absolute value \[
+ \sqrt{1-h^2}\,
+ \sqrt{1-c^2-2t^2+2ct^2}
+ =\sqrt{\frac{63}{64}}\sqrt{\frac47}
+ =\frac34.
+\] One of the two directed cross inner products is therefore
+\(1/4+3/4=1>c\). Every case violates separation, excluding the
+six-cycle.
+

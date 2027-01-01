@@ -1,0 +1,134 @@
+\section{A polynomial tolerance without a prescribed graph}\label{sec:poly}
+The general threshold in Theorem~\ref{th:basin} decays very rapidly.
+For two and three additions we can replace it by a single inverse
+power of the number of points. The large exponent below is chosen
+for ease of verification.
+
+\begin{theorem}\label{th:poly}
+Let $d\ge10$, $n=2d+j$ with $j=2$ or $3$, and
+$0<\delta\le n^{-10^{15}}$. In any separated set with at least
+$f_d(n)$ short pairs, those pairs form exactly the contact graph
+of a maximizer, unique up to labelled isometry. Its core consists
+of the vertices with fewer than $d$ missing neighbours. Moving each
+point by at most $40d^{3/2}\delta$ suffices.
+\end{theorem}
+
+\begin{proof}
+Use the deletion potential of Section~\ref{sec:fouradd}. Let $M_{xy}=1-|x-y|^2$ and $A$ be $M$ with off-diagonal short entries set to zero. Let $H$ be its off-diagonal support, with $k$ edges, where $k\le3d+1$ for $j=2$ and $k\le4d+2\le5d-8$ for $j=3$. On every restriction
+\[
+ \|A-M\|\le n\delta,\quad \operatorname{rank}M\le d+2,\quad
+ z^TMz=2|\textstyle\sum z_x x|^2\quad(\textstyle\sum z_x=0).
+\]
+Norms are Euclidean or induced operator norms. Assume diameter at most $n^4$. Indeed translate the connected components of the short graph, each of diameter at most $2n$, placing one representative of each at successive multiples of $6n$ on a line. This preserves the graph and separation. The recovered core will lie in one component and at the maximizing count the whole graph will be connected.
+
+\paragraph{Deleting down to approximate positivity.}
+
+Write $t=\delta^{1/1000}$, so $n\le t^{-1/1000}$. A restriction is bad if $\lambda_{\min}(A)<-t$. In a bad set every component except the bad one has minimum eigenvalue at least $t/(2n)$. Normalize nonnegative bottom eigenvectors on distinct components to sum one. The first has energy below $-t/n$, while a second of eigenvalue below $t/(2n)$ has energy at most $t/(2n)$. Subtraction contradicts the error bound on the sum-zero space.
+
+Use pruning and deletion as in Section~\ref{sec:three_deletion} with badness in place of negativity. Every outside component of the pruned block has the stated positive lower bound, since it acquired the bound at some pruning or initialization. Restriction preserves it. The new issue for the potential is excluding a persistent edge or cycle when $s\le d+j-5$ vertices have been deleted.
+
+\paragraph{The cycle estimate.}
+
+Let $B$ be the pruned block and $J$ its exterior in the current set $Q$. Write $P=A_{JJ}^{-1}$, $U=-A_{JB}$, $Rz=(z,PUz)$ in block order, and $T=A_{BB}-U^TPU$. Empty exterior is allowed. The inverse $P$ is entrywise nonnegative by the Neumann series for the positive definite block $I-(I-A_{JJ})$. Hence $|Rz|=R|z|$ by single attachment. Because attachments are single, the correction is diagonal and each exterior group depends on just its attachment. We have
+\[
+ \|A\|,\|M\|\le n^{10},\quad \|P\|\le 2n/t,\quad
+ \|R\|,\|T\|\le t^{-2},\qquad ARz=(Tz,0).
+\]
+There is a matrix $Y$ on $B$ with three orthonormal columns and $\|TY\|\le t^{990}$. Indeed take any three-dimensional subspace of $\ker M_Q$. For each $x$ there,
+$\|x-Rx_B\|\le\|P\|n\delta\|x\|$, whence $\|x\|\le 2t^{-2}\|x_B\|$ and $\|Tx_B\|\le (1+\|A\|\|P\|)n\delta\|x\|$. Take an orthonormal basis of the projected space. This excludes $|B|<3$.
+
+On a cycle number rows $y_i$ of $Y$ cyclically and write $-w_i<0$ for the entry between $i$ and $i+1$. The vectors $W_i=w_i y_i\times y_{i+1}$ satisfy
+\[
+ |W_i-W_{i-1}|\le t^{990},\qquad |W_i|\le t^{980}.
+\]
+The first follows by crossing the row equation with $y_i$. For the second, $W_i$ lies within $nt^{990}$ of a vector perpendicular to each $y_j$ and $\sum_j(y_j\cdot W_i)^2=|W_i|^2$.
+
+Cut edges for which $w_i\max(|y_i|,|y_{i+1}|)\le t^{20}$. Within each remaining piece all rows of norm at least $t^{26}$ lie within distance $t^{800}$ of a single line through zero. Indeed consecutive such rows across an uncut edge have sine of angle at most $t^{980-20-52}$ since $w_i>t^{20}$. Two smaller rows cannot be adjacent across an uncut edge. If a smaller row $y_i$ separates two larger ones on the piece, then
+\[
+ w_{i-1}y_{i-1}+w_i y_{i+1}=T_{ii}y_i+e_i,\qquad |e_i|\le t^{990}.
+\]
+Cross with $y_{i-1}$ and use $|y_{i-1}\times y_i|\le t^{980}/w_{i-1}$, $|T_{ii}|\le t^{-2}$ and both weights greater than $t^{20}$. The sine across the skipped row is at most $t^{880}$. Sum acute line angles over at most $n$ steps.
+
+At least two pieces have a row of norm at least $1/(2n)$. Otherwise project all rows on a unit vector perpendicular to the one possible line. Their squared projections sum to less than one. In each of two such pieces restrict $Yv$ to the piece, zero elsewhere, taking $v$ a unit vector along its large row. Each restriction $z$ has $\|z\|\ge1/(2n)$ and $\|Tz\|\le t^{19}$ by the cut rule on both sides of each boundary. Lift by $R$, take absolute values and normalize to sum one, obtaining probability vectors $p,q$ on disjoint extended pieces $D_p,D_q$ including the singly attached groups. Then
+\[
+ p^TMp,\ q^TMq\le t^{15},\qquad
+ \sum_{j\notin D_p}|(Mp)_j|,\ \sum_{j\notin D_q}|(Mq)_j|\le t^{15}.
+\]
+Indeed before absolute values the lifted residual has norm at most $t^{19}$, the lifted norm is at most $t^{-2}$, and absolute values can only decrease energy. Across each cut the absolute contribution is at most $t^{20}$ before normalization, which divides by at least $1/(2n)$. Replacing $A$ by $M$ costs at most $n\delta$ in operator norm.
+
+In particular $|p^TMq|\le t^{15}$ by disjointness. Thus $0\le(p-q)^TM(p-q)\le4t^{15}$. For each coordinate vector $e_j$, Cauchy--Schwarz on the sum-zero space gives
+\[
+ |(e_j-p)^TM(p-q)|\le 4n^5 t^{15/2}.
+\]
+Also $|p^TM(p-q)|\le4t^{15}$ since the two self energies are bounded above and their sum is at least $2p^TMq$. Hence $M(p-q)$ is uniformly small, and at each coordinate at least one of $Mp,Mq$ is small by disjointness. Thus $\|Mp\|_\infty\le t^6$. Subtract $p$ from a nonnegative bottom eigenvector of $A_Q$ normalized to sum one. The difference has negative $M$-energy since $-t/n+n\delta+3t^6<0$, impossible.
+
+This excludes cycles. Thus the potential is at least $1/2$ while persistent through $s=d+j-5$. But $k/5-(d+j-5)<1/2$ in each case. Hence we reach a set $Z$ missing at most $d+j-4$ points with $M_Z\succeq-2tI$.
+
+\paragraph{Disjoint groups and restoration.}
+
+Suppose $|Z|=m=n-p\ge d+4$ and $M_Z\succeq-\epsilon I$ with $2t\le\epsilon\le n^{-1000}$. We first find $q=m-d$ disjoint connected groups in $H[Z]$, each supporting a probability vector $a$ with $a^TM_Za\le n^{20}\epsilon$.
+
+Take a nonnegative bottom eigenvector $y$ of $M_Z$ normalized to sum one. Its eigenvalue lies in $[-\epsilon,0]$ by an affine dependence. With $o=\sum y_x x$, put $b_x=|x-o|^2-1/2$. Averaging gives
+\[
+ b_x=-(M_Z y)_x+y^TM_Zy/2,\qquad
+ M_Z=2G-b{\bf1}^T-{\bf1}b^T,
+\]
+where $G$ is the Gram matrix about $o$. Thus $|b_x|\le2\epsilon$. Choose $q$ orthonormal columns in $\ker G$ forming a matrix $F_0$ with rows $f_i$. Put $u_i=|f_i|$ and $v_i=f_i/u_i$ on nonzero rows. For $D=A_Z+2\epsilon I\succeq0$, $\|DF_0\|\le6n\epsilon$. Writing $w_{ij}=-A_{ij}$ off diagonal, the sum of column energies is
+\[
+ u^TDu+\sum_{i<j}w_{ij}u_i u_j|v_i-v_j|^2\le6n^2\epsilon,
+\]
+with zero rows omitted.
+
+On rows $u_i\ge1/(2n)$ join directions at distance at most $n^{-2}$. At least $q$ connected classes occur. Otherwise take a unit vector orthogonal to one representative of each. Each retained direction is within $1/n$ of its representative, and the other rows contribute at most $1/(4n)$ to the squared projection sum. This contradicts unit sum since $\sum u_i^2=q\le n$. Choose one representative in each of $q$ classes. Around each chosen direction $v$ use the cutoff $\phi_i=(1-3n^2|v_i-v|)_+$ on all nonzero rows, zero on zero rows. Their positive supports are disjoint.
+
+For $g_i=u_i\phi_i$,
+\[
+ g^TDg=\sum_i\phi_i^2 u_i(Du)_i+
+ \sum_{i<j} w_{ij}u_i u_j(\phi_i-\phi_j)^2 .
+\]
+Since $u_i(Du)_i\le f_i\cdot(DF_0)_i$ by the off-diagonal signs, the first term is at most $6n^2\epsilon$. The second is at most $54n^6\epsilon$ by the Lipschitz bound. As $\|g\|\ge1/(2n)$, some connected component of its positive support has Rayleigh quotient at most $n^{12}\epsilon$ by block additivity. Normalize the restriction to sum one. This gives the desired $a$ since $M_Z\preceq D$. Each group has at least two vertices by the unit diagonal.
+
+Restore every omitted point with no edge of $H$ to at least one of these groups. A restored point $x$ satisfies $|(Ma)_x|\le\delta$ for the corresponding probability vector. Since $2a^TGa=a^TM_Za+2a^Tb\le 2n^{20}\epsilon$, its barycentre differs from $o$ by at most $n^{10}\sqrt\epsilon$. The Gram expansion in the exterior row gives $|b_x|\le n^{16}\sqrt\epsilon$. Thus on the enlarged set $M\succeq-n^{20}\sqrt\epsilon I$.
+
+Let $i$ be the new number omitted. Each such point has an edge to every group. We still have $k\ge(i+1)q$ and $k\ge(i-1)q+d+j-1$ with the \emph{old} $q=d+j-p$. Indeed the groups are connected and an independent set of $H$ has size at most $d+1$ by testing $A=I$ on a sum-zero affine dependence and using $n\delta<1$. If $p>j$ then $i<p$. For $j=3$ this follows as in Proposition~\ref{prop:threebudget}. For $j=2$, at $p=3$ the first bound would require $4(d-1)$ edges, and for $4\le p\le d-2$ the second at $i=p$ gives at least $4d-5$ by concavity. For $j=2$ we have $i\le1+2d/(d+2-p)$, so after one round $p\le1+d/2$ and after two $p\le5$, unless already at most two. For $j=3$ we have
+\[
+ i\le1+(4d-10)/(d+3-p).
+\]
+After one round $p\le d-2$, after two $p\le1+(4d-10)/5$, and after three $p\le21$, unless already at most three. At most 21 rounds suffice. Throughout, including the last set, $\epsilon\le n^{40}(2t)^{1/2^{21}}\le n^{-1000}$ by the initial tolerance.
+
+Apply the group argument once more. Since $2(m-d)\le m$, exactly $j$ points are omitted and the $2d$ others form $d$ groups of size two. In a pair with weights $\alpha,1-\alpha$ the variance $\alpha(1-\alpha)|x-y|^2$ equals $(1-a^TM_Za)/2$. Hence $|x-y|^2\ge2-2n^{20}\epsilon$. With squared radii within $2\epsilon$ of $1/2$, the sum of the two centred vectors has norm at most $n^{11}\sqrt\epsilon$. Across different pairs separation bounds inner products above by $2\epsilon$. Replacing one vector by its opposite partner gives a lower bound $-n^{13}\sqrt\epsilon$. Taking one vector per pair and multiplying by $\sqrt2$ gives a square matrix with Gram error at most $n^{16}\sqrt\epsilon$ in norm. Its polar factor differs by at most that much by the singular value formula. The core error per vertex is at most $n^{18}\sqrt\epsilon\le\delta^{1/10^{11}}$.
+
+Each outsider misses at least $d$ core vertices. In the scaled coordinates with core near $\{\pm e_i\}$, $a=(|x|^2-1)/2$ satisfies $|x_i|\le a+n^{10}\delta^{1/10^{11}}$ by separation. Hence $a\ge1/(3\sqrt d)$ by summing squares, and a short pair requires the appropriate signed coordinate within $n^{10}\delta^{1/10^{11}}$ of $a$. Both signs cannot work. The core opposite pairs are nonshort. This accounts for $(j+1)d$ edges of $H$, leaving at most $d-8$ extra. Each core vertex thus misses at most $4+d-8<d$ points. The short graph on the core has minimum degree at least $2d-2-(d-8)>d$, so it is connected as promised.
+
+\paragraph{Rounding the outsiders.}
+
+Continue at scale $\sqrt2$, so a short squared length lies in $[2,2+2\delta]$. Suppose the core error at this scale is at most $\rho$ with $\delta\le\rho\le n^{-1000}$. We may first use $\rho=2\delta^{1/10^{11}}$. A short pair to a pole forces its signed coordinate to equal $a$ within $\eta=n^{10}\rho$, and separation bounds every absolute coordinate by $a+\eta$. Any outsider with a short pole pair has norm at most four by the triangle inequality.
+
+If an outsider has $d$ short pole pairs, its distance to the corresponding cap is at most $n^5\eta$. Indeed $|da^2-2a-1|\le20n\eta$, and factoring at $c=1/(\sqrt{d+1}-1)$ gives divisor $d(a+c)-2>1$. For any two rounded caps a nonzero difference of their squared distance from two has magnitude at least $n^{-50}$ by the arithmetic estimate below. Consequently their rounded distance respects separation and preserves any short pair as an exact contact. In particular in the nonintegral case these pairs cannot be short.
+
+Put $F=f_d(n)$ and recall that there are at least $F$ short pairs. The core supplies at most $2d(d-1)$ and $b$ noncaps among the outsiders cost at least $b+\binom{j-b}2$ short pairs from $jd+\binom j2$ in the nonintegral case, where a noncap has fewer than $d$ short pole pairs. The minimum loss is $j-1$. Thus every cross pair of the core is short and we have exactly $F$. In the integral case all outsiders round to caps. Otherwise $b=0$ or $1$ for $j=2$, and $b=1$ or $2$ for $j=3$. Each noncap is short to $d-1$ poles and every other outsider. The graph is connected.
+
+For each noncap use one adjacent cap to normalize signs as in \eqref{j3:hybrid}. Write $x=(u,x_2,\ldots,x_d)$ with $|x_i-a|\le\eta$ for $i>1$, and let the rounded cap have first sign positive and $h$ other negative signs. With $r=\sqrt{d+1}$ and $L=d+1-r-2h$, we have
+\[
+ |u-1+(L-1)a|\le n^9\eta,\qquad
+ |u^2+(d-1)a^2-1-2a|\le20n\eta .
+\]
+Indeed $x$ has dot product with the rounded cap within $n^7\eta$ of $a+c$ by expanding the short distance and using the cap error, and $1/c<n$. Substitute $1-(L-1)a$ for $u$ in the second equation and divide by $a\ge1/(3\sqrt d)$. This gives
+\[
+ |a-a_*|\le n^{14}\eta,\qquad
+ a_*=\frac{2L}{d-1+(L-1)^2},\qquad u_*=1-(L-1)a_* .
+\]
+Hence $a_*>0$ and $x$ is within $n^{17}\eta$ of $(u_*,a_*,\ldots,a_*)$. This rounded point has the required norm and dot product by substitution.
+
+For the arithmetic estimate, every rounded point including a pole admits a common coordinate denominator in $\mathbb Z[r]$ (one per point). Use $1$, $r-1$, or $d-1+(L-1)^2$ respectively. All numerators and denominators have absolute value at most $n^4$ at both $r$ and $-r$, directly from $0\le h\le d-1$. For a pair clear the squared product of denominators from the squared distance minus two. The resulting element of $\mathbb Z[r]$ has magnitude at most $n^{19}$ at both signs. If nonzero it has magnitude at least $n^{-19}$ by the integral norm for irrational $r$, or by integrality for integer $r$. The actual denominator has magnitude at most $n^{16}$. This proves the claimed gap.
+
+The rounding errors change each relevant squared distance by less than $n^{-50}/2$, so the rounded set is separated and preserves all short pairs. No additional pair can touch by the exact theorem. For $j=3$ this also excludes the one-cap case by Lemma~\ref{lem:companions}. Labelled uniqueness follows from exact core recognition, the signed pole contacts specifying each cap, and the single solution for each remaining outsider using one cap and its $d-1$ poles.
+
+Return to unit lengths. The rounding estimates with
+$\rho=2\delta^{1/10^{11}}$ put the total displacement after
+optimal alignment below $n^{-100}$, since each point moves at
+most $n^{27}\rho$ and $\delta^{1/10^{11}}\le n^{-10^4}$.
+This is inside the radius of Lemma~\ref{lem:localbounds} with
+$\beta=1/(10\sqrt d)$ by Theorem~\ref{th:conditioning}.
+The conclusion follows since $\sqrt{f_d(n)}\le2d$.
+\end{proof}

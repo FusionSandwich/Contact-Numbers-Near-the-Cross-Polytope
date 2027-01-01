@@ -1,0 +1,175 @@
+\section{Spectral tools and the value in dimension four}
+\label{sec:tools}
+
+\subsection{The constructions}
+For a point $z$ added to $V_d$, the condition $|z\mp e_i/\sqrt2|\ge1$
+for both signs is equivalent to
+\begin{equation}\label{eq:cap}
+ |z_i|\le t,\qquad t=\frac{|z|^2-1/2}{\sqrt2}.
+\end{equation}
+Here $t>0$, since $t=0$ would give $z=0$ and $|z|^2=1/2$.
+A contact occurs on axis $i$ precisely when $|z_i|=t$,
+and the sign is then fixed. Equality on every axis gives
+$dt^2=1/2+\sqrt2t$, whose positive solution is
+$1/[\sqrt2(\sqrt{d+1}-1)]$. This proves the cap formula.
+Squaring a difference gives $|p_\sigma-p_{\sigma'}|^2=h/M_d$.
+Since $M_d=(d+2)/2-\sqrt{d+1}$, integrality requires
+$\sqrt{d+1}$ to be an integer, and then requires it to be odd.
+
+One cap adds $d$ contacts to the $2d(d-1)$ of $V_d$. Two opposite
+caps give $2d^2$ contacts in total. When $M_d$ is integral, we
+can choose $h=M_d$ since $0<M_d<d$, giving one more contact.
+Conversely a set containing $V_d$ can attain $2d^2+1$ only this
+way. As $\binom{2d+2}2=2d^2+3d+1$, one way to prove the value is to force a copy of $V_d$ whenever
+$e(X)\le3d$. We use this observation for ten points here and for
+higher dimensions in Appendix~\ref{app:independent}. The main
+argument for $d\ge5$ in Sections~\ref{sec:containment}--\ref{sec:exceptional}
+allows one further noncontact and gives the classification as well.
+
+\subsection{The noncontact matrix}
+Let $H$ be the graph on $X$ whose edges are the noncontacts.
+Give each edge $pq$ weight $N_{pq}=|p-q|^2-1$ and set all other
+entries of the symmetric matrix $N$ to zero, including the diagonal.
+For $Y\subset X$ we use the induced graph $H[Y]$ and the principal
+matrix $N[Y]$. Write $J$ for the all-ones matrix and $\one$ for
+the all-ones vector. For coefficients of sum zero we have
+\begin{equation}\label{eq:form}
+ u^{\mathsf T}(I-N)u
+ =2\left|\sum_{p\in X} u_p p\right|^2 .
+\end{equation}
+Indeed the squared-distance matrix is $J-I+N$. A component of $H$
+is \emph{subcritical}, \emph{critical} or \emph{supercritical}
+according as the largest eigenvalue of its matrix is less than,
+equal to or greater than one.
+
+\begin{lemma}\label{lem:spectrum}
+For $n$ points in $\R^d$, the matrix $N$ has at most one eigenvalue
+above one and at least $n-d-2$ eigenvalues equal to one
+\cite[Corollary~4]{Polyanskii}. If there is a supercritical
+component, all others are subcritical. In that case every
+$u\in\ker(I-N)$ has sum zero and $\sum_p u_p p=0$.
+
+If there is no supercritical component and $n\ge d+2$, the points
+lie on a sphere of radius $1/\sqrt2$ and there are at least $n-d$
+critical components. In particular, for $d\ge1$, $n>2d$ forces a supercritical
+component.
+\end{lemma}
+
+\begin{proof}
+The compression of $I-N$ to $\one^\perp$ is positive semidefinite
+of rank at most $d$ by \eqref{eq:form}. Interlacing gives the
+eigenvalue bounds. Let $v$ be a positive top eigenvector on a
+supercritical component, extended by zero elsewhere. If a kernel
+vector had nonzero sum, adding a suitable multiple of it to $v$
+would give a zero-sum vector on which the form was negative.
+Also, two components with top eigenvalue above one are impossible.
+Perron--Frobenius now excludes a separate critical component,
+and \eqref{eq:form} gives the claimed dependence.
+
+Otherwise $I-N$ is positive semidefinite. Its kernel is spanned by
+one positive vector on each critical component, extended by zero.
+It is nontrivial for $n\ge d+2$, since a positive definite matrix
+would have compression of rank $n-1$. By adding a multiple of a
+kernel vector of positive sum, every vector can be moved into
+$\one^\perp$ without changing its image under $(I-N)^{1/2}$.
+Thus $I-N$ itself has rank at most $d$. The Gram matrix
+$(I-N)/2$ realizes the same distances on the stated sphere, so
+the original set lies on such a sphere by congruence.
+Each critical component uses at least two vertices. Hence
+$2(n-d)\le n$ in this case. If $d\ge1$ and $n>2d$, then
+$n\ge d+2$, so this inequality is impossible. For $d=0$ a singleton
+has $N=[0]$, which explains the dimension restriction.
+\end{proof}
+
+\subsection{Points on a common sphere}
+Suppose $|X|=2d+2$ and a sphere of radius $1/\sqrt2$ contains
+at least $d+3$ of its points. Translate the centre to zero.
+Let $Z$ consist of all points of $X$ on this sphere, put
+$i=|X\setminus Z|$, and let $a$ count the critical components of
+$H[Z]$. The Gram matrix on $Z$ is $(I-N[Z])/2$. Consequently
+\begin{equation}\label{eq:count}
+ d+2-i\le a\le |Z|/2,\qquad
+ e(X)\ \ge\ \sum_{K} (|K|-1)+ia\ \ge\ (i+1)a ,
+\end{equation}
+where the sum runs over the critical components. To see the second
+bound, each such $K$ is connected and admits a positive linear
+dependence. Normalize its coefficients to sum to one. The resulting
+average of $|x-p|^2$ over $p\in K$ is $|x|^2+1/2$. For $x$ outside
+$Z$, separation makes this average strictly greater than one.
+Thus each such $x$ misses at least one point of each $K$.
+Here and below, to \emph{miss} a point means to be at distance
+greater than one from it.
+
+\begin{lemma}\label{lem:sphere}
+If $d\ge4$, $|X|=2d+2$ and $e(X)\le3d$, the presence of $d+3$
+points on a sphere of radius $1/\sqrt2$ forces a copy of $V_d$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:count}, $2\le i\le d-1$ and
+\[
+ 3d\ge(i+1)(d+2-i)=3d+(i-2)(d-1-i).
+\]
+If $i=2$, all $2d$ points on the sphere form $d$ critical
+pairs. Each pair is antipodal and different pairs are orthogonal.
+If $i=d-1$, equality forces three antipodal pairs and $d-3$
+singletons on orthogonal axes. All $d-1$ outside points touch
+one member of each pair, every singleton and one another.
+They and the singletons form a unit simplex of size $2d-4$, so
+$d\le5$. With each singleton on its positive axis, the contact
+equations make every outside point a cap. Two cannot touch since
+$M_4$ and $M_5$ are nonintegral.
+\end{proof}
+
+\subsection{Removing vertices}
+Delete a vertex of largest current degree in the noncontact graph
+while this degree is at least three. Write $s$ for the number of
+deletions, $\delta_j$ for the successive degrees and $T$ for the
+points left. Each edge is counted once, and Lemma~\ref{lem:spectrum}
+applied to $T$ gives
+\begin{equation}\label{eq:delete}
+ e(X)=\sum_{j=1}^s\delta_j+e(T),\qquad
+ \delta_j\ge3,\qquad \mult_1 N[T]\ge d-s .
+\end{equation}
+If all deletions have degree three, the original maximum degree
+is at most three and the deleted points touch one another.
+If a supercritical component remains, it is a path or a cycle.
+On a path an eigenvector is determined by its value at one end,
+and on a cycle by two consecutive values, since every edge weight
+is positive. Thus $d-s\le2$ in this case.
+
+Write $P_j$ and $C_j$ for a path and a cycle on $j$ vertices.
+We will use two elementary bounds for common contacts.
+\begin{lemma}\label{lem:geometry}
+\leavevmode
+\begin{enumerate}
+\item If two points have at least $d+1$ common contacts, their
+squared distance is at most two.
+\item For $d\ge4$, at most four separated points can all touch
+the same $d-1$ affinely independent points of a separated set.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a pair at distance $r>\sqrt2$ the common contacts lie on a
+sphere of squared radius $1-r^2/4<1/2$ in a bisector of dimension
+$d-1$. Relative to its centre they have strictly negative pairwise
+inner products. Such vectors are affinely independent, since a
+dependence would equate two disjoint convex combinations with
+negative inner product.
+
+For the second assertion, the $d-1$ given points have circumradius
+squared at least $(d-2)/(2(d-1))$, by averaging squared distances
+from their centroid. Their common contacts lie on a circle of
+squared radius at most $d/(2(d-1))\le2/3$ in the perpendicular
+two-plane, or the locus is empty or a point. Among five points a
+consecutive gap is at most $2\pi/5$, giving a squared chord at
+most $(8/3)\sin^2(\pi/5)=(5-\sqrt5)/3<1$.
+\end{proof}
+
+In particular, in a set of $n$ points a noncontact $xy$ has
+weight at most one if
+\begin{equation}\label{eq:weight}
+ |N_H(x)\cup N_H(y)|\le n-d-1 ,
+\end{equation}
+where $N_H(x)$ denotes the set of neighbours in $H$. Indeed this
+union includes both endpoints, and its complement consists of
+common contacts.

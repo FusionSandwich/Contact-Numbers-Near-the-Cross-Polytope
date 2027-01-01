@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{amsart}
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{paperTT}{}
+\DeclareFontShape{TU}{paperTT}{m}{n}{<-> \UnicodeFontFile{lmmono10-regular}{}}{}
+\renewcommand{\ttdefault}{paperTT}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hmargin=0.95in,vmargin=0.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Contact numbers near the cross-polytope: electronic supplement on geometry and verification},
+  pdfauthor={Joshua Smandych}}
+\title[Geometry and verification]{Contact numbers near the cross-polytope\\
+Electronic supplement: geometry and verification}
+\author{Joshua Smandych}
+\email{joshua.smandych@etud.polymtl.ca}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\raggedbottom
+This guide accompanies the full proof files. It explains where
+geometric hypotheses enter the computations and gives additional
+checks on the terminal arguments. All sets are arbitrary separated
+sets in Euclidean space. We count unordered pairs and use contact
+length $\sqrt2$ unless otherwise specified. Write $m$ for the
+number of noncontacts.
+\section{Which inequalities suffice?}
+With $2d+4$ points the candidate contact maximum is
+$2d^2+2d+2+4\varepsilon_d$ for $d\ge8$, where $\varepsilon_d$
+indicates that $d+1$ is an odd square. It is therefore enough to
+rule out $m\le5d+3-4\varepsilon_d$. In particular the budget
+at $d=24$ is 119, not 123. At $d=8$ it is 39.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$d$ & Last improving budget & Decisive input\\
+\midrule
+3 & 19 & Nine-point bound and circle orders\\
+4 & 23 & Four graphs, two geometric exclusions\\
+5 & 26 & Two Petersen residues\\
+6 & 30 & Empty affine-support list\\
+7,8 & 35,39 & Deletion and weighted simplex arguments\\
+9,10 & 48,53 & Persistent negative direction and inverse search\\
+11,12 & 58,63 & Original weights and path constraints\\
+13--23 & $5d+3$ & Degree suppression and completion\\
+24 & 119 & Exceptional completion\\
+25,26 & 128,133 & Incident-edge bound and completion\\
+$\ge27$ & $5d+3-4\varepsilon_d$ & High-dimensional theorem\\
+\bottomrule
+\end{tabular}
+\end{center}
+For dimensions four to six use the corrected finite companion.
+The graph search deletes a vertex of maximum noncontact degree $r$.
+The parent has $m-r$ edges and each newly chosen neighbour has
+parent degree less than $r$. This last inequality concerns the
+chosen neighbours only. A parent vertex already of degree $r$
+may remain unchosen. Thus the inverse construction must allow ties
+for the maximum. The deletion bound follows by summing the numbers
+of edges in all children, which gives $(n-2)m$. In particular
+the maxima 57 at $(5,13)$ and 79 at $(6,15)$ give respective
+initial floors $\lceil14\cdot21/12\rceil=25$ and
+$\lceil16\cdot26/14\rceil=30$. Coverage still needs the
+necessity of each geometric filter. The exact residue arrays
+are compared before the continuous arguments are applied.
+\section{Terminal graphs and the Euclidean rank constraint}
+See the joint proof, Sections 2--5, for the reduction to the three
+level-eleven graphs. Their nine point vertices and twelve line
+vertices encode four parallel classes of three lines. Each special
+class replaces its triangle by a new centre and three spokes.
+Write $s$ for the number of special classes. In dimension ten,
+deleting any maximum-degree vertex must preserve all 48 child
+edges. The proof in the article counts the promoted points.
+Equivalently, if $x$ centres are attached, each ordinary line
+must have $x$ unpromoted points. Each point belongs to $4-s$
+ordinary lines, so exactly $3x$ points remain unpromoted.
+The new vertex requires at least $x+9-3x$ neighbours. Since
+its degree is five, $x\ge2$. Equality uses both centres and
+three points. Its triangle count is zero, while an ordinary line
+has positive triangle count. The two maximum deletions cannot
+both give the unique child of that order.
+
+For dimension nine the 23-vertex graph cannot fit. In the other
+two cases every original edge is present, since all 48 are needed.
+Restore the missing isolate when $s=0$. There is a direct
+bordered-matrix test which avoids solving for any Euclidean coordinates.
+For $M_{ij}=1-\|x_i-x_j\|^2/2$ put
+\[
+ T=\begin{pmatrix}M&{\bf1}\\{\bf1}^{t}&0\end{pmatrix}.
+\]
+Then $\operatorname{rank}T\le11$. Indeed, adjoin the row
+$(0,0,\ldots,0,-2)$ to the rows $(1,x_i^t,\|x_i\|^2)$ and use
+the bilinear form $aa'+x^tx'-(ab'+ba')/2$ on $(a,x,b)$.
+Pivot the ten independent labels consisting of the nine points and
+the centre or isolate. Their principal matrix is the identity.
+The remaining matrix must have rank at most one and equals
+\[
+ \begin{pmatrix} S&r\\ r^t&-10\end{pmatrix},
+ \qquad S=-rr^t/10 .
+\]
+Here $r_i=1+\sum_p f_{ip}>0$, where $f_{ip}$ is the
+magnitude of the negative entry joining line $i$ to pivot $p$,
+zero for a missing incidence. Set $u_i=r_i/\sqrt{10}$.
+For each point, the four incident lines have no direct edges
+between them and intersect only there. Thus all six products of
+two of their ratios $f_{ip}/u_i$ are one. All four ratios are
+one, by positivity. The same holds at a special centre with three
+lines. On any ordinary line the diagonal equation gives
+$1-3u_i^2=-u_i^2$, so $u_i=1/\sqrt2$. The border requires
+$\sqrt{10}=r_i/u_i=3+\sqrt2$, impossible. There is an ordinary
+line in both cases. This one contradiction excludes both graphs
+without separate column-space and zero-sum tests.
+\section{Two checks on weighted inequalities}
+For the moment argument in dimensions eleven and twelve let
+$\lambda$ be the top eigenvalue of the normalized nonnegative
+matrix, remove it and $r$ eigenvalues equal to one, and let
+$b>0$ eigenvalues remain. The matrix has zero trace, so their
+mean is $a=-(r+\lambda)/b$. When $2(r+\lambda)\ge b$ and
+every remaining $x\le1$,
+\[
+ x^3-a^3-3a^2(x-a)=(x-a)^2(x+2a)\le0 .
+\]
+Summing gives $\sum x^3\le ba^3$, even when some of these
+eigenvalues are positive. The trace and second-moment inequalities
+alone would not justify applying concavity across zero.
+
+The last local inequality for dimension eleven has a separate
+one-variable check. Write
+$S(x)=125x/833+5x(x-97/20)^2/119$. On $[0,277/50]$
+split at the five interior integers. On each interval $[a,b]$
+the four Bernstein coefficients are the endpoint values together
+with $S(a)+(b-a)S'(a)/3$ and $S(b)-(b-a)S'(b)/3$.
+Their maximum over all intervals is $28183/28560<1$.
+The nine families in the local certificate contain 218 rectangles
+and 87,019 row-sum strips. The geometric derivation in the local
+proof is needed before these tests apply.
+\clearpage
+\section{Reproduction}
+Extract the proof archive in a clean directory. Compare its SHA-256
+digest with the distribution manifest. Use Python 3.12 with
+assertions enabled and Node.js 24. Run the following commands in
+that directory, keeping logs outside it.
+\begin{verbatim}
+python -IBS -X utf8 verify.py
+python -IBS -X utf8 short.py
+\end{verbatim}
+The first command checks the inventory and the recorded search.
+The second includes the first and runs the finite generators and
+rational certificates listed in the accompanying README. A timeout,
+missing file or failed check gives no conclusion.
+
+\subsection{Reverse enumeration in dimensions nine and ten}
+The accompanying source includes the detailed arguments cited
+in the article, along with exact arithmetic scripts. The short
+checks verify the stored graphs, lower constructions and finite
+inequalities. For coverage through level eleven the full inverse
+generator must be considered as well. The basic and rooted variants
+use the same implementation. The separate breadth-first search
+uses nauty, shared with the first implementation. In particular
+agreement does not independently test that library. The base
+orbit-size sum is checked by a separate labelled count. A zero-byte
+level-twelve file is an expected output only after all worker
+exits and the preceding levels have been checked. The directory
+\path{regenerated} contains all eight lists, the individual worker
+outputs and their logs. Run \path{verify.py} from the proof archive
+to check the recorded data and repeat the terminal tests.
+
+For a new enumeration use the qualification and regeneration
+commands in the proof archive's README. These require a C++17 compiler,
+compatible nauty headers and library, and the graph generator
+\texttt{nauty-geng}. The regenerated lists must have the following
+sizes after canonicalization.
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+Level&5&6&7&8&9&10&11&12\\
+\midrule
+Classes&414&68,249&209,370&7,507&92&12&3&0
+\end{tabular}
+\end{center}
+Agreement of the sizes alone is insufficient. The driver checks
+the census, the worker partitions and the surviving graphs, then
+tests the three terminal cases. Preserve the complete output,
+including \path{complete.json}, after a successful run.
+
+\subsection{Lean proofs}
+The \href{https://github.com/FusionSandwich/Contact-Numbers-Near-the-Cross-Polytope}{repository}
+contains two project directories with overlapping module names.
+Use each from its own directory with Lean 4.36.0 and the pinned
+Mathlib revision. In \path{formal/}, run \texttt{python3 -B check.py}
+after preparing the dependencies. This builds the library and checks
+the axioms of the listed declarations, including \path{all_dimensions}.
+The optional \path{Scope.lean} compares its formula with the table.
+In \path{lean/}, the checks of terminal data and witnesses correspond to
+\path{lean/selected} in the proof archive. The exact-value assembly
+in this smaller project takes explicit upper bounds as hypotheses.
+
+\subsection{Scope}
+The offset formulas concern positive dimensions. They do not
+classify four-addition maximizers in general. In the stability
+theorem from dimension 29 the exceptional exponent depends on
+$d$ being an odd square, whereas the contact correction depends
+on $d+1$ being an odd square.
+\end{document}
+

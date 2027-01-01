@@ -1,0 +1,70 @@
+\section{An explicit bound for \texorpdfstring{$2d+j$}{2d+j} points}
+\label{sec:general}
+For a fixed number $j$ of additional points,
+Bitmatico \cite[Theorem~1]{BitLarge} gives containment under the
+condition $e(X)<(j+2)(d-1)$ for sufficiently large $d$. For the
+smaller range $e(X)\le(j+1)d+c$ with $c$ fixed, we can give
+an explicit dimension by combining Lemma~\ref{lem:extract} with
+a trace estimate.
+
+\begin{corollary}\label{cor:j}
+Let $j\ge1$ be an integer, $c\ge0$, $L=j+2$ and $K=8L^2$.
+If $d\ge\max\{2c+3,4(K+1)^4\}$, every separated set of $2d+j$
+points in $\R^d$ with $e(X)\le(j+1)d+c$ contains a copy of $V_d$.
+\end{corollary}
+\begin{proof}
+It suffices to remove all supercritical components by deleting
+at most $d/2$ points. Indeed, \eqref{eq:budget} then gives
+$j\le i\le d/2$ and
+\[
+ e(X)\ge(i+1)(d+j-i)=(j+1)d+(i-j)(d-i-1).
+\]
+This forces $i=j$ since $d/2-1>c$.
+
+Discard the $q$ vertices of degree greater than $K$, leaving $Y$
+of size $m$. Since $e(X)\le Ld$, we have $q\le2Ld/K=d/(4L)$.
+If a connected subset $C$ of $Y$ with at most $(K+1)^3$ points
+has top eigenvalue at least one, discard $C$ and its neighbours in
+$Y$. This costs at most $(K+1)^4\le d/4$ further deletions. Apply
+Lemma~\ref{lem:spectrum} to the remaining set together with $C$.
+Since $C$ is now a separate component, all components outside it
+must be subcritical.
+
+Otherwise every principal submatrix of $I-N[Y]$ of order at most
+$(K+1)^3$ is positive definite. Choose an independent set $A$ in
+$H[Y]$ of size
+\[
+ a\ge\frac{m^2}{m+2e(Y)}\ge\frac{d}{2L}.
+\]
+Indeed, keeping vertices earlier than all their neighbours in a
+random ordering gives expected size $\sum_v(1+\deg v)^{-1}$.
+Apply Cauchy--Schwarz and use $m\ge3d/2$, $e(Y)\le Ld$.
+
+Eliminate the identity block on $A$ by taking its Schur complement
+on $F=Y\setminus A$,
+\[
+ T=I-N[F]-N[F,A]N[A,F].
+\]
+Every principal submatrix of $T$ on at most $1+K^2$ indices is
+positive definite. Before elimination it suffices to include the
+neighbours of these indices in $A$, at most
+$(1+K^2)(1+K)\le(K+1)^3$ indices in all. Scale rows and columns by
+the inverse square roots of the diagonal entries to obtain $I-B$,
+where $B$ is entrywise nonnegative with zero diagonal. Each row
+of $B$ is supported within graph distance two, hence has at most
+$K^2$ nonzero entries. Its Euclidean norm is at most one. Indeed,
+on that index and its support $I-B$ is positive definite, and
+the nonnegative symmetric submatrix of $B$ has operator norm
+equal to its largest eigenvalue. Thus every row sum is at most $K$.
+
+By congruence and Lemma~\ref{lem:spectrum}, $B$ has at most one
+eigenvalue above one, and eigenvalue one has multiplicity at least
+$m-d-2$. Apply $p(t)=(2-t)(1+t)^2=2+3t-t^3$, nonnegative on
+$t\le1$. The possible larger eigenvalue contributes at least $-K^3$,
+so
+\[
+ 4(m-d-2)-K^3\le\tr p(B)=2(m-a)-\tr B^3\le2(m-a).
+\]
+Substituting $m=2d+j-q$ gives $a-q\le4-j+K^3/2$, contradicting
+$a-q\ge d/(4L)\ge(K+1)^4/L$ since $K=8L^2$.
+\end{proof}

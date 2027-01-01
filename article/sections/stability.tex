@@ -1,0 +1,69 @@
+\section{Stability from the number of short pairs}\label{sec:stability}
+
+We finish the proof of Theorem~\ref{th:stable}. Fix $d\ge5$ and
+$n=2d+2$. Write $G_\delta(X)$ for the graph joining pairs whose
+squared distances are in $[1,1+\delta]$. We are given only its edge
+count. We explain why a correspondence with the contacts of a
+single maximizing framework follows.
+
+\subsection{Compactness}
+An exact maximizer has connected contact graph. Otherwise translate
+one component towards the rest until a new contact is made. For
+example, move one of its vertices towards a vertex of another
+component, stopping as soon as a cross distance reaches one.
+This preserves every old contact, contradicting maximality.
+
+Suppose $\delta_j\to0$ and the separated sets $X_j$ have at least
+$f_d(n)$ counted pairs. Pass to a subsequence with the same labelled
+graph $G_{\delta_j}(X_j)$ throughout. Each component has diameter
+at most $(n-1)\sqrt2$ once $\delta_j\le1$. If the graph were
+disconnected, translate its components to fixed mutually distant
+balls, keeping all cross distances at least two. A subsequential
+limit would be a separated set with at least $f_d(n)$ contacts and
+disconnected contact graph, an impossibility.
+
+The graph is therefore connected for all sufficiently small
+tolerances under the stated count condition. After translating
+one point to zero we can take a convergent subsequence without
+changing any distances. Every counted pair becomes a contact in
+the limit. The maximum allows no further contacts, so the limit is
+a maximizer with precisely the fixed graph. In particular, given
+any neighbourhood size, every such set for small enough tolerance
+is within that distance of a labelled maximizer with the same
+graph, up to isometry. Otherwise a contrary sequence would give
+the limit just described.
+
+\subsection{The linear estimate}
+Fix an ordered representative $Y=(y_1,\ldots,y_n)$ of a maximizing
+type. Align a nearby set to minimize $\sum_i|x_i-y_i|^2$ over
+Euclidean isometries, with the correspondence just obtained.
+A minimum exists by matching centroids and using compactness of
+the orthogonal group. For $u_i=x_i-y_i$, differentiation along
+translations and rotations gives
+\[
+ \sum_i u_i\cdot(b+\Omega y_i)=0
+ \qquad(b\in\R^d,\ \Omega^{\mathsf T}=-\Omega).
+\]
+On this orthogonal complement of the trivial motions the linear
+map
+\[
+ D_Yu=\bigl(2(y_i-y_j)\cdot(u_i-u_j)\bigr)_{\{i,j\}\in E_Y},
+\]
+where $E_Y$ is the set of contacts of $Y$, is injective by
+Section~\ref{sec:rigidity}. Thus $\|D_Yu\|_\infty\ge c_Y\|u\|_2$
+for some $c_Y>0$ by compactness of the unit sphere in that subspace.
+Expanding each counted squared distance gives
+\[
+ c_Y\|u\|_2\le\delta+\max_{\{i,j\}\in E_Y}|u_i-u_j|^2
+ \le\delta+2\|u\|_2^2 .
+\]
+For $\|u\|_2\le c_Y/4$ we obtain $\max_i|u_i|\le2\delta/c_Y$.
+The list is finite, and the compactness argument puts us within
+the required neighbourhoods. Taking the largest of these constants
+proves the theorem.
+
+The order in $\delta$ is sharp. Dilate a maximizer by
+$\sqrt{1+\delta}$. Its old contacts are counted, and its minimum
+distance is $\sqrt{1+\delta}$. The endpoints of a unit edge in
+any comparison maximizer show that the maximum displacement is at
+least $(\sqrt{1+\delta}-1)/2$.

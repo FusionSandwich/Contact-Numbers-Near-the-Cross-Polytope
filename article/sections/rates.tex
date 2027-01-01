@@ -1,0 +1,163 @@
+\section{How the contact graph controls displacement}\label{sec:rate}
+
+We return to unit distances. A short pair is one with squared
+distance in $[1,1+\delta]$. The next criterion separates two issues:
+recognizing which pairs should touch, and controlling how far the
+centres must move. For related quantitative estimates with specified
+edges see Holmes-Cerfon, Theran and Gortler \cite{Almost}.
+
+Fix $n\ge2$ and $d\ge1$. Say that an exponent $\alpha>0$ works
+if, for sufficiently small $\delta>0$, every separated $n$-point
+set with at least $f_d(n)$ short pairs can be matched to a maximizer
+with those pairs as its contact graph and maximum displacement at
+most $C_{d,n}\delta^\alpha$.
+
+At a labelled maximizer $Y$, take the orthogonal complement $S$
+of the trivial motions as in Section~\ref{sec:stability}.
+On its contact edges define
+\[
+ (Du)_{ij}=2(y_i-y_j)\cdot(u_i-u_j),\qquad
+ Q(u)_{ij}=|u_i-u_j|^2 .
+\]
+We call the contact framework second-order rigid if
+\[
+ u\in S,\quad Du=0,\quad Q(u)+Dw=0
+ \quad\Longrightarrow\quad u=0
+\]
+for arbitrary $w$. The normalization corresponds to the path
+$Y+tu+t^2w$.
+
+\begin{theorem}\label{th:rates}
+Suppose there are finitely many maximizers up to congruence.
+Exponent one works if and only if all are infinitesimally rigid.
+Exponent $1/2$ works if and only if all are second-order rigid.
+If the second condition holds and the first fails, no exponent
+larger than $1/2$ works.
+\end{theorem}
+
+\begin{proof}
+The compactness argument in Section~\ref{sec:stability} applies
+unchanged to arbitrary fixed $n,d$. It identifies the graph and
+puts the configuration, after optimal alignment, in any prescribed
+neighbourhood of one of finitely many labelled representatives.
+Writing $X=Y+z$, we have $z\in S$ and
+$\|Dz+Q(z)\|_\infty\le\delta$. Injectivity on $S$ gives the
+linear estimate exactly as before.
+
+For the square-root estimate it suffices locally to have
+$\|Dz+Q(z)\|_\infty\ge c\|z\|_2^2$ on $S$.
+Otherwise there are nonzero $z_k\to0$ with residual
+$o(\|z_k\|_2^2)$. Pass to a limit $u$ of $z_k/\|z_k\|_2$.
+Dividing by $\|z_k\|_2$ gives $Du=0$. Dividing instead by
+$\|z_k\|_2^2$ shows that $-Q(u)$ lies in the closed image of $D$ on $S$, which is its full image since $D$ annihilates trivial motions.
+This contradicts second-order rigidity since $\|u\|_2=1$.
+
+Conversely, let $0\ne u\in S$ satisfy $Du=0$.
+The points of $Y+tu$ remain separated for small $t>0$ and all
+old contacts have squared lengths $1+O(t^2)$. If also
+$Q(u)+Dw=0$, the path $Y+tu+t^2w$ has squared contact lengths
+$1+O(t^3)$. Dilation by $1+Kt^3$ for a sufficiently large fixed
+$K$ restores separation while keeping these errors $O(t^3)$.
+In each case all old noncontacts stay bounded away from contact.
+
+Both paths have distance at least a positive multiple of $t$
+from the maximizing sets, including all relabellings. Indeed
+only the orbit through $Y$ can approach $Y$ among the finitely
+many distinct closed labelled orbits. Its tangent space consists
+of the trivial motions. To see the tangent assertion directly,
+subtract centroids and choose a basis from the centred points for
+their span. If orthogonal images differ by $O(t)$, then on this
+basis the differences divided by $t$ have a convergent subsequence.
+Preservation of inner products makes the limiting map skew on
+the span after projection, and it extends to a skew map of the
+whole space as in Section~\ref{sec:rigidity}. Thus distance $o(t)$
+along any subsequence would make $u$ trivial. Comparing with
+$\delta=Ct^2$ or $Ct^3$, respectively, proves the converses and
+the assertion on larger exponents.
+\end{proof}
+
+The local arguments above only require the specified edges. In
+particular second-order rigidity at a single framework implies
+isolation among exact realizations of those edges near it, up to
+congruence. We use this observation without a classification at
+$2d+4$.
+
+\begin{proposition}\label{prop:square}
+Let $d=s^2\ge29$ with $s$ odd. At $2d+4$ there is a maximizer
+whose space of infinitesimal motions modulo trivial motions has
+dimension four, yet which is second-order rigid. Its best local
+displacement exponent is $1/2$. Consequently no exponent greater
+than $1/2$ works globally at this size in these dimensions.
+\end{proposition}
+
+\begin{proof}
+Rescale to contact length $\sqrt2$. Use $O$ and four points
+$(\sigma_i,0)/(s-1)$ with $\sigma_i\in\{\pm1\}^{d-1}$.
+Use disjoint negative masks of size $(s-1)^2/4$ each, which fit
+since $(s-1)^2\le d-1$. Their pairwise Hamming distances are
+$(s-1)^2/2$, so the four points touch each other. Each touches
+$d-1$ poles and misses both poles on the last axis. Indeed its
+squared norm is $1+2/(s-1)$. This gives the maximum in
+Theorem~\ref{th:four} since $s^2+1$ is not a square.
+
+For a point $x$ near any addition put
+\[
+ v=2x/(|x|^2-1),\qquad R=\sqrt{1+|v|^2},\qquad x=v/(R-1).
+\]
+These are smooth inverse coordinates. The contact equations to
+signed poles fix the ordinary coordinates of $v$ to the respective
+signs. Between additions the equation is $v_i\cdot v_j=R_i+R_j-2$.
+These equations differ from squared edge errors by smooth nonzero
+factors, by substitution. With the core fixed this leaves just the
+last entries $b_i$ of $v_i$ and the equations
+\[
+ \sqrt{s^2+b_i^2}+\sqrt{s^2+b_j^2}-b_ib_j=2s,\qquad i<j.
+\]
+All their derivatives vanish at zero. Since the core itself is
+infinitesimally rigid and spans the space, the four free derivatives
+give exactly four nontrivial degrees of freedom.
+
+Suppose a path preserves squared edge lengths through second order,
+with errors $O(t^3)$. By infinitesimal rigidity of the core, a
+translation and a rotation depending smoothly on $t$ can remove
+its first-order term. With that term zero its second-order term
+is again an infinitesimal motion. Remove it in the same way,
+using a translation of order $t^2$ and a rotation $\exp(t^2\Omega)$.
+Thus the poles are fixed up to $O(t^3)$, and the ordinary entries
+of $v_i$ equal their signs up to $O(t^3)$. Writing
+$b_i=t a_i+O(t^2)$, the equations above yield
+\[
+ a_i^2+a_j^2=2s a_i a_j\qquad(i<j).
+\]
+If any entry vanishes all vanish. Otherwise they have one sign.
+For any two magnitudes the larger divided by the smaller must be
+$s+\sqrt{s^2-1}>1$, impossible already for three ordered magnitudes.
+This proves second-order rigidity.
+
+The local upper estimate and isolation follow from the proof of
+Theorem~\ref{th:rates}. A straight perturbation in a nontrivial
+infinitesimal direction gives the matching lower bound. Isolation
+suffices here because any maximizers approaching this example must
+eventually have precisely its edges, by the strict gaps and maximal
+count. Thus more distant types cannot improve the estimate.
+\end{proof}
+
+\paragraph{A distance tolerance for finite configurations.}
+If each centre moves by at most $\eta$, every pair length changes
+by at most $2\eta$. If the shortest noncontact has length $1+g$
+and $4\eta<g$, the threshold $1+g/2$ therefore recovers exactly
+the original contact graph, even for observations with slight
+overlaps. Conversely, for the displacement estimates a measured
+packing with squared distances at least $1-\epsilon>0$ and at
+least $f_d(n)$ squared distances at most $1+\delta$ can be
+normalized by dividing lengths by $\sqrt{1-\epsilon}$. The new
+tolerance is $(\delta+\epsilon)/(1-\epsilon)$. In the regimes
+where an exponent works this gives the corresponding estimate
+after normalization. For $0<\alpha\le1$ it also gives the same
+order before normalization: centre one point at the origin and
+use the bounded diameter from the connected short-pair graph.
+This distinction between identifying neighbours and recovering
+positions can guide the interpretation of finite equal-ball
+models. The estimates concern geometry alone and imply no
+force law, thermal behaviour or physical validation.
+

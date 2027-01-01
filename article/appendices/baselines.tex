@@ -1,0 +1,28 @@
+\section{The line and the plane}\label{app:low}
+
+These classical cases give baselines for the offsets in this paper.
+On the line, order the points as $x_1<\cdots<x_n$, with $n\ge1$.
+Every gap is at least one. A nonconsecutive pair spans at least two
+gaps, so only the $n-1$ consecutive pairs can touch. Equality holds
+precisely for the chain $x_i=x_1+i-1$, unique up to isometry. Hence
+$f_1(n)=n-1$, in particular $f_1(3)=2$, $f_1(4)=3$, $f_1(5)=4$ and $f_1(6)=5$.
+
+There is a direct recovery estimate as well. If $0\le\delta<3$ and
+$n-1$ squared distances lie in $[1,1+\delta]$, they must be those of
+all the consecutive pairs. Each gap exceeds one by at most
+$\sqrt{1+\delta}-1\le\delta/2$. The residuals $x_i-(i-1)$ therefore
+increase weakly over an interval of length at most $(n-1)\delta/2$.
+Translating the unit chain by the midpoint of this interval moves
+each point by at most $(n-1)\delta/4$.
+
+In the plane Harborth's theorem \cite{Harborth}, also stated in
+\cite[Theorem~3.1]{BezdekKhan}, gives
+\[
+ f_2(n)=\left\lfloor 3n-\sqrt{12n-3}\right\rfloor
+ \qquad(n\ge2).
+\]
+The same formula gives zero for $n=1$. Since $\lfloor 3n-\sqrt{12n-3}\rfloor=3n-\lceil\sqrt{12n-3}\rceil$,
+the radicands for $n=5,6,7,8$ are $57,69,81,93$.
+Thus $f_2(5)=7$, $f_2(6)=9$,
+$f_2(7)=12$ and $f_2(8)=14$. No higher-dimensional formula is
+needed for these values.

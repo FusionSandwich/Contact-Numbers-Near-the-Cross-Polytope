@@ -1,0 +1,4 @@
+Copyright (c) 2026 Joshua Smandych, solely as to original material and rights held by the author.
+
+The author elects MIT + NO CLAUDE License (MITNC-1.0), SPDX LicenseRef-MITNC-1.0. LICENSE contains the exact upstream text, including its original copyright notice, sourced from https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE.
+This is not standard MIT and is not a CC BY license. It does not alter the licenses, copyright or other rights of any cited, inherited or third-party materials. Third-party material is not relicensed by this notice. No assertion is made that exclusively AI-generated material gives rise to copyright; the scope is limited to rights the author holds.

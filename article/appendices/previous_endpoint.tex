@@ -1,0 +1,182 @@
+\section{The value and equality cases for \texorpdfstring{$2d+1$}{2d+1} points}
+\label{app:previous}
+
+We prove the $2d+1$ assertions of Theorem~\ref{th:values}, including
+the uniqueness used in Section~\ref{sec:four}. The only inputs from
+Section~\ref{sec:tools} are the cap calculation and
+Lemma~\ref{lem:spectrum}.
+
+\subsection{Finding a simplex}
+Let $C$ be the supercritical component of $H$ on $2d+1$ points.
+Write $v_C,e_C$ for its numbers of vertices and edges, and
+$\alpha(C)$ for its independence number. If $N[C]$ has $s$ positive
+eigenvalues, then
+\begin{equation}\label{eq:forest}
+ d\le s\le v_C-\alpha(C)\le(e_C+1)/2.
+\end{equation}
+Indeed $C$ carries at least $d$ eigenvalues at least one by
+Lemma~\ref{lem:spectrum}. The coordinate space of an independent
+set has zero quadratic form, so it intersects the positive
+eigenspace trivially. Finally, delete one end of each of the
+$e_C-v_C+1$ edges outside a spanning tree. The remaining forest
+has an independent set of at least half its vertices, giving the
+last inequality.
+
+In particular $e(X)\ge2d-1$. If $e(X)\le2d$ and all edges lie in
+$C$, integrality in \eqref{eq:forest} gives $v_C-\alpha(C)=d$.
+Including the isolated vertices gives $d+1$ mutually touching
+points. We begin with this case.
+
+\subsection{Distances to the simplex}
+Centre the unit simplex $v_0,\ldots,v_d$ at zero. Then
+$v_i\cdot v_j=(\delta_{ij}-1/(d+1))/2$.
+For each of the other $d$ points $z$, put
+$w_i=|z-v_i|^2-1\ge0$ and $S=\sum_i w_i$. Since
+$\sum_i v_i v_i^{\mathsf T}=I/2$ and $\sum_i v_i=0$, expansion
+of the distances gives
+\begin{align}
+ z&=-\sum_i w_i v_i,\qquad (d+1)|w|^2=d+2+2S+S^2,
+       \label{eq:chart}\\
+ |z-z'|^2-1&=\frac{(1+S)(1+S')}{d+1}-w\cdot w'.
+       \label{eq:extras}
+\end{align}
+Thus the vector $w$ determines $z$, and its support records
+exactly which simplex vertices it misses. Empty support is
+impossible. A singleton support $\{j\}$ gives $w_j=(d+2)/d$.
+This point, the reflection of $v_j$ in the opposite facet, will
+be called a mirror. Two distinct mirrors are at distance
+$(d+2)/d$. Contact with mirror $j$ requires
+\begin{equation}\label{eq:mirror}
+ (d+2)w_j=2(1+S).
+\end{equation}
+
+We need two observations about points with support of size two.
+If such a point touches mirror $0$, its support is $\{0,b\}$ and
+$w_0=2(1+w_b)/d$ by \eqref{eq:mirror}. Substitution in
+\eqref{eq:chart} gives roots $-1$ and $(d+2)/d$ for $w_b$. Hence
+\[
+ w_b=(d+2)/d,\qquad w_0=4(d+1)/d^2 .
+\]
+Two distinct such points have different labels $b$, so their
+distance is $(d+2)/d$ by the formula for $z$. Moreover a point
+of support two cannot touch two mirrors. That would force
+$w_0=w_1=2/(d-2)$, for which the left side of the norm equation
+minus the right side is $-d(d^2-2d-4)/(d-2)^2\ne0$ for integer
+$d\ge3$.
+
+\subsection{Counting the misses}
+Let $r$ denote the number of mirrors,
+$T=\sum_{\text{nonmirrors}}(|\supp w|-2)$ among the extra points,
+and $B$ the number of noncontacts among extra points other than
+pairs of mirrors. Then
+\begin{equation}\label{eq:mirrorcount}
+ e(X)=2d-r+\binom r2+T+B .
+\end{equation}
+If $e(X)=2d-1$, all edges lie in $C$ by \eqref{eq:forest}, so
+the simplex argument applies. Necessarily $r=1$ or $2$ and
+$T=B=0$. With one mirror, at least two other points of support
+two touch that mirror and each other. With two mirrors, at least
+one point of support two touches both. Each case contradicts the
+observations above. Therefore $e(X)\ge2d$ for $d\ge3$, with
+equality attained by $V_d$ and a cap. This proves the value.
+
+Now assume $d\ge4$, $e(X)=2d$ and all edges still lie in $C$.
+By \eqref{eq:mirrorcount}, $r\le3$. For $r=3$ a point of support
+two must touch all three mirrors, which is impossible. For
+$r=1,2$ we have $T+B=1$.
+\begin{itemize}
+\item With one mirror and $T=1$, at least $d-2\ge2$ points of
+support two must touch that mirror and each other. If $T=0$ and
+one point misses the mirror, at least two others touch it, giving
+a second noncontact. If none misses it, the $d-1\ge3$ points
+touching it miss one another.
+\item With two mirrors and $T=1$, at least $d-3\ge1$ points of
+support two touch both. If $T=0$, each of $d-2\ge2$ points misses
+a mirror, again exceeding $B=1$.
+\end{itemize}
+Hence $r=0$, all supports have size two and the extra points
+touch pairwise.
+
+Put $L=\sqrt{d+1}$, $t=(1+S)/L$ and $u=w/t$. By
+\eqref{eq:chart}--\eqref{eq:extras}, touching extra points have
+$u\cdot u'=1$, and the two positive coordinates $p,q$ of $u$
+satisfy
+\begin{equation}\label{eq:arc}
+ (L-p)(L-q)=d/2,\qquad L-p-q=1/t>0 .
+\end{equation}
+Indeed $|u|^2-1=(L-p-q)^2$. Thus either coordinate on a fixed
+support determines the point.
+
+The two-element supports intersect pairwise, so they form a star
+or are contained in the edges of a triangle. A repeated support
+and a different support meeting it at one index would force equal
+coordinates there on the repetitions, making the points identical
+by \eqref{eq:arc}. Nor can all supports be identical. In that case
+three mutually touching points would lie on the common contact
+circle of the other $d-1$ simplex vertices. Its squared radius
+is $d/(2(d-1))$, whereas their equilateral triangle determines
+a circle of squared radius $1/3$. Since $d\ge4$, the supports
+therefore form a star with $d$ distinct leaves.
+
+Label the centre $0$. The products of any two central coordinates
+are one, hence each central coordinate is one. Equation
+\eqref{eq:arc} gives $u_b=(L-1)/2$, $t=2/(L-1)$ on leaf $b$.
+Thus $w_b=1$, $w_0=2/(L-1)$. These are the distances obtained by
+taking the simplex to be the positive coordinate vertices of
+$V_d$ together with their cap $v_0$, and the extra points to be
+the negative vertices. Equation~\eqref{eq:chart} proves congruence.
+
+\subsection{A separate noncontact pair}
+The last possibility in \eqref{eq:forest} is $e_C=2d-1$ with one
+edge outside $C$. This is a subcritical pair of weight $0<w<1$.
+The other points $Y$ all touch both ends. With $m=d-1\ge3$,
+they lie on a sphere of squared radius $(3-w)/4$ in the
+$m$-dimensional bisector. Normalize about the midpoint to unit
+vectors. Contacts now have inner product $\beta=(1-w)/(3-w)>0$,
+and all other inner products are smaller. Their Gram matrix is
+\[
+ G=(1-\beta)(I-N[Y])+\beta J,\qquad \rk G\le m ,
+\]
+where $N[Y]$ uses the original distances. Since $|Y|=2m+1$,
+$G-\beta J$ is nonpositive on a subspace of dimension at least
+$m+1$. Hence $N[Y]$ has at least $m+1$ eigenvalues at least one,
+all carried by $C$. With $e_C=2m+1$ the bound
+\eqref{eq:forest} is tight with $m+1$ in place of $d$. Thus
+$H[Y]$ has independence number $m$.
+
+Choose $m$ mutually touching normalized vectors $t_i$ in $Y$.
+Their Gram matrix is $aI+\beta J$, where $a=1-\beta>0$, so
+they form a basis. For any further normalized vector $z$ put
+$\delta_i=\beta-z\cdot t_i$, $\sigma=\sum_i\delta_i$ and
+$q=1+(m-1)\beta$. The inverse Gram matrix
+$a^{-1}(I-\beta J/q)$ gives
+\begin{align*}
+ q|\delta|^2-\beta\sigma^2
+   &=a^2(1+m\beta)+2\beta a\sigma,\\
+ qa(z\cdot z'-\beta)
+   &=q\delta\cdot\delta'-\beta\sigma\sigma'
+       -\beta a(a+\sigma+\sigma').
+\end{align*}
+Each $\delta\ge0$ is nonzero, determines $z$, and records its
+misses among the basis vectors. Disjoint supports cannot touch.
+For singleton support the unique positive entry is
+$\mu=a(1+m\beta)/[1+(m-2)\beta]$. If $r$ of the $m+1$ further
+points have singleton support, counting as in \eqref{eq:mirrorcount}
+gives
+\[
+ 2m+1=e(Y)\ge2m+2-r+\binom r2 .
+\]
+Thus $r=1$ or $2$, all other supports have size two and all pairs
+among the further points touch except pairs of singletons.
+
+For $r=1$ label the singleton $0$. Each other point has support
+$\{0,k\}$ with entries $x,y$. Contact with the singleton gives
+$x=2\beta(a+y)/[1+(m-2)\beta]$. Substitution in the norm equation
+gives $y=-a$ or $y=\mu$, so only one point is possible per label
+$k$. There are $m-1$ labels for $m$ points. For $r=2$ every
+other point must have support $\{0,1\}$ and touch both singletons.
+Subtracting the two contact equations gives $q\mu(x-y)=0$.
+With $x=y$ the remaining linear equation has nonzero constant
+term $\beta a(a+\mu)$, so at most one point is possible.
+We need $m-1\ge2$. This excludes the separate pair and proves
+uniqueness. \hfill$\square$

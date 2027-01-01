@@ -1,0 +1,72 @@
+\section{Constructions and the one-point extension problem}\label{sec:three_constructions}
+In Sections~\ref{sec:three_constructions}--\ref{sec:three_trees} we
+multiply coordinates by \(\sqrt2\), so contact has squared distance
+two. Write \(O=\sqrt2 V_d=\{\pm e_i:1\le i\le d\}\) for the same regular
+cross-polytope in this normalization, and \(k=e(X)\) for the number
+of noncontacts. The threshold \(M_d\) is unchanged from Section~\ref{sec:intro}.
+The classification in Theorem~\ref{th:list} is already established;
+we use it to determine the maximal one-point extension and to settle
+the value at \(2d+3\) points. The scaled exceptional coordinates and
+the companion formula are recalled for use in the extension proof.
+
+\paragraph{The five-dimensional configuration.}
+The configuration \(\Exc\) of \eqref{eq:exception} has the following scaled coordinates.
+\begin{equation}\label{j3:exception}
+\begin{aligned}
+ &\pm e_i\ (1\le i\le3),\qquad P=e_4,\qquad Q=(-3e_4+4e_5)/5,\\
+ &Z_\sigma=(\sigma_1,\sigma_2,\sigma_3,1,2)/2
+ \qquad(\sigma_i=\pm1,\ \sigma_1\sigma_2\sigma_3=1).
+\end{aligned}
+\end{equation}
+Among the first eight points the noncontacts are the three opposite
+pairs and \(PQ\), of squared lengths \(4,4,4,16/5\).
+The four \(Z_\sigma\) touch one another, \(P,Q\), and one end of
+each opposite pair. As proved in Section~\ref{sec:exceptional}, this gives \(66-16=50\) contacts.
+Adjoin \(-e_5\). It touches the six signed coordinate vectors and
+\(P\), and its squared distances to \(Q\) and the \(Z_\sigma\) are
+\(18/5\) and \(5\). Thus \(f_5(13)\ge57\).
+
+\paragraph{Orthoplex extensions.}
+The following calculation includes the lower bound of
+\cite[Section 3]{Moreno} and gives explicit solutions for the extra point.
+For \(x\) separated from \(O\), put \(a=(\norm{x}^2-1)/2\).
+Then \(|x_i|\le a\), with equality exactly at a contact with the
+corresponding signed vector. Necessarily \(a>0\).
+There are at most \(d\) contacts, with equality just for the
+\emph{caps} \(c s\), where
+\[
+ r=\sqrt{d+1},\qquad c=1/(r-1),\qquad s\in\{\pm1\}^d .
+\]
+Indeed \(dc^2=1+2c\). Two caps are separated exactly when their
+Hamming distance is at least \(M_d=1/(2c^2)=(r-1)^2/2\), with equality
+for a contact. Since \(M_d=(d+2)/2-r\), it is integral just for
+\(r=2m+1\), giving \(d=4m(m+1)\) and \(M_d=2m^2\).
+In that case take three masks of minus signs on disjoint sets of
+\(m^2\) positions each. All three caps touch one another.
+
+Suppose now \(M_d\notin\mathbb Z\). To touch \(d-1\) points of \(O\)
+and a specified cap, use signed permutations to write
+\[
+ x=(u,a,\ldots,a),\quad |u|<a,\qquad
+ y=c(1,s_2,\ldots,s_d),
+\]
+with \(h\) negative signs. The contact equation \(x\cdot y=a+c\)
+and the norm equation have the unique possible solution
+\begin{equation}\label{j3:hybrid}
+ L=d+1-r-2h,\qquad u=1-(L-1)a,\qquad
+ a=\frac{2L}{d-1+(L-1)^2}.
+\end{equation}
+Indeed substitution cancels a factor \(a>0\). Positivity requires
+\(L>0\), and \(u/a=(d-L^2)/(2L)\) gives \(r-1<L<r+1\),
+equivalently \(M_d-1<h<M_d\). Thus \(h=\lfloor M_d\rfloor\) works
+and is the only choice. Two disjoint sets of \(h\) minus signs
+among the last \(d-1\) positions are possible since
+\(2h\le d-1\). Their caps are separated since \(h\ge1\) and
+\(2h>M_d\). Both touch \(x\).
+This gives \(2d(d-1)+3d+1\) contacts.
+
+These bounds are sharp among configurations containing \(O\).
+In the nonintegral case, if \(b\) of three extra points are not caps,
+the three together give at most
+\(3d-b+3-\binom{3-b}{2}\le3d+1\) new contacts.
+In the integral case the bound \(3d+3\) is immediate.

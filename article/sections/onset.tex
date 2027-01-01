@@ -1,0 +1,99 @@
+\subsection{From a count of short pairs to an exact packing}
+
+The following threshold is very small. Its purpose is to make
+the compactness argument effective without specifying a graph.
+Put
+\begin{align*}
+ N&=nd+\tbinom n2,\quad L=4N+4,\quad J=5^N,\\
+ H&=n^2(4d+2)^2(10n^2)^4,\quad
+ A=J!\left(6^L+H(6+4H)^L\right)^J .
+\end{align*}
+
+\begin{theorem}\label{th:basin}
+Let $n\ge2$, $m=f_d(n)$, and let a separated set have at least
+$m$ short pairs. If $n^2\delta^2<1/A$, the short pairs form
+exactly the labelled contact graph of some maximizer.
+
+Suppose also that at every maximizer the residual $\xi$ of
+Lemma~\ref{lem:localbounds} is at least $a\rho^p$ for aligned
+displacements with $0\le\rho\le R$, where $a,p,R>0$ are uniform.
+If $m\delta^2<a^2R^{2p}$ as well, a maximizer with that graph lies
+at Euclidean distance at most $(\sqrt m\,\delta/a)^{1/p}$ in
+configuration space.
+\end{theorem}
+
+\begin{proof}
+Let $E$ consist of all short pairs. Use a real variable $s_{ij}$
+for each nonedge and put
+\[
+ F(X,s)=\sum_{ij\in E}(|x_i-x_j|^2-1)^2+
+ \sum_{i<j,\,ij\notin E}(|x_i-x_j|^2-1-s_{ij}^2)^2 .
+\]
+Its zeros give separated realizations of the prescribed edges.
+Work on the closed box of coordinate radius $10n^2$. Each component
+of $E$ has diameter at most $2(n-1)$ in the input.
+Translate the components so one vertex of each lies at $6nj e_1$
+for successive $j=0,1,\ldots$. This preserves separation, and
+all coordinates and the slack variables making the second sum
+zero fit in the box. Thus $F\le |E|\delta^2$ somewhere in the box.
+
+We claim that a positive minimum $\mu\le1$ on the box is at least
+$1/A$. The same holds on any nonempty closed subset if no minimizer
+lies on its boundary relative to the box. Minimize
+$F+z\sum_i t_i^6$ there, writing $t$ for all variables and taking
+$z>0$ tending to zero. Every limit point minimizes $F$ by uniform
+convergence. Thus eventually the subset imposes no local constraint.
+Pass to a subsequence in the relative interior of a single box face.
+Substitute its fixed coordinates in $F$, retaining $k\le N$ free
+variables. The resulting polynomial has degree at most four and
+integer coefficients of total absolute value at most $H$, by the
+triangle inequality before and after substitution. At our points
+\[
+ (6z)t_i^5=-\partial_i F\qquad(1\le i\le k).
+\]
+For each of the $5^k$ monomials with individual exponents below
+five, multiply by $F$ and repeatedly substitute these identities.
+Each substitution decreases total degree by at least two, so
+$L$ steps along any term suffice. Clearing by $(6z)^L$ gives a
+matrix $C(z)$ with entries in $\mathbb Z[z]$ and row coefficient
+sums in absolute value at most $H(6+4H)^L$. Indeed at each step
+multiply a reduced term by $6z$, or replace one fifth power by
+a derivative of coefficient norm at most $4H$.
+The monomial evaluation vector contains one, hence
+\[
+ P(z,y)=\det((6z)^L y I-C(z))
+\]
+vanishes at $y=F(t)$. This includes $k=0$. The leading term in
+$y$ shows $P\ne0$, and determinant expansion bounds the coefficient
+norm by $A$. Divide out the largest common power of $z$ and set
+$z=0$. This gives a nonzero integer polynomial with root $\mu$.
+After removing powers of $y$, the constant coefficient has modulus
+at least one, whereas the other terms at $\mu$ sum in absolute
+value to at most $A\mu$. This proves the claim.
+
+On the whole box the claim forces a zero. Maximality now gives
+$|E|=m$ and precludes additional contacts. Such a graph is
+connected, since otherwise one could translate a component until
+first contact with another, gaining an edge. Hence the relocation
+used above was a single translation.
+
+For the second assertion let $\mathcal Z$ be all labelled exact
+realizations with these contacts and separation, with no box
+restriction. Suppose the translated input has distance at least
+$R$ from $\mathcal Z$. Minimize $F$ on the part of the box with
+$\operatorname{dist}(X,\mathcal Z)\ge R$. Its minimum is positive
+and at most $m\delta^2$. At distance exactly $R$ a nearest
+realization exists by closedness, and the displacement is aligned
+since the entire orbit belongs to $\mathcal Z$. The edge terms
+alone then cost at least $a^2R^{2p}$. Thus no minimizer is on
+the relative boundary, contradicting the claim. At distance below
+$R$ the local estimate gives the asserted bound.
+\end{proof}
+
+In Theorem~\ref{th:conditioning} take the smallest listed $\beta$
+applicable to the given size and dimension and use $p=1$,
+$a=\beta/2$, $R=\beta/(2B)$. This makes the linear displacement
+estimate explicit, including its onset. Independently, observations
+of a known type with per-centre error less than $g/4$ recover its
+labelled graph at length threshold $1+g/2$ by the triangle
+inequality, even if the observations have small overlaps.

@@ -1,0 +1,243 @@
+\section{Four additional points with an explicit dimension bound}
+\label{sec:fouradd}
+
+Bitmatico \cite[Theorem~2]{BitLarge} gives the value for every fixed
+offset at least four in sufficiently high dimension. For offset four
+we give a concrete sufficient dimension, including containment at
+equality. The proof bounds the number of noncontacts incident
+with any prescribed set of vertices. A rank argument then forces
+a connected set with too many external neighbours.
+
+\begin{theorem}\label{th:four}
+For $d\ge29$, any separated $2d+4$ points in $\R^d$ with at most
+$5d+4$ noncontacts contain $V_d$. For $d=24$ and every $d\ge27$,
+\[
+ f_d(2d+4)=2d^2+2d+2+4\ind .
+\]
+\end{theorem}
+
+\begin{lemma}[Common cap, {\cite[Lemma~5]{BitLarge}}]\label{lem:companions}
+Let $d\ge8$ and $M_d\notin\mathbb Z$. Two points that each touch
+$d-1$ vertices of $O$ and the same cap cannot touch each other.
+\end{lemma}
+\begin{proof}
+Here is an algebraic verification in the notation of
+\eqref{j3:hybrid}. Work in the scale of Section~\ref{sec:three_constructions}
+and make the common cap positive. With $r=\sqrt{d+1}$,
+$h=\lfloor M_d\rfloor$, $D=d+1-2h$ and $L=D-r$, both points
+are sign vectors with one entry replaced by $v$, multiplied by $a$,
+where
+\[
+ v=(d/L-L)/2,\qquad q=(d/L+L)/2,\qquad 1/a=q-1.
+\]
+If their free positions agree, contact requires $(q-1)^2=2k$,
+where $k$ counts ordinary disagreements. For different positions
+their dot product must be $2a$, giving
+$2k=d-2q+\sigma v$ where $\sigma\in\{-2,0,2\}$ is the sum of
+the two signs opposite free entries. Thus one of $2L,2q,2d/L$
+would have to be an integer of the parity of $d$.
+
+If $r$ is irrational, $L$ and $d/L$ are irrational. Write
+\[
+ q-1=\left(\frac{D(D^2-1)}{2(D^2-r^2)}-1\right)
+       +\left(\frac{D^2-1}{2(D^2-r^2)}-1\right)r.
+\]
+The first coefficient is positive and the second negative since
+$D>2r-1$ and $(2r-1)^2>2r^2-1$. Thus $q$ and $(q-1)^2$ are
+irrational. If $r$ is integral it is even, $r\ge4$, $L=r$ and
+$q=r-1/(2r)$. Then $(q-1)^2$ is nonintegral, $2L$ is even
+while $d$ is odd, and neither $2q$ nor $2d/L$ is integral.
+\end{proof}
+
+\subsection{A deletion potential}
+
+\begin{proposition}\label{prop:threebudget}
+For $d\ge10$, at most $5d-8$ noncontacts among $2d+3$ points
+force $V_d$. Its vertices are exactly those with fewer than $d$
+noncontacts.
+\end{proposition}
+
+This extends the $4d+2$ budget of \cite{Moreno} by $d-10$.
+For sufficiently large $d$, \cite{BitLarge} gives $5d-6$.
+We give the argument jointly for offsets $j=3,4$, using the
+pruning and notation of Section~\ref{sec:three_deletion}.
+The component and pruning arguments there depend only on
+\eqref{j3:rank} and apply unchanged at $j=4$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:threebudget} and a reduction for four additions]
+Suppose there is no core. Use $k\le5d-8$ for $j=3$, and
+$k\le5d+4$, $d\ge24$ for $j=4$. The matrix cannot become positive
+semidefinite after any $d-1$ or fewer deletions. Otherwise take all
+original points on the resulting sphere, with $i$ outsiders and
+$q\ge d+j-i$ critical components, as in \eqref{j3:simple}.
+We have $j\le i\le d-1$, with equality at $j$ giving the core.
+If the critical components cover $u$ vertices, count $iq$ edges
+to the outsiders and $u-q$ tree edges. Outside these components
+at least $n-u-d-1$ edges remain by the simplex bound. Thus
+\[
+ k\ge(i+1)q,\qquad k\ge(i-1)q+d+j-1.
+\]
+At $i=j+1$ the first gives $(j+2)(d-1)$. For $j+2\le i\le d-1$
+the second gives at least $(j+2)d-j-3$ by concavity. Both
+contradict the respective budgets.
+
+After $s\le d-2$ deletions we therefore have persistence and
+nullity at least $d+j-2-s\ge j$. In the pruned block of order $b$
+and excess $c=e-b$ we have $c\ge1$. For $j=4$ in fact $c\ge2$.
+Indeed if $c=1$, the degree sum and absence of cut vertices
+force two degree-three vertices joined by three internally
+disjoint paths. A single degree-four vertex would separate two
+cycles. Eliminate singly attached groups, changing only diagonal
+entries. If every internal path matrix is nonsingular, its
+internal values are determined by the endpoint values in a
+kernel vector. Otherwise a singular internal path has nullity
+one by tridiagonal recurrence and its kernel generator is nonzero
+at both ends. Solvability there imposes a nonzero linear condition
+on the endpoint values. With both endpoint values zero the
+equation at one end imposes a nonzero relation among at most
+three path amplitudes. Thus nullity is at most $1+2=3$.
+
+Consider
+\[
+ P(b,c)=\min\{c/2,(3c+b)/10,(c+b)/5\}.
+\]
+Use the first minimizing term in case of ties. The active regions
+are $2c\le b$, $b<2c\le2b$ and $b<c$ respectively. Average degree
+$2+2c/b$ forces maximum degree at least $3,4,5$ in these regions.
+When we delete a maximum-degree vertex of the block and prune,
+$b$ decreases by at least one and $c$ by at least the degree
+minus one. Thus the active term drops by at least one, and so
+does $P$. At $s=d-2$ we have $P\ge1/2$ for three additions and
+$P\ge1$ for four, since a block with $c\ge2$ has $b\ge4$.
+For three, $P\le k/5-(d-2)\le2/5$, a contradiction.
+Each core vertex misses at most four vertices and an outsider
+misses at least $d$, giving the recognition rule.
+
+For four additions start instead after \emph{any} $a\le d-2$
+specified deletions, with $e_a$ remaining edges. The same
+calculation gives $1\le e_a/5-(d-2-a)$. Thus
+\begin{equation}\label{eq:incidence}
+ \text{any $a\le d-2$ vertices meet at most $5a+k-5d+5$ edges.}
+\end{equation}
+\end{proof}
+
+\subsection{Boundary size and a fourth moment}
+\begin{proof}[Proof of Theorem~\ref{th:four}]
+Suppose there is no core and $k\le5d+4$. We first take $d\ge29$.
+After $s\le3$ deletions let $r=d+2-s$. Eliminate an independent set of remaining vertices by Schur complement, possibly empty. We use only the resulting order $\ell=2r+2$.
+
+In each application use \eqref{eq:incidence}. We call the
+number of edges removed in excess of five per deleted vertex
+the excess spent. Thus if $s$ deletions spent $h$, any further
+$b\le d-2-s$ vertices meet at most $5b+k-5d+5-h$ remaining
+edges. The matrix is indefinite by the preceding reduction.
+
+The eliminated block is the identity. The complement $T$ has nonpositive off-diagonal entries, a negative direction and nullity at least $r$. The lift $z\mapsto(-M_{IJ}z,z)$, with $I$ the eliminated set and $J$ the remaining indices, preserves the form and sends nonzero nonnegative vectors to nonzero nonnegative vectors.
+
+Every minimal vertex set $K$ carrying a negative direction has at least $r$ distinct external neighbours. Indeed $K$ is connected and its matrix is invertible, since adding a kernel vector to a negative vector could otherwise zero a coordinate without changing the energy. The block on vertices outside $K$ and its external neighbourhood must be positive definite. Otherwise take a nonnegative vector of nonpositive form there and combine its lift with the negative lift to have sum zero, using that the cross term vanishes. Thus deleting only the external neighbourhood leaves an invertible block diagonal matrix. Nullity at least $r$ requires at least $r$ deleted coordinates.
+
+\paragraph{Concentrating the fourth moment.}
+
+In the applications the maximum degree is at most seven and $r\ge24$. The boundary criterion therefore makes all two-site blocks positive semidefinite. A zero diagonal would force a zero row and lift to a positive-sum kernel vector, incompatible with a negative direction. Normalize the diagonal to one to obtain $I-B$, with $B$ symmetric nonnegative of zero diagonal. By the spectral theorem and Perron--Frobenius, $B$ has spectral radius $\lambda>1$ and exactly one eigenvalue above one by positivity on a codimension-one subspace before elimination. It also has at least $r$ eigenvalues one. Set
+\[
+ H_i=\sum_j B_{ij}^2,\quad E=\operatorname{tr}B^2-\ell,\quad
+ U=\operatorname{tr}(B^2-I)^2.
+\]
+By the zero trace and Cauchy--Schwarz,
+\[
+ E\ge r+\lambda^2+\frac{(r+\lambda)^2}{r+1}-(2r+2)
+ \ge(\lambda-1)(\lambda+3)>0 .
+\]
+Sum $(\lambda+x)(1-x)(1+x)^2$ over the spectrum. Only the Perron term is negative. Expanding and dropping the nonpositive term $-(1+\lambda)\operatorname{tr}B^3$ gives
+\[
+ U\le2\lambda(\lambda-1)(\lambda+1)^2-(\lambda+1)E,\qquad
+ U/E\le f(\lambda)=(\lambda+1)\left(\frac{2\lambda(\lambda+1)}{\lambda+3}-1\right).
+\]
+This increases for $\lambda\ge1$ by differentiation. The polynomial method is related to \cite[Theorem~1, Step~1]{BitLarge}. Here it will control individual exceptional rows without asymptotic estimates.
+
+Call row $i$ large when $e_i=H_i-1>0$. A set of incident weights with squared sum greater than one gives a negative block on their star by testing with one at the centre and those weights at the leaves. Hence this star must contain a minimal negative set as above.
+
+If every $p$ or fewer weights in a large row of degree $D$ have squared sum at most one, then $e_i\le (D-p)/p$ by averaging. Its largest squared weight $z$ satisfies $z+(p-1)(H_i-z)/(D-1)\le1$, so
+\[
+ H_i-z\ge c_i e_i,\qquad c_i=(D-1)/(D-p).
+\]
+Consequently
+\begin{equation}
+ U\ge \sum_{i\ {\rm large}} \big[c_i e_i+(c_i+1)e_i^2\big]. \label{eq:concentration}\end{equation}
+Indeed the diagonal contributes the squares. In the off-diagonal sum of squares of $B^2$, discarding nonnegative cross terms leaves $\sum_i(H_i^2-\sum_j B_{ij}^4)$, with each summand at least $H_i(H_i-z)$. We will use $\sum_{\rm large}e_i\ge E$.
+
+\paragraph{Two deletions and at most one elimination.}
+
+Delete two successive vertices of maximum current degree. Write $D$ for the new maximum. With no pivot $r=d$. In a graph of maximum degree $D$ a connected set of size $b$ has at most $(D-2)b+2$ outgoing edges.
+
+\paragraph{Maximum at most six.} A large row requires degree six and all six weights, since any connected set on at most six vertices has boundary at most 26. Thus $p=5$, $c_i=5$. Its entire closed neighbourhood is minimal negative and has no edge between neighbours, since one extra internal edge would reduce the boundary from at most 30 to at most 28. The graph of large rows is therefore triangle-free. Its independence number is at most seven since the initial two deletions spent at least two excess edges if $D=6$, and each independent degree-six vertex costs one more. Here and below the incidence bound need only be applied to a violating set of at most eight additional vertices.
+
+There are at most 31 large rows. In fact for a maximum independent set of size $u\le7$, at most $u$ other vertices have just one neighbour in the set. Two with the same sole neighbour could replace it since they are nonadjacent. The rest have at least two neighbours in the set, so the total is at most $u+(6u+u)/2$. Thus $E\le31/5$ and \eqref{eq:concentration} gives $U/E\ge5+6E/31$. For $E\le5$ we have $\lambda\le2$ and $f(\lambda)\le21/5$. Otherwise $\lambda<11/5$ and $f(\lambda)<11/2$, again impossible.
+
+\paragraph{Maximum seven.} The two deletions spent at least four excess edges, leaving at most five. In a closed neighbourhood a minimal negative set omitting the centre and having $b\le7$ vertices would meet at most $5b+5$ edges, including at least $b-1$ internal edges. Its $b$ edges to the centre count only once toward the boundary, giving boundary at most $3b+7\le28$. If it contains the centre of degree $a$ and $b$ neighbours, the neighbours meet at most $5b+5$ edges, including the $b$ to the centre. Hence the boundary is at most
+\[
+ 3b+a+5-e_{\rm int},
+\]
+where $e_{\rm int}$ counts edges among these neighbours. Thus any large row has degree six or seven and requires at least six weights. Use $p=5$. Write $A$ for the large degree-seven rows and $L$ for the large degree-six rows.
+
+If $L$ is nonempty, take one such centre. All six neighbours are required, are independent and meet exactly 35 edges, of which 29 go to distinct external vertices. Every degree-seven vertex outside these six would have to be adjacent to at least two of the six in the noncontact graph by applying the incidence bound to the seven vertices together. This is impossible since every vertex outside the six other than the degree-six centre is adjacent to at most one of them. Hence $|A|\le2$ by independence and the excess allowance. Also $L$ induces a triangle-free graph with independence number at most five. The preceding independent-set count gives $|L|\le22$. Thus $E\le 4/5+22/5=26/5$. By \eqref{eq:concentration}, $U/E\ge5-8/(5E)$ and also $U/E\ge3$. For $E\le3$ we have $\lambda<5/3$ and $f(\lambda)<3$. For $3<E\le26/5$ we have $\lambda<51/25$ and $f(\lambda)<67/15\le5-8/(5E)$.
+
+Otherwise only $A$ occurs. Its independence number is at most two. There is no clique of size five. Indeed at a clique vertex a minimal negative set in its star uses six or seven neighbours. With six, at least three clique neighbours remain and give three internal edges, while the boundary bound permits at most one. With seven, six internal edges exceed the allowance four. Thus $|A|\le12$, since the non-neighbours of any one vertex form a clique and it has at most seven neighbours. Now $E\le24/5$, and \eqref{eq:concentration} gives $U/E\ge3+E/3$. For $E\le3$ use $f(5/3)<3$ again. For $3<E\le9/2$ use $\lambda<23/12$ and $f(23/12)<4$. For $9/2<E\le24/5$ use $f(2)=21/5<9/2$.
+
+\paragraph{Maximum at least eight.} Delete a third maximum-degree vertex. The three have spent at least nine excess edges, hence exactly nine. All three degrees were eight and the new maximum degree is at most five. The order is $2d+1$, the edge count at most $5d-20$, so some vertex has degree at most four. Eliminate that one pivot. Now $r=d-1$ and $\ell=2d=2r+2$. The only fill is a clique on at most four neighbours. A connected set of size $b$ in a closed neighbourhood has $b\le8$ since the new maximum degree is at most seven. Let $j$ of its vertices belong to the fill clique. Their degrees are at most seven, the others at most five. For $j\ge1$ internal edges include a tree and at least $\binom j2-(j-1)$ further edges by extending a tree of the clique. Thus at most $3b+2+2j-(j-1)(j-2)\le3b+6$ edges leave the set. For $j=0$ the tree gives at most $3b+2$. A minimal negative set in a star must therefore have size eight. Only the at most four clique vertices can be large rows, with $p=6$, $c_i=6$ and $E\le4/6$. This contradicts \eqref{eq:concentration} and $f(5/3)<3$.
+
+This proves containment for $d\ge29$.
+
+\paragraph{Three further dimensions.}
+The same proof gives the upper bound in dimensions 24, 27 and
+28 if we start with the strict budget for beating the formula.
+
+A violation in dimension 27 or 28 has at most $5d+3$ noncontacts, reducing the total excess allowance to eight. After two deletions the maximum degree is at most seven.
+
+At maximum degree at most six a large row again requires a full degree-six star since a connected set of size at most six has boundary at most 26. This allows at most one edge between neighbours since the boundary is at least 27. The large rows have independence number at most six. For a maximum independent set of size $u$, vertices with the same sole neighbour there form a clique of size at most two by maximal cardinality and the one-edge bound. Thus there are at most $u+(6u+2u)/2\le30$ large rows and the previous moment contradiction applies.
+
+At maximum degree seven the remaining allowance is four. For a minimal negative set in a star the boundary bounds become $3b+6$ when omitting the centre and $3b+a+4-e_{\rm int}$ when including it. Large rows still require at least six weights and have degree six or seven. For degree six, all six neighbours are needed and at most one edge occurs between them by the bound $28-e_{\rm int}$. If $A$ is empty the preceding independent-set count and moment contradiction apply to $L$.
+
+If two members of $A$ are nonadjacent they spend all four excess edges. Every other member of $A$ must be adjacent to both and every member of $L$ to at least one. Thus $2(|A|-2)+|L|\le14$, so $E\le18/5$, $\lambda<44/25$ and $f(\lambda)<3$, impossible by \eqref{eq:concentration}.
+
+Otherwise $A$ is a nonempty clique of size at most four. Indeed at a vertex of a five-clique a minimal negative set including the centre requires six or seven neighbours. Three internal edges among six or six among seven violate the new boundary bounds. Omitting the centre requires all seven neighbours with equality in $3b+6$, hence a tree, which cannot contain a four-clique. Fix a member of $A$. At most $8-|A|$ members of $L$ are its neighbours. The other members of $L$ have independence number at most two, since each costs one excess edge beyond the two already spent on the fixed vertex. They number at most ten by the count using the one-edge bound. Consequently $E\le(2|A|+18-|A|)/5\le22/5$. For $E\le3$ we already have a contradiction. Otherwise $U/E\ge5-16/(5E)>59/15$, but $\lambda<19/10$ and $f(19/10)<59/15$.
+
+In dimension 24 a violation of the exceptional formula has at most $5d-1$ noncontacts. The total excess allowance is four, so after two deletions the maximum degree is at most six. If at most five the boundary is at most 20. At maximum six the remaining allowance is at most two. Omitting the centre gives boundary at most $3b+4\le22$ and including it gives at most $3b+a+2$, less than 24 for $b\le5$. Thus every large row requires all six neighbours and has $c_i=5$. There are at most 14 by independence number at most two and maximum degree six (take closed neighbourhoods of a maximal independent set). Hence $E\le14/5$, again impossible.
+
+Thus in each of these three dimensions any counterexample to the
+upper bound must contain the core.
+
+With this core the maximum possible gain is $4d+6$. If
+$d=4m(m+1)$, four caps with disjoint negative masks of size
+$m^2$ attain it. Otherwise let $b$ count caps among the four
+additions. The loss is at least $4-b+\binom b2$. Loss below four
+requires $b=1$ or $2$, with every noncap touching $d-1$ poles
+and all other additions. This contradicts the common-cap
+obstruction of Lemma~\ref{lem:companions}.
+
+To attain loss four, take the companion in \eqref{j3:hybrid}
+with $h=\lfloor M_d\rfloor$ and three caps positive on its free
+axis. For each pair of caps assign a disjoint block of
+$t=\lfloor(h-1)/2\rfloor$ ordinary positions negative on just that
+pair. Give each cap a further $h-2t$ private negative positions,
+all other signs positive. These require $3(h-t)\le3(h+2)/2\le d-1$
+positions since $h<d/2$ and $d\ge24$. Each cap touches the
+companion and their mutual Hamming distances are $2(h-t)>M_d$.
+This gives $4d+2$ new contacts. For $d\ge29$ the constructions use at most
+$5d+4$ noncontacts, so containment applies to every maximizer.
+\end{proof}
+
+
+\begin{corollary}\label{cor:corefour}
+For every $d\ge8$ the maximum at $2d+4$ among configurations
+containing $V_d$ is $2d^2+2d+2+4\ind$. In particular this is an
+unconditional lower bound in every dimension omitted from
+Theorem~\ref{th:four} in this range.
+\end{corollary}
+\begin{proof}
+The loss argument uses only $d\ge8$. In the nonintegral case
+the construction fits since $h\ge2$ and
+$3(h+2)/2\le d-1$ for $d\ge16$. For $9\le d\le15$ the values
+of $h$ are $2,2,3,3,3,4,4$, respectively, and $3(h-t)\le d-1$
+in each case. Dimension eight uses the integral construction.
+\end{proof}

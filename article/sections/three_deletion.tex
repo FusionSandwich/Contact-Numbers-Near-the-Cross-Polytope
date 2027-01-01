@@ -1,0 +1,306 @@
+\section{The noncontact deletion argument for two or three outsiders}\label{sec:three_deletion}
+
+In the scaled coordinates, write \(G\) for the noncontact graph \(H\) of Section~\ref{sec:tools}. The matrix \(N\) is exactly the same noncontact matrix as in that section, and the corresponding complementary matrix is \(M=I-N\). For clarity, we record its rank and the facts about components used in the additional deletion argument. Define
+\[
+ M_{xy}=1-\tfrac12\norm{x-y}^2,\qquad N=I-M .
+\]
+The entries of \(N\) are nonnegative and positive precisely on the
+edges. We use the same notation on induced subsets. We have
+\begin{equation}\label{j3:rank}
+ \rank M\le d+2,\qquad
+ z^TMz=\Big\|\sum_x z_x x\Big\|^2\quad(\one^Tz=0).
+\end{equation}
+In fact \(M\) factors through the columns consisting of the
+coordinates, \(\one\), and \(b_x=(1-\norm{x}^2)/2\), with the
+identity on the coordinate part and the exchange matrix on the
+last two columns. Consequently, if a principal submatrix \(M_T\)
+has rank \(d+2\), every exterior column restricted to \(T\)
+belongs to its image, and
+\begin{equation}\label{j3:mass}
+ M_T z=\one\ \text{has a solution},\qquad \one^Tz=0
+ \quad\text{for every such solution}.
+\end{equation}
+Indeed the feature columns on \(T\) are then independent and the
+equation specifies their inner products with \(z\), including
+\(\one^Tz=0\). For an exterior column \(h=M_{T,x}\), any solution
+\(M_T z=h\) has \(h^Tz=1\), by the same factorization.
+
+\begin{lemma}\label{j3:components}
+We use the equivalent terms \emph{light}, \emph{critical} and \emph{heavy} for the subcritical, critical and supercritical components. Call a connected induced set light, critical or heavy according as
+the largest eigenvalue of \(N\) on it is less than, equal to or
+greater than one.
+\begin{enumerate}
+\item If there is a heavy component, all other components are light.
+A critical component has a one-dimensional \(M\)-kernel generated
+by a strictly positive vector.
+\item A critical set has a centre \(o\) at distance one from all
+its points. Every other point has distance at least one from \(o\),
+with equality precisely when it touches the entire critical set.
+\item If there is no heavy component on a set of \(l\ge d+2\)
+points, there are at least \(l-d\) critical components.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a symmetric nonnegative connected matrix, maximizing the
+Rayleigh quotient and taking absolute values gives a nonnegative
+top eigenvector. A zero entry propagates to every neighbour by
+the eigenvector equation, so all entries are positive. Simplicity
+follows by taking a linear combination with a zero entry and
+again using absolute values. This also shows that a proper
+principal part of a critical connected matrix is strictly light,
+by extending trial vectors by zero. Two distinct components with
+top eigenvalues at least one, one strictly larger, would give a
+negative direction of sum zero by combining their top vectors,
+contrary to \eqref{j3:rank}.
+
+Normalize the positive critical vector to have sum one and take
+its weighted barycentre \(o\). The weighted mean squared distance
+from each member to the set is two by the kernel equation.
+For any test point \(y\) that mean is \(\norm{y-o}^2+V\), with
+\(V\) the weighted variance. Averaging once more gives \(V=1\).
+This proves the centre assertion by separation.
+Finally, without a heavy component \(M\) is positive semidefinite.
+There is a nonzero affine dependence when \(l\ge d+2\), hence a
+kernel vector by \eqref{j3:rank}. A critical component therefore exists,
+and all the points are on its sphere. Their Gram matrix about the
+centre is \(M\), of rank at most \(d\). Its nullity is the number
+of critical components.
+\end{proof}
+
+Let \(n=2d+j\), \(j=2,3\). There must be a heavy component \(S\),
+since \(2(n-d)>n\). Write \(W=X\setminus S\), \(w=|W|\).
+We record a bound on \(w\) including the small endpoints.
+
+\begin{lemma}\label{j3:width}
+We have \(3w\le2d\), and \(w\le d-3\) for \(d=5,6\).
+\end{lemma}
+\begin{proof}
+For \(w>0\), \(M_W\) is positive definite, so \(W\) is affinely
+independent by \eqref{j3:rank}. All members of \(S\) are at distance
+\(\sqrt2\) from all of \(W\). They lie on a sphere in dimension
+\(D=d-w+1\) around the circumcentre of \(W\) in its affine span,
+by subtracting squared distance equations. The squared radius of
+this sphere is at most \(2-(w-1)/w\), since the variance of \(W\)
+about its centroid is the sum of unordered squared distances
+divided by \(w^2\). The radius is positive and \(D\ge1\).
+After normalization the \(l=|S|\ge2D+w\) unit vectors have mutual
+inner products at most \(s=1/(w+1)\).
+
+Over all ordered pairs let \(t\) denote the inner product.
+The sums of \(t\) and \(t^3\) are nonnegative, being squared norms
+of sums of vectors or their third tensor powers. Also
+\(\sum t^2\ge l^2/D\) by the trace inequality for the Gram matrix.
+Summing \((t+1)(t-s)\), nonpositive off the diagonal, gives
+\(l(w+1-D)\le2Dw\).
+For \(w\ge2D-1\) the substitution \(l\ge2D+w\) contradicts this,
+since \((2D+w)(w+1-D)-2Dw=w(w+1-D)+2D-2D^2\)
+is positive there. Thus \(w\le2D-2\).
+The only further exclusions needed are \(D=3,w=3,4\).
+Here \(s\le1/4\) and \(l\ge9\). Sum
+\((t-1/4)(t+2/3)^2\). The same inequalities give
+\(l^2/4\le25l/12\), a contradiction.
+\end{proof}
+
+\subsection{Pruning at cut vertices}
+
+Use the following version of the block argument of
+\cite[Lemma 5]{Backlands} and \cite[Sections 6--7]{Moreno}.
+We distinguish deleting a point of the configuration from restricting
+the graph used to choose the next point.
+Let \(Q\) be the current set after \(s\) deletions, still with a
+heavy component. If deleting one point leaves no heavy component,
+do so and stop. Otherwise call \(Q\) persistent.
+
+For persistent \(Q\), maintain a connected induced graph \(B\)
+with the following property. Every component outside \(B\) is
+light and has neighbours in at most one vertex of \(B\).
+Initially use \(G[S]\). If \(v\) separates \(B\), the heavy
+component of \(Q-v\) must meet \(B-v\), since everything outside
+is light. It meets just one connected part of \(B-v\).
+Keep this part and \(v\) as the new \(B\). The discarded parts,
+together with their attached components, are light components
+of \(Q-v\), attached only at \(v\). Thus the property persists.
+Repeat until \(B\) has no cut vertex.
+It has at least two vertices, since deleting a singleton would
+leave no heavy component.
+
+Write \(b=|B|\) and \(c=e(B)-b\), where \(e\) counts edges.
+On every component outside \(B\), the equation \(Mz=0\) determines
+the entries from the value at the attachment vertex, or gives
+zero if there is no attachment. Substitution changes only the
+diagonal of \(M_B\). Hence if \(B\) is an edge, the nullity
+of \(M_Q\) is at most one. If \(B\) is a cycle it is at most two,
+since two consecutive values determine the rest. These alternatives
+correspond to \(c=-1,0\), respectively, since for \(b\ge3\)
+the minimum degree is two. In particular, writing
+\[
+ \mu_s=n-s-d-2,
+\]
+persistence requires \(c\ge1\) when \(\mu_s\ge3\), and \(c\ge0\)
+when \(\mu_s=2\), by \eqref{j3:rank}.
+
+For \(c>0\) delete a vertex of largest degree \(\delta\) in \(B\).
+The remaining graph \(B-v\) is connected and retains the attachment
+property for \(Q-v\). If the new set is persistent, prune again.
+Every pruning discards at least as many edges as vertices. Thus
+for successive persistent sets, with subscripts denoting the
+number of deletions,
+\begin{equation}\label{j3:step}
+ b_s\le n-w-s,\qquad c_0\le k-n+w,\qquad
+ c_{s+1}\le c_s+1-\delta_s
+ \le c_s-1-\left\lceil\frac{2c_s}{b_s}\right\rceil .
+\end{equation}
+The last expression is nondecreasing in each integer argument
+for \(b_s\ge2\) and \(c_s\ge0\). This gives an upper estimate using only the initial
+edge budget. We will also need the actual graphs in equality cases.
+
+When the process stops after \(p\) deletions with \(n-p\ge d+2\),
+Lemma~\ref{j3:components} puts the remaining points on one unit sphere.
+Take \emph{all} original points \(Z\) on this sphere, and put
+\(R=X\setminus Z,\ i=|R|\). Let \(q\) count the critical components
+of \(G[Z]\). Their positive kernel vectors give barycentres at the
+same centre, since \(M_Z\) is the Gram matrix there. Each point
+of \(R\) must miss at least one vertex per critical component.
+The points in \(W\) touch the surviving critical set in \(S\)
+and belong to \(Z\), with only light components. Therefore
+\begin{equation}\label{j3:simple}
+ j+w\le i\le p,\qquad q\ge d+j-i,\qquad k\ge(i+1)q .
+\end{equation}
+Indeed \(2q\le n-i-w\). For a sharper count we use the following inequality from
+\cite[Section~4, counting lemma, part (v)]{Moreno}.
+\begin{equation}\label{j3:edgecount}
+ k\ge (i-1)q+n-i-w+\max(0,i+w-d-1).
+\end{equation}
+Partition the vertices into \(U=Z\cap S\), \(R\) and \(W\).
+Thus \(S=U\cup R\), and \(G[U]\) has the \(q\) critical components
+and, say, \(l\) light components. Count three disjoint classes of edges.
+\begin{enumerate}
+\item Inside \(U\), take a spanning tree in each component, including
+the trivial tree at a singleton. This accounts for
+\(|U|-q-l=n-i-w-q-l\) edges.
+\item Between \(U\) and \(R\), each of the \(i\) outsiders has an edge
+to each critical component by Lemma~\ref{j3:components}. Each light
+component of \(U\) also has an edge to \(R\), since \(S\) is connected,
+\(i\ge j>0\) and there is no edge to another component of \(U\).
+This adds at least \(iq+l\) distinct edges.
+\item Inside \(R\cup W\), suppose there are \(e\) edges. Mark one
+endpoint per edge. At least \(i+w-e\) unmarked vertices remain,
+all mutual contacts. A nonempty set of \(t\) mutual contacts has
+\(t\le d+1\), since the Gram matrix of the \(t-1\) differences from
+one vertex is \(I+\one\one^T\), of rank \(t-1\). Thus
+\(e\ge\max(0,i+w-d-1)\).
+\end{enumerate}
+Adding cancels \(l\) and gives \eqref{j3:edgecount}. In particular,
+when \(i=j\), \eqref{j3:simple} gives \(w=0\), \(q\ge d\) and
+\(|Z|=2d\). Each critical component is then a pair of opposite unit
+vectors, and different pairs are orthogonal since all cross pairs
+touch. Thus \(Z\) is an orthoplex.
+
+\subsection{How many deletions are needed?}
+
+\begin{lemma}\label{j3:depth}
+The following bounds on \(p\) hold.
+\[
+\begin{array}{c|c|c|c}
+ j& d &\text{upper bound on } k & p\text{ at most}\\ \hline
+ 2&5,6&3d+1&d-1\\
+ 2&d\ge7&3d+1&d-2\\
+ 3&6,7&4d+1&d\\
+ 3&8&31&d-1\\
+ 3&d\ge9&4d+1&d-1
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+For \(j=2\), start with \(c_0\le d-1+w\). For \(d\ge7\)
+we need \(c_{d-3}\le0\) if still persistent. A drop of two
+each time suffices if \(d-w\ge5\). If \(d-w=4\), the first
+drop in the upper estimate is at least three since \(3w>4\).
+If \(d-w=3\), then \(w\ge4\) and the first two drops are
+at least three, since \(3w>9\). These are all cases by
+Lemma~\ref{j3:width}. At \(s=d-3\) we have \(\mu_s=3\).
+For \(d=5,6\) the successive upper estimates starting with
+the largest permitted \(w=d-3\) are \(6,3,1,-1\) and
+\(8,5,3,1,-1\), respectively. At \(s=d-2\) even an edge
+is impossible since \(\mu_s=2\). Here for smaller \(w\)
+one must also account for the larger \(b_s\). For \(d=5\)
+the estimates for \(w=0,1\) reach \(0\) after two steps or
+\(-1\) after three, respectively. For \(d=6,\ w=0,1,2\)
+the bounds after three steps are \(-1,0,0\).
+
+For \(j=3,\ d=6,7\) write \(m=d-s\). Let \(C_m\) be the upper
+bound on \(c_s\) and \(B_m\) the upper bound on \(b_s\) at this stage.
+Initially \(C_d=4d+1-(2d+3)+w=2d-2+w\). At a persistent stage
+with \(m\ge3\) we have \(\mu_s=m+1\), so \(c_s>0\). Use
+\[
+ B_m=d+3+m-w,\qquad
+ h_m=\left\lceil\frac{2C_m}{B_m}\right\rceil,\qquad
+ C_{m-1}=C_m-1-h_m .
+\]
+Here \(B_m\) counts all undeleted points outside \(W\). Pruning may
+lower the actual size, which can only improve the bound in
+\eqref{j3:step}. The middle columns give \(C_m\) in descending order of
+\(m\). The final column gives the successive \(h_m\), down to \(h_3\).
+{\small\setlength{\arraycolsep}{3pt}
+\begin{equation}\label{j3:smalltable}
+\begin{array}{cc|rrrrrr|c}
+ d&w&m=7&6&5&4&3&2&(h_d,\ldots,h_3)\\ \hline
+ 6&0&&10&7&5&3&1&(2,1,1,1)\\
+ 6&1&&11&8&5&3&1&(2,2,1,1)\\
+ 6&2&&12&9&6&3&1&(2,2,2,1)\\
+ 6&3&&13&9&6&3&1&(3,2,2,1)\\ \hline
+ 7&0&12&9&6&4&2&0&(2,2,1,1,1)\\
+ 7&1&13&10&7&5&3&1&(2,2,1,1,1)\\
+ 7&2&14&11&8&5&3&1&(2,2,2,1,1)\\
+ 7&3&15&11&8&5&3&1&(3,2,2,1,1)\\
+ 7&4&16&12&9&6&3&1&(3,2,2,2,1)
+\end{array}
+\end{equation}}
+For instance, for \((d,w)=(6,2)\) the successive denominators
+are \(13,12,11,10\). The ratios
+\[
+24/13,\quad18/12,\quad12/11,\quad6/10
+\]
+round up to \(2,2,2,1\), giving drops \(3,3,3,2\).
+At \(m=2\), \(\mu_s=3\), so persistence requires \(c_s\ge1\).
+One more step then gives \(c_{s+1}\le-1\) with \(\mu_{s+1}=2\),
+excluding persistence. In particular \(p\le d\).
+
+For \(d\ge8\) suppose we could still have \(c_{d-2}\ge1\).
+Use the upper estimates \(C_s,B_s=n-w-s\) in \eqref{j3:step},
+with \(C_0=2d-2+w\) for \(d\ge9\) and \(C_0=2d-4+w\)
+for \(d=8\). Each drop costs at least two. Let \(t\)
+be the first index with \(2C_t\le B_t\). Such an index occurs
+by \(d-2\). Otherwise all drops cost at least three, giving
+\(C_{d-2}\le4+w-d\le1\), which already satisfies the test.
+Before \(t\) the cost is at least three, and at least four
+whenever \(C_s>B_s\). Let \(a\) count the latter steps.
+Thus \(t+a\le w+1\) for \(d\ge9\), and \(t+a\le w-1\)
+for \(d=8\). Moreover
+\[
+ 1\le C_{d-2}\le B_t/2-2(d-2-t)
+ =-d+(11-w+3t)/2 .
+\]
+For \(d=8\) this is at most \(4+w-d\), so only \(w=5\)
+could work, but then \(C_0>B_0\) and \(a\ge1\).
+For \(d\ge9\) the upper bound is \(7+w-d-3a/2\).
+This is too small for \(w\le2\). For \(w\ge3\),
+\(C_0-B_0=2w-5>0\), so \(a\ge1\) and \(d-w\le4\).
+Then \(w\ge5\), so \(a\ge2\) and \(d-w\le3\).
+Only \(d=9,w=6\) remains, and there \(a\ge3\).
+In these last estimates each of the indicated initial drops is
+four, reducing \(C_s-B_s\) by three, as is also immediate from
+\(3\le d-w\le4,\ w\le 2d/3\) in the indicated cases.
+This contradiction proves \(p\le d-1\).
+\end{proof}
+
+\paragraph{The range \(d\ge8\) for \(j=3\).}
+Suppose the number of contacts exceeds the claimed answer.
+Since \(\binom{2d+3}2=2d^2+5d+3\), the hypotheses of
+Lemma~\ref{j3:depth} hold. If \(i=4\), then \(k\ge5(d-1)\).
+For \(5\le i\le d-1\), \eqref{j3:edgecount} gives
+\[
+ k\ge(i-1)(d+3-i)+d+2\ge5d-6
+\]
+by concavity. Both bounds contradict the budget. Thus \(i=3\)
+and the orthoplex calculation proves Theorem~\ref{th:three} in this range.

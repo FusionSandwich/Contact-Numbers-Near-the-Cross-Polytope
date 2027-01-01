@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{paperTT}{}
+\DeclareFontShape{TU}{paperTT}{m}{n}{<-> \UnicodeFontFile{lmmono10-regular}{}}{}
+\renewcommand{\ttdefault}{paperTT}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Contact numbers near the cross-polytope: exact values, maximal configurations and rigidity},
+  pdfauthor={Joshua Smandych}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{3}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Exc}{\mathcal E}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\ind}{\varepsilon_d}
+\title[Contact numbers near the cross-polytope]{Contact numbers near the cross-polytope:
+  exact values, maximal configurations and rigidity}
+\author[Joshua Smandych]{Joshua Smandych}
+\address{Polytechnique Montr\'eal, Montr\'eal, Qu\'ebec, Canada}
+\email{joshua.smandych@etud.polymtl.ca}
+\date{1 January 2027}
+\subjclass[2020]{52C17, 52C35, 05C35, 15A18}
+\keywords{Contact number, sphere packing, cross-polytope, infinitesimal rigidity, stability}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We study the largest number of touching pairs among $2d+k$ congruent balls
+with disjoint interiors in Euclidean $d$-space. For $d\ge8$ and
+$1\le k\le4$ the minimum number of pairs that do not touch is
+$(k+1)d+(1-\varepsilon_d)\lfloor k^2/4\rfloor$, where $\varepsilon_d$
+is one if $d+1$ is an odd square and zero otherwise. We give the
+remaining values in positive dimensions. For four additional balls,
+the proof combines geometric reductions with exact computation.
+In dimensions nine and ten, a reverse enumeration of noncontact
+graphs leads to a common rank obstruction. The maxima are 182 and 222.
+
+We classify maximizers for two additional balls from dimension five,
+and for three in dimension five and from dimension eight. For unit
+diameters, if at least the extremal number of pairs have squared
+distance at most $1+\delta$, then in these ranges a displacement of
+order $O_d(\delta)$ suffices to attain the maximum for small $\delta$.
+For four additional balls and $d\ge29$, the optimal exponent is one
+except when $d$ itself is an odd square, when it is one half.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/spectral}
+\input{sections/dimension_four}
+\input{sections/containment}
+\input{sections/completion}
+\input{sections/exceptional}
+\input{sections/three_constructions}
+\input{sections/three_deletion}
+\input{sections/three_small}
+\input{sections/three_trees}
+\input{sections/rigidity}
+\input{sections/stability}
+\input{sections/five}
+\input{sections/space}
+\input{sections/eleven}
+\input{sections/general}
+\input{sections/four}
+\input{sections/v6_all_dimensions}
+\input{sections/triples}
+\input{sections/eight}
+\input{sections/seven}
+\input{sections/rates}
+\input{sections/allsecond}
+\input{sections/dichotomy}
+\input{sections/quant}
+\input{sections/onset}
+\input{sections/poly}
+\input{sections/sharp}
+\input{sections/singular}
+\input{sections/remarks}
+\appendix
+\input{appendices/independent}
+\input{appendices/previous_endpoint}
+\input{appendices/checks}
+\input{appendices/baselines}
+\input{appendices/v6_source_chain}
+
+\section*{Declarations}
+\paragraph{Author contributions and use of AI.}
+Joshua Smandych selected the problems and directed the investigation.
+AI systems, including OpenAI Codex, contributed mathematical arguments,
+searched for counterexamples, wrote and tested verification programs and
+Lean code, and helped draft and revise the text. AI-assisted reviews
+are part of this process. Responsibility for the manuscript rests with
+the author. The finite proofs use exact computations. A separate Lean argument proves the contact counts for
+\(1\le k\le4\). Appendix~\ref{app:v6-source-chain} describes its scope.
+\paragraph{Funding and competing interests.}
+The author reports no separate funding for this work and declares no
+competing interests.
+\paragraph{Data and code availability.}
+The accompanying electronic supplement provides the proofs,
+graph data, exact checks and reproduction instructions described
+in Appendix~\ref{app:v6-source-chain}. The source files and both Lean
+projects are available in the
+\href{https://github.com/FusionSandwich/Contact-Numbers-Near-the-Cross-Polytope}{Paper A repository}.
+
+\section*{Rights and license}
+\copyright\ 2026 Joshua Smandych, solely as to the author's original material and rights he holds. The author elects the MIT + NO CLAUDE License (MITNC-1.0; not standard MIT), subject to its full text supplied with the source. This does not alter rights or licenses of third-party material.
+
+\clearpage
+\renewcommand{\bibliofont}{\small\raggedright}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

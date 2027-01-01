@@ -1,0 +1,214 @@
+\section{Twenty balls in dimension eight}\label{sec:twentyeight}
+
+\begin{theorem}\label{th:eight}
+We have $f_8(20)=150$.
+\end{theorem}
+
+\begin{proof}
+Use contact length $\sqrt2$. The orthoplex with four caps having
+one negative sign each in distinct positions gives $112+32+6=150$.
+An outsider touches at most eight poles. It suffices to exclude
+$k\le39$ noncontacts without an orthoplex.
+
+Use the heavy component, the $w$ other vertices $W$ and nested
+deletion of Section~\ref{sec:three_deletion}. The width proof
+still gives $3w\le16$ since its lower bound on the heavy component
+size only improves. Write $m=8-s$ after $s$ deletions. At persistence
+the block excess $c(m)$ has upper bounds from \eqref{j3:step},
+starting at $C_8=19+w$ and subtracting
+$1+\lceil2C_m/(12+m-w)\rceil$ at each step. One may subtract
+$e(W)$ from the starting bound.
+\[
+\begin{array}{c|rrrrrrrrr}
+ w\backslash m&8&7&6&5&4&3&2&1&0\\ \hline
+ 0&19&16&13&10&7&5&3&1&-1\\
+ 1&20&16&13&10&7&5&3&1&-1\\
+ 2&21&17&14&11&8&5&3&1&-1\\
+ 3&22&18&14&11&8&5&3&1&-1\\
+ 4&23&19&15&11&8&5&3&1&-1\\
+ 5&24&19&15&11&8&5&3&1&-1
+\end{array}
+\]
+Nullity at least $m+2$ excludes persistence at zero. Thus at most
+nine deletions suffice. Take all points $Z$ on the resulting unit
+sphere, with $i$ outsiders and $q$ critical components. The proof
+of \eqref{j3:simple} gives $4\le i\le9$, $q\ge12-i$ and
+$(i+1)q\le39$. Four outsiders give the orthoplex. For $5,6,7$
+the products $(i+1)(12-i)$ are $42,42,40$. For $8,9$ we have
+$q=12-i$ exactly, so $Z$ spans about its centre.
+
+\paragraph{A simplex test for eight outsiders.}
+Here $q=4$. Let $h_1,\ldots,h_4$ be the critical component sizes,
+$t=\sum(h_j-2)\le3$ since at least $36+t$ edges are used by
+spanning trees and required misses. Call an outsider exact if it
+misses only one vertex per critical component and touches every
+light vertex of $Z$. Discard inexact outsiders and one endpoint
+of every mutual noncontact among the rest. At least $5+t$
+mutually touching exact outsiders remain.
+
+In the coordinates $v_x,\lambda_x$ of Section~\ref{sec:three_small},
+their light projections are fixed. The other projections lie in
+the orthogonal sum of the four critical spans of total dimension
+$r=4+t$. On a component of size $h$ an exact projection takes
+one of $h$ affinely independent values. Indeed if the unit vectors
+$z_j$ have positive dependence $\sum p_j z_j=0$ with $\sum p_j=1$,
+missing $z_a$ gives products $1-\delta_{ja}/p_a$ against $z_j$.
+These lists are affinely independent.
+
+The projections $v_i'$ on the critical sum satisfy
+$|v_i'-v_j'|^2=\lambda_i^2+\lambda_j^2$ for $i\ne j$ by contact.
+They are isometric to $\lambda_i e_i$ on separate axes, hence
+affinely independent. Thus there are exactly $r+1$ and they span
+affinely. Put $w_i=\lambda_i^{-2}$ and let $\bar v$ be their
+weighted mean. Then
+\[
+ \sum_i w_i(v_i'-\bar v)(v_i'-\bar v)^T=I_r .
+\]
+Indeed in the axis model the mean is proportional to
+$(1/\lambda_i)_i$, normal to the affine hyperplane, and the
+displayed form on tangent vectors is their squared norm.
+
+Normalize the weights to probabilities. The four missed indices
+are pairwise independent. Each indicator of a particular value
+is affine on the corresponding projected simplex, and orthogonal
+blocks have zero covariance. Every value occurs by full span.
+Hence $h_j h_k\le5+t$ for each distinct pair of components.
+For $t=2$ one needs at least $4\cdot2$ or $3\cdot3$ combinations,
+more than seven. For $t=3$ one needs at least nine, more than eight.
+For $t=1$ the sizes are $3,2,2,2$. Each ternary level has two
+rows, complementary in every binary column. After centring each
+binary column and dividing by its standard deviation, on each
+level it is a centred unit-variance function for the conditional
+weights, by independence from the ternary column. On two points
+this determines it up to sign. The three columns of relative
+signs are therefore orthonormal for the three level probabilities.
+Multiplying the rows by the square roots of these probabilities
+would give an orthogonal matrix. Yet two rows have dot product
+proportional to a sum of three signs, impossible.
+
+For $t=0$, let $l$ count light edges. The same discard leaves
+at least $5+l$ points in affine dimension four, so $l=0$.
+Each of the $a\ge5$ exact outsiders now has four fixed ones
+and four signs, with $\lambda=2$. Their words have Hamming
+distance at least two, with equality for contact. If both parities
+occur, at least $a-1$ mutual noncontacts occur, exceeding the
+three spare edges. A single parity class has four antipodal pairs,
+so at least $a-4$ noncontacts occur. Together with $8-a$ inexact
+outsiders this costs four extra edges, impossible.
+
+\paragraph{Nine outsiders and the Petersen reduction.}
+Now $q=3$ and all nine deletions remove outsiders. At stage $m$
+there remain $m+1$ outsiders. The tree argument of
+Lemma~\ref{j3:trees} applies unchanged: for $m\ge1$ the excess is
+at least $2m-1$, and at equality for $m\ge2$ the step to $m-1$
+forces maximum block degree three. All these stages are persistent.
+Thus $c(3)=5$. Keep the four outsiders and six branch points as
+$D$, leaving $|F|=5$. The Schur rank bound is $10-5=5$, so
+Lemma~\ref{j3:petersen} gives the scaled Petersen matrix. Use the
+notation and identity \eqref{eq:attach} of Section~\ref{sec:triples}.
+In particular $P=M_F^{-1}$, and $v\ge0$ is a pair-sum vector
+supported exactly on the retained vertices meeting $F$. We have
+\[
+ \mathbf1^TP\mathbf1=5+\sum_a v_a+2\sum_{i<j}z_i z_j,
+ \qquad v_{ij}=z_i+z_j,\qquad \sum_{i<j}z_i z_j\ge0 .
+\]
+This uses only the Schur reduction and full rank, both valid here.
+
+If $v=0$ the detached Petersen block has 15 edges. Each of the
+five already deleted points misses at least five points of $Q_3$
+by the exterior-column argument after \eqref{j3:star}: the column
+of $N$ on $D$ is nonzero with support at least four, and that on
+$F$ is nonzero by the inverse form. This gives $15+25>39$.
+
+Each component of $F$ outside $W$ meets at most two retained
+vertices, adjacent after suppression if two. At most two such
+components cannot support nonzero $v$, since a support of size
+four must be an independent star. With three such components the
+only possibility is six entries, necessarily equal and positive:
+nonnegative coefficients would give a star or at least seven
+entries, and one negative coefficient forces all six pairs on
+the other symbols. Thus $w\le2$. If $w=2$ and $W$ is independent,
+the other three eliminated vertices must be separate, so $P=I$,
+contradicting the mass identity.
+
+In every remaining row $c(4)=7$. This follows at $w=0,1$ from
+the table, and at $w=2$ by starting at 20 because $W$ has an
+edge, giving $20,16,13,10,7$. Each of the three trees for the
+five outsiders now has three branch points. Deleting the fifth
+outsider and trimming its path to the first branch point puts
+that branch point inside a suppressed edge at the next stage,
+as in Section~\ref{sec:triples}. In particular $F$ contains
+three such vertices in distinct critical components.
+
+\paragraph{No initial light vertices.}
+For $w=0$ the first excess must be 19: starting at 18 gives
+$18,15,12,9,6$. Similarly the second must be 16, so the first
+block has maximum degree at most four and at least 19 vertices
+by its degree sum. It is either the entire graph or has one
+leaf outside it, since the full graph is connected with at most
+39 edges. Thus every degree is at most four except possibly one
+of degree five attached to that leaf. Each critical component
+of size $h$ has total original degree at least $2(h-1)+9$.
+Size two would require eleven total degrees but allows at most
+nine. For $h=3$ this
+requires the exceptional degree-five vertex,
+and all other vertices of that component must have degree four.
+The leaf would then have to be outside the component, which is
+impossible: no other component of $Z$ meets it and each outsider
+has degree at least three. Thus all three components have size
+at least four, exceeding $|Z|=11$.
+
+\paragraph{One initial light vertex.}
+If $w=1$, the one spare vertex of $F$ must join one of the three
+internal vertices, since $P=I$ is impossible. Thus $F$ has one
+edge of weight $0<u<1$ and the three components meeting $D$
+give six equal entries $a>0$ as above. The mass identity reads
+\[
+ 3+2/(1-u)=5+6a+a^2 .
+\]
+On the two-vertex component on a suppressed edge with ends $b,c$,
+the scaled rows $g_b,g_c$ of Section~\ref{sec:triples} have
+$g_b P g_c^T=1$ on that component. Its largest inverse entry
+is $1/(1-u^2)$ and its row sum $1/(1-u)$. Thus the product
+of the restricted row sums of $g_b,g_c$ is at least $1-u^2$.
+As $a\ge g_bP\mathbf1,g_cP\mathbf1$ on these rows,
+$a^2\ge(1+u)/(1-u)$, contradicting the display.
+
+\paragraph{Two initial light vertices joined by an edge.}
+The nine branch points exhaust $Z\setminus W$. Thus all three
+critical components are paths of order three. The five outsiders
+at $m=4$ touch one another and $W$, and miss just one vertex
+of each path. As in the five-outsider argument of
+Section~\ref{sec:three_trees}, in each path plane their projections
+are $(1,1),(1,-B),(-A,1)$ with multiplicities $1,2,2$.
+The light projection is fixed. Let $u_{ij}$ be the sum of squared
+coordinate jumps on the pair $\{i,j\}$, each of the six variable
+coordinates changing on its own pair. Then, with
+$T_i=\sum_{j\ne i}u_{ij}$,
+\[
+ T_i+T_j-2u_{ij}=\lambda_i^2+\lambda_j^2 .
+\]
+Consequently $u$ is a nonnegative pair-sum vector with support
+at most six, including two disjoint pairs. It must have six equal
+positive entries, all pairs on four of the five outsiders. Every
+jump has the same size, so $A=B$ throughout and the three planes
+have the same parameters. One outsider has projection $(1,1)$
+in every plane, and the other four use one of the other two
+vertices in each plane.
+
+For any original outsider the light projection is still fixed
+and the three projections lie in their closed triangles. Its
+product with the first outsider's $v$ is minimized at the two
+other choices per plane, and its norm is maximized precisely
+at those choices by strict convexity of squared norm. The four
+other outsiders already attain both extrema and touch the first.
+Since separation requires $v_x\cdot v_y\le\lambda_x+\lambda_y$,
+every additional outsider must also use only those choices.
+They give binary words of length three. The four displayed words
+differ pairwise in two positions since their norms agree and
+they touch (a common positive odd Hamming distance is impossible
+for three words). One difference therefore violates separation,
+and a binary code of length three and minimum distance two has
+at most four words by deleting one position. This excludes the
+remaining outsiders and proves the result.
+\end{proof}

@@ -1,0 +1,73 @@
+\section{The value and the completions}\label{sec:completion}
+
+We now deduce the value for $d\ge5$ and determine all completions.
+By Theorem~\ref{th:contain}, a maximizer contains $V_d$ or is the
+exceptional set in dimension five. The latter has 50 contacts by
+Table~\ref{tab:exception}, exactly $2d^2$ in that dimension.
+
+Suppose $X$ contains $V_d$. The antipodal pairs account for $d$
+noncontacts. Each added point misses at least $d$ vertices by
+\eqref{eq:cap}, giving $e(X)\ge3d$. Equality requires two caps
+that touch, and is attained precisely when $M_d$ is integral.
+Otherwise $e(X)\ge3d+1$, attained by opposite caps. Including the
+exceptional set, we obtain
+\[
+ f_d(2d+2)=\binom{2d+2}{2}-(3d+1-\ind)=2d^2+\ind .
+\]
+
+For a maximizing completion write $b_1,b_2$ for the
+numbers of contacts of the added points with $V_d$ and
+$\eta$ for the indicator that they touch one another. Thus
+\[
+ (d-b_1)+(d-b_2)+(1-\eta)=1-\ind .
+\]
+For integral $M_d$ we need two touching caps. In all other
+dimensions we need either two nontouching caps or a hybrid.
+The cap pairs are classified by the number $h$ of signs on which
+they differ, since a signed permutation can make the signs of one
+cap all positive and put the disagreements in any prescribed
+positions. The formula $|p_\sigma-p_{\sigma'}|^2=h/M_d$ gives
+exactly the distances in Theorem~\ref{th:list}.
+
+\subsection{The hybrid}
+For this calculation multiply lengths by $\sqrt2$ and put
+$r=\sqrt{d+1}$. After a signed permutation the point $z$ with
+$d-1$ contacts on the cross-polytope touches $e_1,\ldots,e_{d-1}$
+and neither of $\pm e_d$. We can still change the last sign to
+make the last coordinate of the cap positive. Write
+\[
+ z=(t,\ldots,t,u),\qquad p=\frac{\sigma}{r-1},\qquad
+ \sigma_d=1,\qquad m=\#\{i:\sigma_i=-1\}.
+\]
+We have $t>0$ and need $|u|<t$. The contacts with $e_i$ and $p$
+give, successively,
+\begin{equation}\label{eq:hybrid}
+ (d-1)t^2+u^2=1+2t,\qquad
+ u=1+(1-\Delta)t,\qquad \Delta=d+1-r-2m .
+\end{equation}
+Indeed $z\cdot p=t+1/(r-1)$. Substitution gives
+$t[(d-1+(1-\Delta)^2)t-2\Delta]=0$. The root $t=0$
+corresponds to $e_d$, a point we already have. The other root gives
+\begin{equation}\label{eq:hybrid-sol}
+ (t,u)=\frac{(2\Delta,d-\Delta^2)}{d-1+(1-\Delta)^2}.
+\end{equation}
+For $\Delta>0$ the condition $|d-\Delta^2|<2\Delta$ is
+equivalent to $r-1<\Delta<r+1$, or
+\[
+ M_d-1<m<M_d .
+\]
+This interval contains exactly one integer when $M_d$ is
+nonintegral, namely $\lfloor M_d\rfloor$, and none otherwise.
+The signs may be permuted freely among the initial $d-1$ positions.
+Thus the calculation gives both existence and uniqueness of the
+hybrid whenever it is needed.
+
+\subsection{Forgetting the choice of cross-polytope}
+Each added point has at least $d$ noncontacts. Removing any two
+other points leaves at least $d-2>1$ of them, whereas each vertex
+of a cross-polytope has just one noncontact within it. Thus no
+added point can belong to another copy of $V_d$. Every congruence
+between the sets must carry the displayed cross-polytope to the
+displayed cross-polytope, and its symmetries are the signed
+permutations. In particular no two types on the list become
+congruent when the vertices are left unlabelled.

@@ -1,0 +1,310 @@
+\section{Introduction}\label{sec:intro}
+
+Throughout, $d$ and $n$ are positive integers. Call a finite set $X\subset\R^d$ \emph{separated} if its mutual
+distances are at least one. A pair at distance one is a \emph{contact}.
+Write $E(X)$ for the number of contacts and
+\[
+ e(X)=\binom{|X|}{2}-E(X),\qquad
+ f_d(n)=\max\{E(X): X\subset\R^d\text{ separated},\ |X|=n\}.
+\]
+Thus $e(X)$ counts the noncontacts. Equivalently, $f_d(n)$ is the
+maximum number of touching pairs in a packing of $n$ balls of diameter
+one. We consider the four sizes just beyond the $2d$ vertices of the
+regular cross-polytope
+\[
+ V_d=\{\pm e_i/\sqrt2:1\le i\le d\},
+\]
+where $e_1,\ldots,e_d$ are the coordinate unit vectors. The only
+noncontacts of $V_d$ are its $d$ antipodal pairs. Appendix~\ref{app:low}
+records the elementary line case and the classical planar values.
+
+A point added to $V_d$ can touch at most one vertex in each pair.
+To touch $d$ vertices it must sit over a facet.
+For $\sigma\in\{-1,1\}^d$ the corresponding \emph{cap} is
+\[
+ p_\sigma=\frac{\sigma}{\sqrt2(\sqrt{d+1}-1)}.
+\]
+Whether two caps can touch depends on the arithmetic of $d$. Put
+\[
+ M_d=\frac{(\sqrt{d+1}-1)^2}{2},\qquad
+ \ind=\begin{cases}1&\text{if $d+1$ is an odd square},\\
+                    0&\text{otherwise}.\end{cases}
+\]
+Two caps whose signs differ in $h$ places have squared distance
+$h/M_d$. Thus they can touch exactly when $M_d$ is an integer,
+or equivalently $\ind=1$.
+
+\begin{theorem}[Exact values]\label{th:values}
+For $d\ge3$ one has $f_d(2d+1)=2d^2-d$. For $d\ge4$ the only
+maximizer at this size up to congruence is $V_d$ with one cap.
+For $d\ge4$ one also has
+\[
+ f_d(2d+2)=2d^2+\ind .
+\]
+\end{theorem}
+
+The second point added to a capped cross-polytope can touch another
+facet, or it can give up one facet contact to touch the cap.
+We call the latter configuration a \emph{hybrid} when the second
+point touches exactly $d-1$ vertices of $V_d$.
+
+\begin{theorem}[Classification]\label{th:list}
+Let $d\ge5$. Up to congruence the maximizers for $2d+2$ points
+are as follows.
+\begin{enumerate}
+\item If $M_d$ is integral, there is just one type, $V_d$ with
+two touching caps at Hamming distance $M_d$.
+\item Otherwise there is one type with two caps for each integer
+$M_d<h\le d$, where $h$ is their Hamming distance, and one hybrid.
+These give $d-\lfloor M_d\rfloor+1$ types.
+\item In dimension five there is one additional type, the set
+$\Exc$ of Section~\ref{sec:exceptional}, which contains no copy of
+$V_5$. There are six types in all in this dimension.
+\end{enumerate}
+\end{theorem}
+
+For example, in dimension five the two caps can differ in two,
+three, four or five signs. In dimension eight they must differ
+in exactly two signs. Despite the difference in the number of types, every one of these
+frameworks is infinitesimally rigid.
+
+\begin{theorem}[One further point]\label{th:three}
+For every integer \(d\ge5\),
+\[
+ f_d(2d+3)=
+ \begin{cases}
+ 57 & d=5,\\
+ 2d^2+d+3 & d+1\text{ an odd square},\\
+ 2d^2+d+1 &\text{otherwise}.
+ \end{cases}
+\]
+In particular the values at \(d=5,6,7,8,9\) are
+\[
+\begin{array}{c|rrrrr}
+d&5&6&7&8&9\\ \hline
+2d+3&13&15&17&19&21\\
+f_d(2d+3)&57&79&106&139&172 .
+\end{array}
+\]
+\end{theorem}
+
+Theorems~\ref{th:ten} and~\ref{th:eleven} supply the other
+two values, $f_3(9)=21$ by Strachan \cite{Strachan} and
+$f_4(11)=37$. This gives $f_d(2d+3)$ for every $d\ge3$.
+The four-dimensional construction appears in the second AI referee report in \cite{Moreno}. We reproduce the author's earlier
+eleven-point argument so the upper bound can be read independently
+of the finite-value companion \cite{FiniteCompanion}.
+
+The value in dimension five is one larger than the previously proposed
+formula, while the values in dimensions six through nine establish
+the remaining instances of that formula in dimensions at least six.
+The complete classification at \(2d+2\) is used below to bound the number
+of contacts acquired by adjoining one point to any of its maximizing
+types.
+
+\begin{theorem}[Rigidity and stability]\label{th:stable}
+Fix $d\ge5$ and put $n=2d+2$. Every maximizing contact framework
+is infinitesimally rigid. There are constants $\delta_d>0$ and
+$C_d<\infty$ with the following property. If $X=\{x_1,\ldots,x_n\}$
+is separated, $0\le\delta\le\delta_d$ and
+\[
+ \#\{i<j:1\le |x_i-x_j|^2\le1+\delta\}\ \ge\ f_d(n),
+\]
+there is a maximizer $\{y_1,\ldots,y_n\}$ ordered so that
+$\max_i |x_i-y_i|\le C_d\delta$. The counted pairs are exactly
+the contacts of this maximizer. Explicit choices follow in Section~\ref{sec:explicit}.
+\end{theorem}
+
+\subsection{Related work}
+Table~\ref{tab:values} summarizes the known values around
+$2d$. The working report of Erd\H{o}s Problem a Day
+\cite{EPD} treats the whole range through $2d$.
+
+\begin{table}[htbp]
+\centering
+\caption{Contact numbers through $2d+4$ in the indicated dimensions.
+Here $\ind$ records whether $d+1$ is an odd square.}
+\label{tab:values}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Number of points & Dimension & Maximum & Source\\
+\midrule
+$1\le n\le d+1$ & $d\ge1$ & $\binom n2$ & \cite{EPD}\\
+$d+2$ & $d\ge1$ & $\binom{d+2}2-1$ & \cite{EPD}\\
+$d+k$, $3\le k\le d$ & $d\ge3$ & $\binom{d+k}2-k$ & \cite{EPD}\\
+$2d+1$ & $d\ge3$ & $2d^2-d$ & \cite{BitSmall,Backlands}\\
+$2d+2$ & $d\ge4$ & $2d^2+\ind$ & \cite{Backlands}, also \cite{BitSmall} for $d=4$\\
+$2d+3$ & $d\ge10$ & $2d^2+d+1+2\ind$ & \cite{Moreno}\\
+$2d+3$ & $5\le d\le9$ & $57,79,106,139,172$ & Thm.~\ref{th:three}\\
+$11$ & $d=4$ & $37$ & Thm.~\ref{th:eleven}\\
+$8,9$ & $d=3$ & $18,21$ & \cite{Strachan}\\
+$2d+4$ & $1\le d\le4$ & $5,14,25,42$ & Thm.~\ref{th:v6-all-four}\\
+$2d+4$ & $5\le d\le8$ & $64,89,117,150$ & Thm.~\ref{th:v6-all-four}\\
+$2d+4$ & $d\ge9$ & $2d^2+2d+2+4\ind$ & Thm.~\ref{th:v6-all-four}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[A single formula for the first four offsets]
+\label{cor:v6-offsets}
+For every integer \(d\ge8\) and \(1\le k\le4\),
+\begin{align}
+ f_d(2d+k)
+ &=2d^2+(k-2)d+
+   \left\lfloor\frac{(k-1)^2}{4}\right\rfloor
+   +\varepsilon_d\left\lfloor\frac{k^2}{4}\right\rfloor ,
+ \label{eq:uniform-f}\\
+ \binom{2d+k}{2}-f_d(2d+k)
+ &=(k+1)d+(1-\varepsilon_d)
+                 \left\lfloor\frac{k^2}{4}\right\rfloor .
+ \label{eq:uniform-misses}
+\end{align}
+The exact remaining values, with columns indexed by \(k=1,2,3,4\),
+are
+\[
+\begin{array}{c|rrrr}
+d &1&2&3&4\\ \hline
+1&2&3&4&5\\
+2&7&9&12&14\\
+3&15&18&21&25\\
+4&28&32&37&42\\
+5&45&50&57&64\\
+6&66&72&79&89\\
+7&91&98&106&117
+\end{array}
+\]
+with the classical one- and two-dimensional formulae applying to
+every positive \(n\), not only these offsets.
+\end{corollary}
+\begin{proof}
+For \(d\ge9\) the four cases are exactly Theorems
+\ref{th:values}, \ref{th:three} and \ref{th:v6-all-four}.
+At \(d=8\) these same conclusions give \(120,129,139,150\),
+which also satisfy \eqref{eq:uniform-f}. The identity
+\(\binom{k}{2}-\lfloor(k-1)^2/4\rfloor=\lfloor k^2/4\rfloor\)
+follows by writing \(k=2j\) or \(2j+1\); subtracting
+\eqref{eq:uniform-f} from \(\binom{2d+k}{2}\)
+gives \eqref{eq:uniform-misses}.
+The first two rows use the classical formulae in
+Appendix~\ref{app:low}. The third row uses
+Theorem~\ref{th:values}, Strachan's eight- and nine-point values
+\cite{Strachan}, and Theorem~\ref{th:ten}.
+The remaining rows follow from Theorems~\ref{th:values},
+\ref{th:three}, \ref{th:eleven} and \ref{th:v6-all-four}.
+\end{proof}
+The corollary collects exact values, not equality classifications.
+Its compact dependence on \(k\) does not imply that these formulae
+extend to arbitrary \(k\) at small \(d\), or that all finite
+computer-assisted steps have been formalized in Lean. For a
+fixed larger \(k\), a sufficiently-large-dimension theorem of
+Bitmatico \cite{BitLarge} is a distinct result.
+
+
+A survey of contact-number questions is given by Bezdek and Khan \cite{BezdekKhan}. The proofs of the general values at $2d+1$ and $2d+2$ became public
+in the notes of 23 December 2026 by Bitmatico \cite{BitSmall} and
+backlands420 \cite{Backlands}.
+We give an independent argument for these counts. We make no claim of public priority.
+
+Both notes prove the value at $2d+1$. Bitmatico also proves
+$f_4(10)=32$ by an exact computation and exhibits 129 contacts
+among 18 points in $\R^8$. The note by backlands420 proves
+uniqueness at $2d+1$ for $d\ge4$ and the full value formula at
+$2d+2$. It identifies the touching caps in the equality argument
+at $3d$ noncontacts and reports numerical evidence of nonuniqueness
+in dimension four. It gives no general classification at $2d+2$.
+At $2d+3$, Moreno Ruiz \cite[Theorem~1]{Moreno} proves both the
+value and containment of $V_d$ with at most $4d+2$ noncontacts for
+$d\ge10$. The note leaves the remaining classification aside and proposes the same value formula for dimensions five through nine. Theorem~\ref{th:three} establishes it for dimensions six through nine and gives the strictly larger value in dimension five. The proof in Sections~\ref{sec:three_constructions}--\ref{sec:three_trees} uses his graph count and the nested-block ideas with additional exact control of the terminal graphs, including the five-dimensional extension of the exceptional twelve-point maximizer.
+
+For each fixed $j\ge4$, Bitmatico \cite[Theorem~2]{BitLarge}
+determines $f_d(2d+j)$ for sufficiently large $d$. The containment
+theorem in the same work \cite[Theorem~1]{BitLarge} applies to
+\emph{every} fixed $j\ge1$. For sufficiently large $d$, with no
+explicit threshold, fewer than $(j+2)(d-1)$ noncontacts force a
+copy of $V_d$. Since $3d+1<4(d-1)$ for $d>5$, the containment
+part of our classification for large $d$ follows directly from that
+theorem. Here we treat every $d\ge5$, identify the exception in
+dimension five, determine the full congruence list, and prove
+infinitesimal rigidity and linear stability from a count of short
+pairs.
+
+In dimension three, Strachan \cite{Strachan} proves $f_3(n)=3n-6$
+for $6\le n\le9$ and enumerates the maximizing contact structures
+through eight points in this range. A related question for $2d+k$
+points on the unit sphere concerns the largest possible minimum
+angle. Jialin He \cite{He} determines the optimal code at $k=1$ for
+large $d$ and studies this angular problem for fixed $k$.
+
+\subsection{Methods and attribution}
+The spectral criterion is Polyanskii's \cite[Corollary~4]{Polyanskii}.
+We derive it in Section~\ref{sec:tools} and use it to prove
+$f_4(10)=32$ with the aid of the $2d+1$ theorem, proved in
+Appendix~\ref{app:previous}. Appendix~\ref{app:independent}
+gives a second proof of the $2d+2$ value for
+$d\ge5$. In each dimension this proof for $2d+2$ removes vertices
+of largest degree in the current noncontact graph.
+
+Our main proof for $d\ge5$ gives the value and the list together.
+We follow the component analysis of backlands420
+\cite[Lemma~1]{Backlands}. Lemma~\ref{lem:extract} combines their
+critical centre, sphere count and extraction after deletion
+\cite[Lemmas~2, 6 and Proposition~3]{Backlands}. Their
+Lemma~4(a) supplies the common sphere for the supercritical
+component. The central block and the eigenvector recurrence in
+Lemma~\ref{lem:block} come from \cite[Lemma~5]{Backlands}.
+For the nesting of these blocks and the rule of deleting a
+maximum-degree vertex within the block we use Moreno Ruiz
+\cite[Lemmas~8--9 and \S6]{Moreno}.
+
+These tools allow one more noncontact than the $3d$ considered
+in \cite[\S6]{Backlands}. At $3d+1$ noncontacts a single case
+survives outside the cross-polytope family. Sections~\ref{sec:containment}--\ref{sec:exceptional}
+give the proof and the coordinates. The next sections give the one-point extension and the full \(2d+3\) proof with the same noncontact-matrix framework, in the rescaled coordinates explicitly specified there. Sections~\ref{sec:rigidity}
+and~\ref{sec:stability} treat rigidity and stability.
+Corollary~\ref{cor:j} in Section~\ref{sec:general} gives an explicit sufficient dimension
+for containment with $2d+j$ points and at most $(j+1)d+c$
+noncontacts for fixed $j$ and $c$.
+
+\subsection{Beyond the values}
+At equality the deletion argument must tolerate one more noncontact
+than in the proof of the upper bound. We show that all maximizers at
+$2d+3$ contain $V_d$ for $d\ge8$ and count them up to congruence
+(Theorem~\ref{th:triples}). The cases $d=8,9$ require a separate argument.
+In dimension nine the decisive step is an identity for the vertices
+eliminated in the reduction to the Petersen graph.
+
+In dimension five we prove uniqueness by showing that deletion
+of a particular point must leave $\Exc$ (Theorem~\ref{th:fiveall}).
+For $2d+4$ points, Theorem~\ref{th:four} supplies the high-dimensional
+argument, and Theorem~\ref{th:v6-all-four}, with its companion
+proofs, assembles the unrestricted count in every positive dimension.
+In dimensions one through eight the values are respectively
+$5,14,25,42,64,89,117,150$. The classical bases are in
+Appendix~\ref{app:low}; the corrected finite companion
+\cite{FiniteCompanion} is a proof input in dimensions four, five
+and six. From dimension nine onward the formula is
+$2d^2+2d+2+4\ind$, with all intermediate dimensions supplied by
+the new shared matrix, path-suppression and exact finite arguments.
+The new count theorem does not assert an equality classification
+or extend the unconditional four-addition stability cutoff.
+The repeated checks in dimensions four through six and the
+separate lifting implementation for dimensions nine and ten are recorded alongside the proof sources.
+The relation between the computational proofs and the separate
+Lean proof of the contact counts is described in
+Appendix~\ref{app:v6-source-chain}.
+
+Sections~\ref{sec:rate}--\ref{sec:ninesingular} relate displacement to
+first- and second-order rigidity. We give an explicit threshold
+for identifying the graph from the count of short pairs and
+determine the order of the best linear displacement constant in
+dimension when $M_d$ is nonintegral. Four additions can change
+the exponent itself. For $d\ge29$ we
+prove second-order rigidity of every maximizer, including examples
+with nontrivial infinitesimal motions in odd square dimensions.
+
+In Theorem~\ref{th:poly} we recover a labelled maximizer from a
+count of short pairs at an inverse-polynomial tolerance for both
+$2d+2$ and $2d+3$ when $d\ge10$. Section~\ref{sec:ninesingular}
+illustrates the two different rates with nine balls in three
+dimensions and gives explicit local bounds.

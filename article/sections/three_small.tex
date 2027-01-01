@@ -1,0 +1,150 @@
+\section{The small spherical cases and one-point extensions}\label{sec:three_small}
+
+Consider \(j=3,\ d=6,7,\ k\le4d+1\). We first treat
+\(3<i<d\). Lemma~\ref{j3:depth} and \eqref{j3:simple} give the following
+candidate rows; the last column is the number of edges available
+beyond one in each critical component and one from each outsider
+to each such component.
+\[
+\begin{array}{cc|rr|r}
+ j&d&i&q=d+j-i&\text{allowance}\\ \hline
+ 3&6&4&5&0\\
+ 3&6&5&4&1\\
+ 3&7&6&4&1
+\end{array}
+\]
+In particular \(M_Z\) has rank \(d\). Call the vertices in light
+components of \(Z\) the anchors. Work about the centre, so distinct components
+span orthogonal subspaces. For each \(x\in R\) put
+\[
+ t_x=(\norm{x}^2-1)/2>0,\qquad v_x=x/t_x,\qquad
+ \lambda_x=1/t_x=\sqrt{1+\norm{v_x}^2}-1 .
+\]
+Then \(v_x\cdot z\le1\) for \(z\in Z\), with equality precisely
+at contacts. Two outsiders touch just when
+\(v_x\cdot v_y=\lambda_x+\lambda_y\).
+
+If the only edges of \(Z\) are critical pairs, then \(Z\) comprises
+opposite pairs and single coordinate vectors. At least \(i-1\)
+outsiders, or all \(i\) for zero allowance, touch one end per pair
+and every anchor. They are caps and no two touch. Their mutual
+noncontacts exceed the allowance. Otherwise the allowance is one
+and is spent in \(Z\). All outsiders now touch one another, miss
+exactly one vertex per critical component and touch all anchors.
+
+\paragraph{An extra light edge.}
+Here \(v_x\) has \(q\) sign coordinates and a fixed anchor projection.
+The latter has squared length \(d-q-2+2/(1-\rho)\), where
+\(-\rho\), \(0<\rho<1\), is the inner product on the light edge.
+Indeed the projection in its plane is the sum of the endpoints
+divided by \(1-\rho\). Hence \(t_x\) is constant and the sign
+vectors are equidistant. A regular simplex has at most \(q+1\)
+vertices. Equality for \(q=4\) is impossible, since such a simplex
+on the origin-centred sphere has zero centroid and five sign vectors cannot sum to zero.
+This is impossible in every row with one unit of allowance; the zero-allowance case was already excluded.
+
+\paragraph{An extra critical edge.}
+One critical component must be a path on three vertices. In its plane
+the vectors are \(e_1,-a e_1-b e_2,e_2\), with \(a,b>0\) and
+\(a^2+b^2=1\). Write \(l=q-1=3\). Each \(v_x\) has
+\(l\) sign coordinates, \(d-l-2\) fixed ones, and a plane projection
+among
+\[
+ (1,1),\qquad (1,-B),\qquad (-A,1),\qquad
+ B=(1+a)/b,\quad A=(1+b)/a .
+\]
+There are at least four outsiders, so two projections coincide.
+If the two words differ in \(h\) signs, then
+\(t_x^2=1/(2h)\) and \(\norm{v_x}^2=2h+2\sqrt{2h}\).
+The value \(h=1\) is too small since \(\norm{v_x}^2\ge d\).
+The first type cannot repeat, since its squared norm is \(d\le7\).
+For \(l=3\) a repeated type cannot coexist with any other type.
+Indeed two distinct words of this type have the same dot product
+with the signs of a member of the other type, by the contact
+equations. That common dot product is at most one.
+The plane dot product is strictly negative, so the total is less
+than \(1+d-5\le3<2(\sqrt{d+1}-1)\). A single type has at most
+four equidistant sign words, whereas \(i\ge5\).
+This excludes all three listed rows. If a counterexample occurs in dimensions six or seven, the only remaining possibility outside the cross-polytope is \(i=d\), handled in Section~\ref{sec:three_trees}.
+
+\subsection{Exact extension gains of the classified maximizers}
+
+Theorem~\ref{th:list} gives the entire two-point completion list.
+The next calculation determines the maximum number of new contacts
+from adjoining a single separated point to each maximizing type.
+
+\begin{proposition}\label{th:extension}
+Let \(d\ge5\), and start with any maximizer for \(2d+2\) points.
+If \(M_d\) is integral, the extension gain is \(d+2\).
+Otherwise a hybrid gains \(d+1\), and a pair of caps at Hamming
+distance \(h'\) gains \(d+1\) exactly when \(h'\) is even and
+\(h'\le 2\lfloor M_d\rfloor\); in all other cap-pair cases it gains \(d\).
+The five-dimensional exceptional maximizer gains exactly seven.
+\end{proposition}
+
+\paragraph{Extending every orthoplex maximizer.}
+Here are the exact maximum gains and the common-neighbour test.
+In the integral case the gain is \(d+2\), by a third cap at Hamming
+distance \(M_d\) from each cap, as in Section~\ref{sec:three_constructions}.
+Indeed, make the first word positive by sign changes. Of the $M_d$
+negative positions of the second word, choose $M_d/2$, and choose
+another $M_d/2$ from its positive positions. This is possible since
+$M_d=2m^2$ and $d=4m(m+1)$. The word negative precisely at the
+chosen positions has the required distances. For nonintegral \(M_d\)
+the gain from a cap and its companion is \(d+1\), by the disjoint
+mask construction. From two caps the gain is \(d+1\) exactly when
+\(h'\) is even and \(h'\le2\lfloor M_d\rfloor\), and \(d\) otherwise.
+Indeed a gain of \(d+1\) requires a common companion with one
+free coordinate. On the fixed coordinates both caps need exactly
+\(h=\lfloor M_d\rfloor\) disagreements with the signs of that companion.
+They must agree on the free coordinate as well, since \(u=0\)
+in \eqref{j3:hybrid} would imply \(\sqrt d+\sqrt{d+1}=d+1-2h\),
+impossible since its reciprocal would give the difference of the
+two radicals and hence make both integers. Conversely choose an
+agreeing coordinate to be free, split the \(h'\) differing signs
+equally, and use \(h-h'/2\) further disagreements on the common
+fixed coordinates. This is possible since \(2h\le d-1\).
+Equation~\eqref{j3:hybrid} now gives the point. A gain of at least
+\(d\) is always possible by a third cap. For example, choose its
+signs opposite on the common positions and split the others as
+evenly as possible. Both distances are at least \(\lfloor d/2\rfloor\), which exceeds \(M_d\).
+The upper bounds follow from Section~\ref{sec:three_constructions}. The remaining exceptional configuration is handled by the following lemma, completing Proposition~\ref{th:extension}.
+
+\begin{lemma}\label{j3:seventh}
+No separated extension of \eqref{j3:exception} by one point gains
+more than seven contacts. The gain of seven is attained by \(-e_5\) as in Section~\ref{sec:three_constructions}.
+\end{lemma}
+\begin{proof}
+Let \(x\) be the new point and put \(a=(\norm{x}^2-1)/2\).
+Then \(|x_i|\le a\) for \(i=1,2,3\).
+If \(a=0\), the point lies on the last coordinate circle.
+Touching any \(Z_\sigma\) requires \(x_4/2+x_5=1/2\), whose
+two intersections with that circle are \(P,Q\), already present.
+It cannot touch both \(P,Q\), since this requires orthogonality
+to their plane. Thus at most seven contacts occur.
+
+If \(a>0\), at most three signed coordinate vectors are touched.
+Eight contacts require both \(P,Q\) and three \(Z_\sigma\), unless
+all four \(Z_\sigma\) are touched. The latter forces the first
+three coordinates to vanish by subtraction, giving at most six
+contacts. With three \(Z_\sigma\) and both \(P,Q\), all three
+coordinate pairs must contribute. Hence \(x=(a\tau,a,2a)\)
+for a sign triple \(\tau\), and the norm equation gives \(a=1/2\).
+The three equal values of \(\tau\cdot\sigma\) must be \(1\) or
+\(-1\), since the extreme values are unique. Thus
+\(x\cdot Z_\sigma\) is \(3a\) or \(2a\), whereas contact requires
+\((\norm{x}^2+\norm{Z_\sigma}^2-2)/2=a+1/2\).
+At \(a=1/2\) the value \(2a\) would require \(\tau\cdot\sigma=-1\)
+for three words, so the fourth has value \(3\) by summation.
+That fourth point is too close. This proves the lemma.
+\end{proof}
+
+For thirteen points in dimension five, suppose \(k\le20\).
+Summing over vertex deletions gives \(11k\ge13\cdot16\)
+by Theorem~\ref{th:list}, together with Theorem~\ref{th:values}. Hence \(k=19\) or \(20\).
+The maximum degree is at most \(k-16\) and at least
+\(\lceil2k/13\rceil=k-16\). Deleting a maximum-degree vertex
+leaves a maximizer. It cannot contain an orthoplex because
+an outsider would miss at least five vertices. Lemma~\ref{j3:seventh}
+excludes the remaining possibility, since the deleted point would
+add at least eight contacts. This proves \(f_5(13)=57\).

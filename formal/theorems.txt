@@ -1,0 +1,75 @@
+# proposition : name of its proof
+PaperA.AllDimensions : ContactProofs.PaperA.all_dimensions
+PaperA.FourContainment : ContactProofs.PaperA.four_containment
+PaperA.ExactValues : ContactProofs.PaperA.exact_values
+PaperA.Classification : ContactProofs.PaperA.classification
+PaperA.Containment : ContactProofs.PaperA.containment
+∀ d : ℕ, 5 ≤ d → IsMaxContacts d (2*d+3) (if d = 5 then 57 else if Values.OddSquare d then 2*d^2+d+3 else 2*d^2+d+1) : ContactProofs.PaperA.three_all
+∀ d : ℕ, 8 ≤ d → IsMaxContacts d (2*d+4) (if Values.OddSquare d then 2*d^2+2*d+6 else 2*d^2+2*d+2) : @ContactProofs.PaperA.four_all
+IsMaxContacts 3 9 21 : ContactProofs.Enum.three_nine
+IsMaxContacts 3 10 25 : ContactProofs.Enum.three_ten
+IsMaxContacts 4 10 32 : ContactProofs.PaperA.four_ten
+IsMaxContacts 4 11 37 : ContactProofs.PaperA.four_eleven
+IsMaxContacts 4 12 42 : ContactProofs.Enum.four_twelve
+IsMaxContacts 5 14 64 : ContactProofs.Enum.five_fourteen
+IsMaxContacts 6 16 89 : ContactProofs.Enum.six_sixteen
+IsMaxContacts 7 18 117 : ContactProofs.PaperA.seven_eighteen
+PaperA.MorePoints : ContactProofs.PaperA.more_points
+PaperA.GeneralCorollary : ContactProofs.PaperA.general_corollary
+PaperA.LowerBounds : ContactProofs.PaperA.lower_bounds
+PaperA.SpectrumLemma : ContactProofs.PaperA.spectrum_lemma
+PaperA.GeometryLemma : ContactProofs.PaperA.geometry_lemma
+PaperA.ExtractionLemma : ContactProofs.PaperA.extraction_lemma
+PaperA.BlockLemma : ContactProofs.PaperA.block
+PaperA.SphereLemma : ContactProofs.PaperA.sphere_lemma
+PaperA.ThreeComponents : ContactProofs.PaperA.three_components
+PaperA.TreesLemma : ContactProofs.PaperA.trees_lemma
+PaperA.PrismLemma : ContactProofs.PaperA.prism_lemma
+# the proofs below have the statement printed by check.py (`#check`)
+@ContactProofs.PaperA.four_core_equal
+@ContactProofs.PaperA.three_core_equal
+@ContactProofs.PaperA.three_budget
+@ContactProofs.PaperA.core_four_value
+@ContactProofs.PaperA.rigidity_stability
+@ContactProofs.PaperA.triple_classification
+@ContactProofs.PaperA.five_all
+@ContactProofs.PaperA.five_constant
+@ContactProofs.PaperA.extension_gains
+@ContactProofs.PaperA.rates_theorem
+@ContactProofs.PaperA.order_sharp
+@ContactProofs.PaperA.Square.square_example
+@ContactProofs.PaperA.four_second
+@ContactProofs.PaperA.four_rigid
+@ContactProofs.PaperA.four_finite
+@ContactProofs.PaperA.four_list_finite
+@ContactProofs.PaperA.four_exponent
+@ContactProofs.PaperA.local_bound_linear
+@ContactProofs.PaperA.local_bound_quadratic
+@ContactProofs.PaperA.exists_aligned
+@ContactProofs.PaperA.conditioning
+@ContactProofs.PaperA.basin
+@ContactProofs.PaperA.onset_two
+@ContactProofs.PaperA.onset_three
+@ContactProofs.PaperA.Square.projection
+@ContactProofs.PaperA.linear_order
+@ContactProofs.PaperA.Square.square_order
+@ContactProofs.PaperA.Small.small_examples
+@ContactProofs.PaperA.Small.site_bounds
+@ContactProofs.PaperA.Small.small_rates
+@ContactProofs.PaperA.motif_frame
+@ContactProofs.PaperA.complete_one
+@ContactProofs.PaperA.complete_two
+@ContactProofs.PaperA.complete_three
+@ContactProofs.PaperA.Tol.robust_one
+@ContactProofs.PaperA.Tol.robust_two
+@ContactProofs.PaperA.Tol.poly_three
+@ContactProofs.PaperA.tolerance_limit
+@ContactProofs.PaperA.limitTol_order
+@ContactProofs.PaperA.reconstruction
+@ContactProofs.PaperA.graph_from_centres
+@ContactProofs.PaperA.normalize
+@ContactProofs.PaperA.same_graph
+@ContactProofs.PaperA.close_all
+@ContactProofs.PaperA.every_dimension
+@ContactProofs.PaperA.uniform_two
+@ContactProofs.PaperA.uniform_three

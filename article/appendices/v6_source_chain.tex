@@ -1,0 +1,48 @@
+\section{Proofs and finite verification}\label{app:v6-source-chain}
+The electronic supplement gives a guide to the mathematical
+arguments and contains the source files under \texttt{proofs}.
+The following paths are relative to that directory.
+\begin{enumerate}
+\item For dimensions four through six see the corrected finite
+companion in \texttt{d4-5-6}, in particular the affine support and
+geometric exclusions in its proof and extensions. The primary
+generators reproduce four graphs in dimension four, two in
+dimension five and none in dimension six at the last improving
+budgets. Repeating a generator checks reproducibility. It does
+not independently establish its pruning rules.
+\item For dimensions nine and ten see
+\texttt{d9-d10/PaperA\_d9\_d10.md}, Sections 1--6.
+The two variants of the original lift share code.
+The breadth-first implementation in \texttt{d9-d10-referee}
+uses a separate search and rank tests. Both implementations
+rely on nauty for graph generation and canonical labelling.
+The surviving incidence structures can be checked directly from
+the three graph strings. Their terminal check alone would not
+prove the coverage of the inverse search.
+\item For $d=11$ use \texttt{d11/Eleven.md}.
+For $d=12$ use \path{d12-integrated/Supplement.md},
+then \texttt{advance/Proof.md} and \texttt{bridge/Proof.md} there.
+The exact rational bounds apply after the geometric reductions
+proved in those files. For dimensions thirteen through twenty-three
+use \path{d13-23/PaperA_referee.md} together with the dimension
+thirteen argument in the same directory. For dimensions twenty-five
+and twenty-six see \texttt{d25-26-global/Report.md}. The other high
+dimensions follow from Theorem~\ref{th:four}.
+\end{enumerate}
+The computer-assisted arguments concern the ordinary Euclidean
+problem with all pairs constrained. The directory \path{lean/selected} in the proof archive contains
+Lean checks of the terminal incidences and the attaining configurations
+in dimensions nine and ten. The file \path{Border.lean} rules out
+Euclidean realizations of the two remaining dimension-nine patterns.
+In this project the reduction to those patterns and completeness of
+graph generation are external steps. The assembly of exact values
+takes upper bounds and dimension ranges as hypotheses.
+
+The separate library in \path{formal/} proves the contact counts by
+a different argument. In the namespace \path{ContactProofs.PaperA},
+the theorem \path{all_dimensions} gives the maximum for \(2d+k\) points
+whenever \(d\ge1\) and \(1\le k\le4\). The definition \path{allValue}
+in \path{AllStatement.lean} specifies the exceptional entries and
+the four formulas. This proof requires no external enumeration
+hypothesis. It does not certify the implementation of the reverse
+search used in the computational proof.

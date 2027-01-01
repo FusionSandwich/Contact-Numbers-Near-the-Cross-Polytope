@@ -1,0 +1,245 @@
+\section{Containment with one more noncontact}\label{sec:containment}
+
+\begin{theorem}\label{th:contain}
+Let $d\ge5$, $|X|=2d+2$ and $e(X)\le3d+1$. Then $X$ contains a
+copy of $V_d$, unless $d=5$ and $X$ is congruent to the set $\Exc$
+in Section~\ref{sec:exceptional}.
+\end{theorem}
+
+Theorem~\ref{th:contain} is the common step in the proofs of the
+value and the classification for $d\ge5$. By the opposite-cap
+construction any maximizer has at most $3d+1$ noncontacts.
+We change the deletion rule to reach this bound. The argument of
+backlands420 \cite[Sections~0, 4 and 6]{Backlands} for $3d$ noncontacts
+counts independent cycles in the noncontact graph. To allow one
+more noncontact we use the nesting of blocks and the choice of
+vertex introduced by Moreno Ruiz \cite[Lemmas~8--9 and \S6]{Moreno}.
+In the only case where the cycle count could fall short, the
+average degree forces a larger decrease at the outset.
+
+\subsection{From a critical component to a sphere}
+Use the terminology of Section~\ref{sec:tools} also for connected
+induced subgraphs. Their largest eigenvalue cannot increase upon
+restriction. We use Lemma~\ref{lem:spectrum}, whose component
+alternatives and nullity bound correspond to
+\cite[Lemma~1]{Backlands}. We record the sphere argument for general
+cardinality to use it again in Section~\ref{sec:general}.
+
+\begin{lemma}[{\cite[Lemmas~2, 6 and Proposition~3]{Backlands}}]
+\label{lem:extract}
+Suppose that deleting $s$ of $n$ points leaves at least $d+2$
+points and no supercritical component. A sphere of radius
+$1/\sqrt2$ contains the remaining points. Let $Z$ be all points of
+$X$ on this sphere, $i=|X\setminus Z|$, and $\mathcal K$ the set
+of critical components of $H[Z]$. With $a=|\mathcal K|$ we have
+\begin{equation}\label{eq:budget}
+ n-2d\le i\le s,\quad a\ge n-i-d,\quad
+ e(X)\ge ia+\sum_{K\in\mathcal K}(|K|-1)\ge(i+1)a .
+\end{equation}
+If $i=n-2d$, then $Z$ is congruent to $V_d$.
+\end{lemma}
+\begin{proof}
+Choose a remaining critical component $C$ by Lemma~\ref{lem:spectrum}.
+Let $y$ be its positive Perron vector of sum one and $o=\sum y_p p$.
+For any $z$,
+\[
+ \sum_{p\in C}y_p|z-p|^2
+ =|z-o|^2+\sum_{p\in C} y_p|p-o|^2 .
+\]
+For $z\in C$ the left side is one by $N[C]y=y$. Averaging in $z$
+shows that the last sum is $1/2$. Thus $C$ lies on the sphere
+about $o$, and a point in $X\setminus C$ is on this sphere precisely
+when it touches all of $C$. This includes every other remaining
+point. The Gram matrix $(I-N[Z])/2$ has nullity $a$, and its
+positive dependences give the same centre $o$ for each critical
+component. As in \eqref{eq:count}, an outside point misses at
+least one vertex of each. This proves \eqref{eq:budget} since
+$2a\le n-i$. If $n-i=2d$, the $d$ critical pairs are antipodal
+on orthogonal axes.
+\end{proof}
+
+\subsection{How many points lie outside the supercritical component?}
+Return to the hypotheses of Theorem~\ref{th:contain}. There is a
+supercritical component $S$ by Lemma~\ref{lem:spectrum}. Put
+$W=X\setminus S$ and $w=|W|$. We claim $w\le d-3$.
+
+Suppose $w\ge d-2$. As in \cite[Lemma~4(a)]{Backlands}, $W$ is
+affinely independent by positive definiteness of $I-N[W]$ and
+\eqref{eq:form}. All of $S$ touches all of $W$, hence lies on a
+sphere of radius $\rho$ in the flat of dimension $D=d-w+1$
+through the circumcentre of $W$ perpendicular to its affine span.
+The circumradius $R$ of $W$ satisfies
+\[
+ 1-\rho^2=R^2\ge w^{-2}\sum_{\{p,q\}\subset W}|p-q|^2
+ \ge (w-1)/(2w)
+\]
+by comparison with the mean squared distance to the centroid.
+There are $m=|S|=d+D+1>2$ points, so $2\le D\le3$.
+On rescaling to unit radius the inner products are at most
+$\kappa=1-1/(2\rho^2)\le1/(w+1)$, with equality for contacts.
+We have $\kappa>-1$ since $m>2$. At a fixed vertex project its
+contacts onto the space perpendicular to its radius and normalize.
+Their inner products are at most
+\[
+ \frac{\kappa-\kappa^2}{1-\kappa^2}
+ =\frac{\kappa}{1+\kappa}\le\frac15 .
+\]
+There are at most two such vectors in a line and four in a plane,
+since $1/5<\cos(2\pi/5)$. Counting noncontacts within $S$ gives
+\[
+ 2e(S)\ge m(m-1-2(D-1))=(d+D+1)(d+2-D)
+ \ge(d+4)(d-1)>6d+2 ,
+\]
+a contradiction.
+
+\subsection{Nested blocks}
+Call a set $Y$ \emph{robust} if it has a supercritical component
+$U$ and one survives every single deletion. For $v\in Y$ write
+$D_v$ for the supercritical component of $Y\setminus\{v\}$.
+The following intersection description combines the central
+block argument of \cite[proof of Lemma~5]{Backlands} with
+\cite[Lemmas~8--9]{Moreno}.
+
+\begin{lemma}\label{lem:block}
+For robust $Y$ put $B=\bigcap_{v\in Y}(D_v\cup\{v\})$.
+Then $B\subseteq U$ has at least two vertices, induces a connected
+graph and stays connected on deletion of any vertex. On passage to
+a robust subset, $B$ can only shrink. If $H[B]$ is an edge or a cycle,
+the nullity of $I-N[Y]$ is at most one or two, respectively.
+\end{lemma}
+\begin{proof}
+Every connected supercritical subset lies in the supercritical
+component of any larger set. Taking $v\in U$ gives $B\subseteq U$.
+For robust $Y'\subseteq Y$ its block lies in $D_v\cup\{v\}$ for
+$v\in Y'$, and its whole supercritical component lies in $D_v$
+for $v\notin Y'$. This proves nesting.
+
+For $v\in U$ write $A_v=U\setminus(D_v\cup\{v\})$.
+If $u\in A_v$, then $D_u$ contains $D_v$ and also $v$, which has
+a neighbour in $D_v$. Thus $A_u\subsetneq A_v$. Consequently
+the inclusion-maximal $A_v$ have $v\in B$ and cover $U\setminus B$.
+Each component of $A_v$ attaches to the rest of $U$ only at $v$.
+For distinct $u,v\in B$ we therefore have $A_v\subseteq D_u$,
+since $v\in D_u$. In particular the attachments are disjoint.
+Removing them leaves $B$ connected. For $v\in B$, the nonempty
+connected graph on $D_v$ consists of $B\setminus\{v\}$ and the
+attachments at its vertices. Hence $B\setminus\{v\}$ is nonempty
+and connected as well.
+
+In a kernel vector $x$ all coordinates off $U$ vanish. The equation
+$(I-N[A_v])x_{A_v}=N[A_v,v]x_v$ determines each attachment from
+$x_v$, since every component there is subcritical. The equation at
+$v\in B$ now equates a scalar multiple of $x_v$ to the weighted
+sum over its neighbours in $B$. One coordinate on an edge, or two
+consecutive coordinates on a cycle, determine everything.
+\end{proof}
+
+\subsection{Counting cycles}
+For a connected graph $G$ put $\beta(G)=|E(G)|-|V(G)|+1$.
+This number is nondecreasing under connected enlargement, as one
+sees by extending a spanning tree. We also write $\beta(B)$ for
+$\beta(H[B])$. Following \cite[\S4]{Backlands} and
+\cite[\S6]{Moreno}, while the set is robust delete a vertex of
+maximum degree \emph{in its block}. Once it ceases to be robust,
+at most one more deletion removes the supercritical component.
+
+Suppose we cannot finish within $d-1$ deletions. Then after
+$s=0,\ldots,d-2$ deletions the sets are robust, with blocks $B_s$
+and nullities at least $d-s$. For $s<d-2$ the maximum degree
+in $B_s$ is at least three by Lemma~\ref{lem:block}, and $B_{d-2}$
+contains a cycle. Deleting a vertex of block degree $k$ leaves
+the block connected and lowers its cycle rank by $k-1$.
+By nesting, the next block has at most this remaining rank. Hence
+\begin{align*}
+ 2d-3=2(d-2)+1 &\le\beta(B_0)\le\beta(S)\\
+ &=e(X)-e(W)-(2d+2-w)+1\le d+w\le2d-3 .
+\end{align*}
+Equality forces $w=d-3$ and $|B_0|\le |S|=d+5$. But the average
+degree in $B_0$ is $2+(4d-8)/|B_0|>3$ for $d\ge5$. The initial
+deletion therefore lowers the rank by at least three, contradicting
+equality. We may apply Lemma~\ref{lem:extract} with $s\le d-1$.
+
+\subsection{The points off the sphere}
+Translate the centre to zero and multiply lengths by $\sqrt2$ for
+the rest of this section. The points of $Z$ are now unit vectors,
+contacts have squared length two, and different components on $Z$
+are orthogonal. For an outside point $z$,
+\begin{equation}\label{eq:outside}
+ t=(|z|^2-1)/2>0,\qquad z\cdot y\le t\quad(y\in Z),
+\end{equation}
+with equality for contacts. If the contacts include one signed
+coordinate vector on each axis, then $z=t\sigma$ and $dt^2=1+2t$.
+This is a cap in the new scale.
+
+By \eqref{eq:budget}, $2\le i\le d-1$ and
+\[
+ 3d+1\ge(i+1)(d+2-i)=3d+(i-2)(d-1-i).
+\]
+For $i=2$ the conclusion follows. The only interior possibility
+is $d=5$, $i=3$, with $a=4$ and equality throughout
+\eqref{eq:budget}. Thus $Z$ consists of four antipodal pairs and
+a singleton. The three outside points touch one member of every
+pair, the singleton and one another. This would give touching caps
+in dimension five.
+
+It remains to consider $i=d-1$. Now $a=3$ since $4d>3d+1$.
+The three critical components use at least three edges, and the
+outside points miss them at least $3(d-1)$ times. At most one
+further edge is available. If the critical components use seven
+vertices, the other $2d-5$ points touch one another. If they use
+six, the other $2d-4$ points have at most one noncontact. In both
+cases $2d-5\le d+1$ by the simplex bound, so $d=5$ or $6$.
+If $e(Z)=3$, we have three antipodal pairs and $d-3$ orthogonal
+singletons. At most one outside point fails to be a cap, and among
+at least three caps some two touch. This is impossible in either
+dimension.
+
+Thus $e(Z)=4$. All outside points touch one another and miss
+exactly one point of each critical component and nothing else in
+$Z$. Write $z=tv$ and $L=|v|^2$, so $Lt^2=1+2t$. Two such vectors
+$v$ differing only by reversal of $h$ unit signs have equal $L$,
+hence equal $t$. Contact then requires
+\begin{equation}\label{eq:repeat}
+ 4ht^2=2,\qquad L=2h+2\sqrt{2h}.
+\end{equation}
+
+\subsubsection{Three antipodal pairs}
+The fourth edge joins two subcritical vertices $P,Q$ with
+$P\cdot Q=-b$, $0<b<1$. In addition to three free signs and
+$d-5$ entries equal to one, $v$ has projection $(P+Q)/(1-b)$
+on their plane by the two contacts. These coordinates exhaust the
+dimension. Thus $L$ is constant, and the sign triples have constant
+mutual Hamming distance. Among three words some two have the same
+parity, so the distance is two. At most four words are possible.
+Hence $d=5$, and all four words of one parity occur. Equation
+\eqref{eq:repeat} gives $t=1/2$ and
+\[
+ 8=L=3+\frac{2}{1-b},\qquad b=3/5 .
+\]
+Take $P=e_4$, $Q=(-3e_4+4e_5)/5$ and choose even parity by
+reflection. Returning to the original scale gives exactly
+\eqref{eq:exception}.
+
+\subsubsection{Two antipodal pairs and a three-vertex path}
+The path has orthogonal ends $e_1,e_2$ and middle
+$-p e_1-q e_2$, where $p,q>0$, $p^2+q^2=1$, since its Gram
+matrix has rank two. Use axes three and four for the pairs and
+the remaining axes for singletons. By \eqref{eq:outside}
+\[
+ \begin{split}
+ v&=(u_1,u_2,\pm1,\pm1,1,\ldots,1),\\
+ (u_1,u_2)&\in\{(1,1),\ (1,-(1+p)/q),\ (-(1+q)/p,1)\}.
+ \end{split}
+\]
+There are $d-1\ge4$ outside points, so some choice repeats.
+Since $L\ge d>2+2\sqrt2$, \eqref{eq:repeat} forces reversal of
+both signs and $L=8$. The choice $(1,1)$ gives $L=d$. The second
+requires $d-1+(1+p)/(1-p)=8$, or $p=(8-d)/(10-d)$, and the third
+requires the same of $q$. This number is $3/5$ or $1/2$, so both
+requirements cannot hold. Only one choice can repeat and it occurs
+at most twice. Thus $d=5$ and all choices occur. Interchanging axes
+if necessary, the repeated choice is $(1,-2)$. Its two vectors $v$
+sum to $(2,-4,0,0,2)$, orthogonal to the vector with $(u_1,u_2)=(1,1)$.
+Yet touching outside points have positive inner product since both
+norms exceed one. This contradiction completes the proof of
+Theorem~\ref{th:contain}. \hfill$\square$

@@ -1,0 +1,147 @@
+\section{Sharp dependence on dimension}\label{sec:sharp}
+
+The weakest direction in a contact framework need not be visible
+in a single edge. We quantify this effect for the companion and
+for the four free velocities in Proposition~\ref{prop:square}.
+Throughout this section $Y$ again denotes coordinates scaled by
+$\sqrt2$, with $\mathcal L$ as in Theorem~\ref{th:conditioning}.
+Displacement and squared-distance tolerance are reported at unit
+scale, dividing each constructed path by $\sqrt2$.
+
+\begin{proposition}\label{prop:projection}
+For the odd-square example of Proposition~\ref{prop:square},
+one may take $\beta=1/5$ and
+\[
+ \frac1{224d}\le
+ \min_{0\ne u\in K}\frac{\|\Pi Q(u)\|_2}{\|u\|_2^2}
+ \le\frac{32}{d}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $X_i=(\sigma_i,0)/(s-1)$ for the four additions.
+After subtracting trivial velocities as in
+Theorem~\ref{th:conditioning}, the pole norm is at most
+$E/\sqrt2$ for $E=\|\mathcal L w\|_2$. At each addition the
+ordinary columns of its $d-1$ pole rows form, after sign changes,
+$\one\one^T/(s-1)-I$, with eigenvalues $s,-1$.
+Thus the ordinary part of each velocity has norm at most $2E$.
+The remaining four components can be subtracted independently
+in the kernel. This bounds distance to the kernel by $5E$ and
+proves the assertion on $\beta$.
+
+Let $T$ have velocities $t_i e_d$ at the additions and zero
+elsewhere. Its projection $u$ to $S$ ranges over $K$, and
+$\|t\|_2/3\le\|u\|_2\le\|t\|_2$ by the trivial-field estimate
+at the end of Theorem~\ref{th:conditioning} applied four times.
+Also $\Pi Q(u)=\Pi Q(T)$. Indeed adding a trivial field
+$b+\Omega Y$ to $T$ changes $Q(T)$ by
+$\mathcal L(2\Omega^T T+\Omega^T\Omega Y)$, acting pointwise.
+
+Now put $E=\|\mathcal L w+Q(T)\|_2$ with arbitrary $w$ and
+subtract trivial fields from $w$ as above. The same pole estimate
+applies, and the ordinary part of $w_i$ at $X_i$ differs from
+$-t_i^2\sigma_i/s$ by at most $2E$, by the same invertible matrix.
+Using these reference values, with zero pole and last components,
+cancels every pole residual and leaves on the six pairs
+\[
+ R_{ij}=(t_i^2+t_j^2)/s-2t_i t_j .
+\]
+Thus $|R_{ij}|\le(1+4\sqrt2)E<7E$ for $E>0$, with the
+nonstrict bound also valid at zero.
+
+Normalize $\max |t_i|=t_1=1$ by scaling and changing sign.
+If every $|R_{ij}|<1/(8s^2)$ then the equations against point
+one give $7/(16s)\le t_j\le17/(16s)$ for $j>1$. Substituting this upper bound back into
+$2t_j\le(1+t_j^2+1/(8s))/s$ gives $t_j\le9/(16s)$.
+But then
+$|R_{23}|\ge(98-162/s)/(256s^2)>1/(8s^2)$ since $s\ge5$.
+Undoing the normalization and minimizing over $w$ proves the
+lower bound, since $\|t\|_2^2\le4\max t_i^2$.
+For the upper bound choose $t_1=1$ and
+$t_j=1/(s+\sqrt{s^2-1})$ for $j>1$. Then $R_{1j}=0$ and the
+other three entries have modulus at most $2/d$. The reference
+values for $w$ and $\|u\|_2\ge1/3$ give the result.
+\end{proof}
+
+For fixed $d,n$, let $C_p$ be the infimum of constants $C$
+such that, for all sufficiently small $\delta>0$, the maximum
+per-centre displacement in Section~\ref{sec:rate} can always be
+bounded by $C\delta^{1/p}$. For a local version require this
+only in some neighbourhood of the indicated labelled configuration.
+The tolerance and neighbourhood may depend on dimension.
+
+\begin{theorem}\label{th:sharp}
+As $d\to\infty$ with $M_d$ nonintegral, $C_1$ has order
+$d^{3/2}$ at both $2d+2$ and $2d+3$. Along the odd squares in
+Proposition~\ref{prop:square}, the local $C_2$ there has order
+$d$. All comparison constants are absolute.
+\end{theorem}
+
+\begin{proof}
+The upper bounds follow from Lemma~\ref{lem:localbounds},
+Theorems~\ref{th:conditioning} and~\ref{th:basin}, and
+Proposition~\ref{prop:projection}, since $\xi\le\sqrt m\,\delta$
+and $\sqrt m\le2d$ in these ranges. Locally all short pairs must
+be old contacts for sufficiently small neighbourhood and tolerance.
+
+For the reverse bounds let $A$ have the additions as columns.
+In both constructions below $A^TA\to I$, with entries of $A$
+of order $O(d^{-1/2})$. For a symmetric matrix $W$ of fixed
+order with zero diagonal put
+\[
+ H=A(A^TA)^{-1}W(A^TA)^{-1}A^T.
+\]
+Thus $A^THA=W$ and each entry of $H$ is $O(\max|W_{ij}|/d)$.
+Use a field $v$ equal to $HY$ on poles and $-HY$ on additions.
+Then $\mathcal L v$ on addition pairs is $2W_{ij}$. On pole
+pairs it is $O(\max|W_{ij}|/d)$, and on pole--addition pairs
+it is just the corresponding diagonal entry of $H$, since the
+cross terms cancel.
+
+First take a companion $x$ with one or two caps as in
+\eqref{j3:hybrid}. For two caps choose $l=\lfloor h/2\rfloor+1$
+in Section~\ref{sec:triples}. Then $2l/d\to1/2$ so their inner
+product tends to zero. The companion touches both caps when
+present, and all squared norms tend to one, proving the assertions
+on $A$. Take $W_{ij}=d$ on companion--cap pairs and zero elsewhere.
+The corresponding residuals $2d$ can be cancelled simultaneously
+by adding $\alpha\nu$ to the velocity of $x$, where $\nu$ is a
+unit normal to its pole rows. Indeed its ordinary components
+all equal $u\nu_1/(1-(d-1)a)=O(1/d)$, so $|\nu_1|\to1$.
+Its product with $x-p$ is the same for either cap by mask size,
+and has absolute value $(r-2ch)/\sqrt d$ by the Schur complement.
+Thus $|\alpha|$ has order $d^{3/2}$. All contact residuals are
+now $O(1)$. On the missing edge to $e_1$ the residual has order
+$d^{3/2}$ since $\nu\cdot(x-e_1)$ has absolute value tending
+to one and the uncorrected residual was $O(1)$.
+
+Move along this corrected field for time $\tau>0$, followed by
+a dilation of factor $1+C\tau$ with $C$ a sufficiently large
+absolute constant. For each $d$ and sufficiently small $\tau$
+this ensures separation and tolerance $O(\tau)$ with an absolute
+constant. The missing length still changes by order $d^{3/2}\tau$.
+
+For the square example take $T$ as in the upper-bound construction
+of Proposition~\ref{prop:projection} and let $w_0$ be the reference
+field there. Again $A^TA\to I$ since the additions touch one
+another and have squared norm $1+2/(s-1)$. Set $W_{ij}=-R_{ij}/2$
+off the diagonal. For $w=w_0+v$ every entry of
+$\mathcal L w+Q(T)$ is now $O(d^{-2})$. Along
+$Y+\tau T+\tau^2 w/2$ the unit-scale squared contact errors are
+\[
+ \tfrac12\tau^2(\mathcal L w+Q(T))+O_d(\tau^3).
+\]
+Dilate by $1+C\tau^2/d^2$ with a sufficiently large absolute
+$C$. For each $d$ and small enough $\tau$ this gives separation
+and tolerance $O(\tau^2/d^2)$ with an absolute constant. The
+missing length from $X_1$ to $e_d$ changes by order $\tau$.
+
+In both arguments the original strict gaps protect the other
+pairs for sufficiently small $\tau$ at fixed $d$. By the finite lists in the first case and local isolation in
+Proposition~\ref{prop:square} in the second, any matching with displacement tending
+to zero must eventually preserve the original labelled distance
+matrix of the limiting configuration. A single changed length
+therefore costs at least half its change in maximum displacement.
+Taking $\tau\downarrow0$ first proves both lower bounds.
+\end{proof}

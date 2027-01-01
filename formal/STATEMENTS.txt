@@ -1,0 +1,565 @@
+@PaperA.four_core_equal : ∀ {d : ℕ} {X : Finset (E d)},
+  18 ≤ d → X.card = 2 * d + 4 → Separated X → PaperA.noncontacts X ≤ 5 * d + 4 → PaperA.ContainsCross X
+@PaperA.three_core_equal : ∀ {d : ℕ} {X : Finset (E d)},
+  8 ≤ d →
+    X.card = 2 * d + 3 →
+      Separated X → PaperA.noncontacts X ≤ 4 * d + 2 → (d = 8 → PaperA.noncontacts X ≤ 32) → PaperA.ContainsCross X
+@PaperA.three_budget : ∀ {d : ℕ} {X : Finset (E d)},
+  10 ≤ d →
+    X.card = 2 * d + 3 →
+      Separated X →
+        PaperA.noncontacts X ≤ 5 * d - 8 →
+          ∃ Y ⊆ X, PaperA.Congruent (PaperA.cross d) Y ∧ ∀ x ∈ X, x ∈ Y ↔ PaperA.misses (X.erase x) x < d
+@PaperA.core_four_value : ∀ {d : ℕ},
+  8 ≤ d →
+    IsGreatest {e | ∃ X, X.card = 2 * d + 4 ∧ Separated X ∧ PaperA.ContainsCross X ∧ contacts X = e}
+      (PaperA.fourValue d)
+PaperA.rigidity_stability : PaperA.RigidityStability
+PaperA.triple_classification : PaperA.TripleClassification
+PaperA.five_all : (∀ (X : Finset (E 5)),
+    X.card = 13 ∧ Separated X ∧ contacts X = 57 ↔ PaperA.Congruent PaperA.extended X) ∧
+  (∀ (X : Finset (E 5)),
+      X.card = 13 → Separated X → contacts X = 57 → (∃! x, x ∈ X ∧ contacts (X.erase x) = 50) ∧ PaperA.Rigid X) ∧
+    PaperA.Stable 5 13 57
+PaperA.five_constant : ∃ δ₀ > 0,
+  ∀ (δ : ℝ),
+    0 ≤ δ →
+      δ ≤ δ₀ →
+        ∀ (X : Finset (E 5)),
+          X.card = 13 →
+            Separated X →
+              57 ≤ PaperA.shortPairs δ X →
+                ∃ φ,
+                  Set.InjOn φ ↑X ∧
+                    PaperA.Congruent PaperA.extended (Finset.image φ X) ∧
+                      (∀ x ∈ X, dist x (φ x) ≤ 4 * δ) ∧
+                        ∀ x ∈ X, ∀ y ∈ X, x ≠ y → (dist x y ^ 2 ≤ 1 + δ ↔ dist (φ x) (φ y) = 1)
+@PaperA.extension_gains : ∀ {d k : ℕ} {X : Finset (E d)},
+  5 ≤ d →
+    PaperA.HasType k X →
+      PaperA.ExtensionGain X
+        (if k = d + 1 then 7
+        else if Values.OddSquare d then d + 2 else if k = 0 ∨ Even k ∧ k ≤ 2 * ⌊PaperA.threshold d⌋₊ then d + 1 else d)
+PaperA.rates_theorem : PaperA.RatesTheorem
+@PaperA.order_sharp : ∀ {d : ℕ} {δ : ℝ},
+  0 ≤ δ →
+    ∀ {X : Finset (E d)},
+      Separated X →
+        0 < contacts X →
+          have Y := Finset.image (fun x => √(1 + δ) • x) X;
+          Y.card = X.card ∧
+            Separated Y ∧
+              contacts X ≤ PaperA.shortPairs δ Y ∧
+                ∀ (φ : E d → E d),
+                  (∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → (dist x y ^ 2 ≤ 1 + δ ↔ dist (φ x) (φ y) = 1)) →
+                    ∃ x ∈ Y, (√(1 + δ) - 1) / 2 ≤ dist x (φ x)
+@PaperA.Square.square_example : ∀ {t : ℕ},
+  2 ≤ t →
+    (PaperA.Square.config t).card = 2 * PaperA.Square.dim t + 4 ∧
+      Separated (PaperA.Square.config t) ∧
+        contacts (PaperA.Square.config t) = PaperA.fourValue (PaperA.Square.dim t) ∧
+          IsMaxContacts (PaperA.Square.dim t) (2 * PaperA.Square.dim t + 4) (PaperA.fourValue (PaperA.Square.dim t)) ∧
+            PaperA.SecondRigid (PaperA.Square.config t) ∧
+              ¬PaperA.Rigid (PaperA.Square.config t) ∧
+                (∀ (β : Fin 4 → ℝ), PaperA.Motion (PaperA.Square.config t) (PaperA.Square.flex t β)) ∧
+                  (∀ (v : E (PaperA.Square.dim t) → E (PaperA.Square.dim t)),
+                      PaperA.Motion (PaperA.Square.config t) v →
+                        ∃! β, PaperA.Trivial (PaperA.Square.config t) fun x => v x - PaperA.Square.flex t β x) ∧
+                    ∀ (α : ℝ),
+                      1 / 2 < α →
+                        ¬PaperA.Works α (PaperA.Square.dim t) (2 * PaperA.Square.dim t + 4)
+                            (PaperA.fourValue (PaperA.Square.dim t))
+@PaperA.four_second : ∀ {d : ℕ} {X : Finset (E d)},
+  8 ≤ d →
+    X.card = 2 * d + 4 → Separated X → PaperA.ContainsCross X → contacts X = PaperA.fourValue d → PaperA.SecondRigid X
+@PaperA.four_rigid : ∀ {d : ℕ} {X : Finset (E d)},
+  8 ≤ d →
+    (¬∃ s, Odd s ∧ d = s ^ 2) →
+      X.card = 2 * d + 4 → Separated X → PaperA.ContainsCross X → contacts X = PaperA.fourValue d → PaperA.Rigid X
+@PaperA.four_finite : ∀ {d : ℕ},
+  8 ≤ d →
+    ∃ S,
+      ∀ (X : Finset (E d)),
+        X.card = 2 * d + 4 →
+          Separated X → PaperA.ContainsCross X → contacts X = PaperA.fourValue d → ∃ Y ∈ S, PaperA.Congruent Y X
+@PaperA.four_list_finite : ∀ {d : ℕ}, 18 ≤ d → PaperA.FinitelyMany d (2 * d + 4) (PaperA.fourValue d)
+@PaperA.four_exponent : ∀ {d : ℕ},
+  18 ≤ d →
+    ((¬∃ s, Odd s ∧ d = s ^ 2) → PaperA.Works 1 d (2 * d + 4) (PaperA.fourValue d)) ∧
+      ((∃ s, Odd s ∧ d = s ^ 2) →
+        PaperA.Works (1 / 2) d (2 * d + 4) (PaperA.fourValue d) ∧
+          ∀ (α : ℝ), 1 / 2 < α → ¬PaperA.Works α d (2 * d + 4) (PaperA.fourValue d))
+@PaperA.local_bound_linear : ∀ {d n : ℕ} {p : Fin n → E d},
+  PaperA.SepL p →
+    0 < n →
+      PaperA.flexes p = ⊥ →
+        ∀ {β : ℝ},
+          PaperA.Conditioned p β →
+            ∀ {z : PaperA.Vel d n},
+              z ∈ PaperA.aligned p → ‖z‖ ≤ β / (2 * √(2 * ↑n)) → β * ‖z‖ / 2 ≤ ‖PaperA.residual p z‖
+@PaperA.local_bound_quadratic : ∀ {d n : ℕ} {p : Fin n → E d},
+  PaperA.SepL p →
+    ∀ {β κ : ℝ},
+      0 < β →
+        PaperA.Conditioned p β →
+          0 < κ →
+            κ ≤ √(2 * ↑n) →
+              (∀ u ∈ PaperA.flexes p,
+                  ∀ (w : PaperA.Vel d n),
+                    κ * ‖u‖ ^ 2 ≤ ‖((PaperA.edgeForm (PaperA.pairsL 0 p)) u) u + (PaperA.edgeMap p) w‖) →
+                ∀ {z : PaperA.Vel d n},
+                  z ∈ PaperA.aligned p → ‖z‖ ≤ κ * β / (16 * √(2 * ↑n) ^ 2) → κ * ‖z‖ ^ 2 / 2 ≤ ‖PaperA.residual p z‖
+@PaperA.exists_aligned : ∀ {d n : ℕ} (x p : Fin n → E d),
+  ∃ g,
+    ∃ z ∈ PaperA.aligned p,
+      (∀ (i : Fin n), g (x i) = p i + z.ofLp i) ∧ ∀ (h : E d ≃ᵢ E d), ‖z‖ ^ 2 ≤ PaperA.spread (⇑h ∘ x) p
+PaperA.conditioning : (∀ (d : ℕ), 5 ≤ d → ∀ (X : Finset (E d)), PaperA.MaximizesTwo X → PaperA.Quantitative X) ∧
+  ∀ (d : ℕ), d = 5 ∨ 8 ≤ d → ∀ (X : Finset (E d)), PaperA.MaximizesThree X → PaperA.Quantitative X
+@PaperA.basin : ∀ {d n f : ℕ},
+  1 ≤ n →
+    1 ≤ d →
+      IsMaxContacts d n f →
+        ∀ {δ : ℝ},
+          0 ≤ δ →
+            ↑n ^ 2 * δ ^ 2 * ↑(PaperA.basinBound d n) < 1 →
+              ∀ {p : Fin n → E d},
+                PaperA.SepL p →
+                  f ≤ (PaperA.pairsL δ p).card →
+                    ((PaperA.pairsL δ p).card = f ∧ ∃ q, PaperA.SepL q ∧ PaperA.pairsL 0 q = PaperA.pairsL δ p) ∧
+                      ∀ (a R e : ℝ),
+                        0 < a →
+                          0 < R →
+                            0 < e →
+                              (∀ (q : Fin n → E d),
+                                  PaperA.SepL q →
+                                    (PaperA.pairsL 0 q).card = f →
+                                      ∀ z ∈ PaperA.aligned q, ‖z‖ ≤ R → a * ‖z‖ ^ e ≤ ‖PaperA.residual q z‖) →
+                                ↑f * δ ^ 2 < a ^ 2 * (R ^ e) ^ 2 →
+                                  ∃ q,
+                                    PaperA.SepL q ∧
+                                      PaperA.pairsL 0 q = PaperA.pairsL δ p ∧
+                                        ‖WithLp.toLp 2 (p - q)‖ ≤ (√↑f * δ / a) ^ (1 / e)
+@PaperA.onset_two : ∀ {d : ℕ},
+  5 ≤ d →
+    ∀ {δ : ℝ},
+      0 ≤ δ →
+        ↑(2 * d + 2) ^ 2 * δ ^ 2 * ↑(PaperA.basinBound d (2 * d + 2)) < 1 →
+          ∀ {p : Fin (2 * d + 2) → E d},
+            PaperA.SepL p →
+              PaperA.twoMoreValue d ≤ (PaperA.pairsL δ p).card →
+                ∃ q,
+                  PaperA.SepL q ∧
+                    (PaperA.pairsL 0 q).card = PaperA.twoMoreValue d ∧
+                      PaperA.pairsL 0 q = PaperA.pairsL δ p ∧
+                        ‖WithLp.toLp 2 (p - q)‖ ≤ 20 * √(↑d * ↑(PaperA.twoMoreValue d)) * δ
+@PaperA.onset_three : ∀ {d f : ℕ},
+  d = 5 ∨ 8 ≤ d →
+    IsMaxContacts d (2 * d + 3) f →
+      ∀ {δ : ℝ},
+        0 ≤ δ →
+          ↑(2 * d + 3) ^ 2 * δ ^ 2 * ↑(PaperA.basinBound d (2 * d + 3)) < 1 →
+            ∀ {p : Fin (2 * d + 3) → E d},
+              PaperA.SepL p →
+                f ≤ (PaperA.pairsL δ p).card →
+                  ∃ q,
+                    PaperA.SepL q ∧
+                      (PaperA.pairsL 0 q).card = f ∧
+                        PaperA.pairsL 0 q = PaperA.pairsL δ p ∧ ‖WithLp.toLp 2 (p - q)‖ ≤ 20 * √(↑d * ↑f) * δ
+@PaperA.Square.projection : ∀ {t n : ℕ},
+  2 ≤ t →
+    ∀ {p : Fin n → E (PaperA.Square.dim t)},
+      PaperA.SepL p →
+        Finset.image p Finset.univ = PaperA.Square.config t →
+          PaperA.Conditioned p (1 / 3) ∧
+            (∀ u ∈ PaperA.flexes p,
+                ∀ (w : PaperA.Vel (PaperA.Square.dim t) n),
+                  1 / (224 * ↑(PaperA.Square.dim t)) * ‖u‖ ^ 2 ≤
+                    ‖((PaperA.edgeForm (PaperA.pairsL 0 p)) u) u + (PaperA.edgeMap p) w‖) ∧
+              (∀ (β : Fin 4 → ℝ) (w : PaperA.Vel (PaperA.Square.dim t) n),
+                  1 / (224 * ↑(PaperA.Square.dim t)) * ∑ i, β i ^ 2 ≤
+                    ‖((PaperA.edgeForm (PaperA.pairsL 0 p)) (WithLp.toLp 2 fun i => PaperA.Square.flex t β (p i)))
+                          (WithLp.toLp 2 fun i => PaperA.Square.flex t β (p i)) +
+                        (PaperA.edgeMap p) w‖) ∧
+                ∃ β w,
+                  β 0 = 1 ∧
+                    ‖((PaperA.edgeForm (PaperA.pairsL 0 p)) (WithLp.toLp 2 fun i => PaperA.Square.flex t β (p i)))
+                            (WithLp.toLp 2 fun i => PaperA.Square.flex t β (p i)) +
+                          (PaperA.edgeMap p) w‖ ≤
+                      9 / ↑(PaperA.Square.dim t) * ∑ i, β i ^ 2
+@PaperA.linear_order : ∀ {d : ℕ},
+  1000 ≤ d →
+    ¬Values.OddSquare d →
+      (PaperA.WorksWith (20000 * (↑d * √↑d)) 1 d (2 * d + 2) (PaperA.twoMoreValue d) ∧
+          ∀ (C : ℝ), PaperA.WorksWith C 1 d (2 * d + 2) (PaperA.twoMoreValue d) → ↑d * √↑d ≤ 36000 * C) ∧
+        PaperA.WorksWith (20000 * (↑d * √↑d)) 1 d (2 * d + 3) (Values.twoDPlusThreeValue d) ∧
+          ∀ (C : ℝ), PaperA.WorksWith C 1 d (2 * d + 3) (Values.twoDPlusThreeValue d) → ↑d * √↑d ≤ 36000 * C
+@PaperA.Square.square_order : ∀ {t n : ℕ},
+  2 ≤ t →
+    ∀ {p : Fin (n + 1) → E (PaperA.Square.dim t)},
+      PaperA.SepL p →
+        Finset.image p Finset.univ = PaperA.Square.config t →
+          PaperA.NearWith (30 * ↑(PaperA.Square.dim t)) (1 / 2) (PaperA.fourValue (PaperA.Square.dim t)) p ∧
+            ∀ (C : ℝ),
+              PaperA.NearWith C (1 / 2) (PaperA.fourValue (PaperA.Square.dim t)) p → ↑(PaperA.Square.dim t) ≤ 1000 * C
+PaperA.Small.small_examples : IsMaxContacts 3 9 21 ∧
+  IsMaxContacts 3 10 25 ∧
+    (PaperA.SepL PaperA.Small.nine.pt ∧
+        (PaperA.pairsL 0 PaperA.Small.nine.pt).card = 21 ∧
+          PaperA.contactRank PaperA.Small.nine.pt = 20 ∧
+            PaperA.SecondRigidL PaperA.Small.nine.pt ∧
+              ¬PaperA.RigidL PaperA.Small.nine.pt ∧
+                ∀ (α : ℝ), 1 / 2 < α → ¬PaperA.NearL α 21 PaperA.Small.nine.pt ∧ ¬PaperA.Works α 3 9 21) ∧
+      (PaperA.SepL PaperA.Small.octa.pt ∧
+          (PaperA.pairsL 0 PaperA.Small.octa.pt).card = 21 ∧
+            PaperA.contactRank PaperA.Small.octa.pt = 21 ∧ PaperA.RigidL PaperA.Small.octa.pt) ∧
+        PaperA.SepL PaperA.Small.ten.pt ∧
+          (PaperA.pairsL 0 PaperA.Small.ten.pt).card = 25 ∧
+            PaperA.contactRank PaperA.Small.ten.pt = 24 ∧ PaperA.RigidL PaperA.Small.ten.pt
+PaperA.Small.site_bounds : (∀ z ∈ PaperA.aligned PaperA.Small.nine.pt,
+    ‖z‖ ≤ 1 / 9792 →
+      ∀ (δ : ℝ),
+        0 ≤ δ →
+          (∀ a ∈ PaperA.pairsL 0 PaperA.Small.nine.pt,
+              |dist (PaperA.Small.nine.pt a.1 + z.ofLp a.1) (PaperA.Small.nine.pt a.2 + z.ofLp a.2) ^ 2 - 1| ≤ δ) →
+            ∀ (i : Fin 9), ‖z.ofLp i‖ ≤ 13 * √δ) ∧
+  (∀ z ∈ PaperA.aligned PaperA.Small.octa.pt,
+      ‖z‖ ≤ 1 / √7 / (2 * √(2 * ↑9)) →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            (∀ a ∈ PaperA.pairsL 0 PaperA.Small.octa.pt,
+                |dist (PaperA.Small.octa.pt a.1 + z.ofLp a.1) (PaperA.Small.octa.pt a.2 + z.ofLp a.2) ^ 2 - 1| ≤ δ) →
+              ∀ (i : Fin 9), ‖z.ofLp i‖ ≤ 25 * δ) ∧
+    (∀ z ∈ PaperA.aligned PaperA.Small.ten.pt,
+        ‖z‖ ≤ 1 / √10 / (2 * √(2 * ↑10)) →
+          ∀ (δ : ℝ),
+            0 ≤ δ →
+              (∀ a ∈ PaperA.pairsL 0 PaperA.Small.ten.pt,
+                  |dist (PaperA.Small.ten.pt a.1 + z.ofLp a.1) (PaperA.Small.ten.pt a.2 + z.ofLp a.2) ^ 2 - 1| ≤ δ) →
+                ∀ (i : Fin 10), ‖z.ofLp i‖ ≤ 32 * δ) ∧
+      (∀ (i j : Fin 9),
+          i ≠ j →
+            dist (PaperA.Small.nine.pt i) (PaperA.Small.nine.pt j) ≠ 1 →
+              1 + 1 / 80 < dist (PaperA.Small.nine.pt i) (PaperA.Small.nine.pt j)) ∧
+        (∀ (i j : Fin 9),
+            i ≠ j →
+              dist (PaperA.Small.octa.pt i) (PaperA.Small.octa.pt j) ≠ 1 →
+                1 + 1 / 80 < dist (PaperA.Small.octa.pt i) (PaperA.Small.octa.pt j)) ∧
+          ∀ (i j : Fin 10),
+            i ≠ j →
+              dist (PaperA.Small.ten.pt i) (PaperA.Small.ten.pt j) ≠ 1 →
+                1 + 1 / 80 < dist (PaperA.Small.ten.pt i) (PaperA.Small.ten.pt j)
+PaperA.Small.small_rates : PaperA.NearL (1 / 2) 21 PaperA.Small.nine.pt ∧
+  PaperA.NearL 1 21 PaperA.Small.octa.pt ∧ PaperA.NearL 1 25 PaperA.Small.ten.pt
+@PaperA.motif_frame : ∀ {d : ℕ} {δ : ℝ},
+  3 ≤ d →
+    0 ≤ δ →
+      δ ≤ 1 / (2 * ↑d) →
+        ∀ (p : Fin d → Bool → E d),
+          PaperA.Motif δ p → ∃ F, ∀ (i : Fin d) (b : Bool), dist (p i b) (F (PaperA.vertex (i, b))) ≤ 3 * √↑d * δ
+@PaperA.complete_one : ∀ {d : ℕ} {δ : ℝ} {p : Fin d → Bool → E d},
+  3 ≤ d →
+    0 ≤ δ →
+      δ * ↑d * ↑d ≤ 1 / 1000 →
+        PaperA.Motif δ p →
+          ∀ {X : Finset (E d)},
+            Separated X →
+              X.card = 2 * d + 1 →
+                PaperA.points p ⊆ X →
+                  PaperA.shortPairs δ X ≤ 2 * d ^ 2 - d ∧
+                    (PaperA.shortPairs δ X = 2 * d ^ 2 - d → PaperA.Recovered δ (51 * ↑d * δ) X)
+@PaperA.complete_two : ∀ {d : ℕ} {δ : ℝ} {p : Fin d → Bool → E d} {X : Finset (E d)},
+  3 ≤ d →
+    0 ≤ δ →
+      10 ^ 7 * (↑d ^ 2 * √↑d * δ) ≤ 1 →
+        PaperA.Motif δ p →
+          Separated X →
+            X.card = 2 * d + 2 →
+              PaperA.points p ⊆ X →
+                PaperA.shortPairs δ X ≤ PaperA.twoMoreValue d ∧
+                  (PaperA.shortPairs δ X = PaperA.twoMoreValue d →
+                    PaperA.Recovered δ (20000 * (↑d * √↑d) * δ) X ∧
+                      ((∀ y ∈ X \ PaperA.points p, (PaperA.shortTo δ (PaperA.points p) y).card = d) →
+                        PaperA.Recovered δ (51 * ↑d * δ) X))
+@PaperA.complete_three : ∀ {d : ℕ} {δ : ℝ} {p : Fin d → Bool → E d} {X : Finset (E d)},
+  5 ≤ d →
+    0 ≤ δ →
+      10 ^ 9 * ((↑d + 1) ^ 4 * (↑d * √↑d) * δ) ≤ 1 →
+        PaperA.Motif δ p →
+          Separated X →
+            X.card = 2 * d + 3 →
+              PaperA.points p ⊆ X →
+                PaperA.shortPairs δ X ≤ PaperA.threeMoreValue d ∧
+                  (PaperA.shortPairs δ X = PaperA.threeMoreValue d → PaperA.Recovered δ (20000 * (↑d * √↑d) * δ) X)
+@PaperA.Tol.robust_one : ∀ {d : ℕ} {δ : ℝ} {X : Finset (E d)},
+  6 ≤ d →
+    0 ≤ δ →
+      δ ≤ 1 / (10 ^ 4 * (2 * ↑d + 1) ^ 7) →
+        Separated X →
+          X.card = 2 * d + 1 →
+            2 * d ^ 2 - d ≤ PaperA.shortPairs δ X →
+              PaperA.shortPairs δ X = 2 * d ^ 2 - d ∧
+                PaperA.Recovered δ (51 * ↑d * δ) X ∧ ∃ q, PaperA.Motif δ q ∧ PaperA.points q ⊆ X
+@PaperA.Tol.robust_two : ∀ {d : ℕ} {δ : ℝ} {X : Finset (E d)},
+  200 ≤ d →
+    0 ≤ δ →
+      δ ≤ 1 / (10 ^ 34 * (2 * ↑d + 2) ^ 23) →
+        Separated X →
+          X.card = 2 * d + 2 →
+            PaperA.twoMoreValue d ≤ PaperA.shortPairs δ X →
+              PaperA.shortPairs δ X = PaperA.twoMoreValue d ∧
+                ∃ q,
+                  PaperA.Motif δ q ∧
+                    PaperA.points q ⊆ X ∧
+                      PaperA.Recovered δ (20000 * (↑d * √↑d) * δ) X ∧
+                        ((∀ y ∈ X \ PaperA.points q, (PaperA.shortTo δ (PaperA.points q) y).card = d) →
+                          PaperA.Recovered δ (51 * ↑d * δ) X)
+@PaperA.Tol.poly_three : ∀ {d : ℕ} {δ : ℝ} {X : Finset (E d)},
+  200 ≤ d →
+    0 ≤ δ →
+      δ ≤ 1 / (10 ^ 38 * (2 * ↑d + 3) ^ 35) →
+        Separated X →
+          X.card = 2 * d + 3 →
+            PaperA.threeMoreValue d ≤ PaperA.shortPairs δ X →
+              PaperA.shortPairs δ X = PaperA.threeMoreValue d ∧
+                ∃ q, PaperA.Motif δ q ∧ PaperA.points q ⊆ X ∧ PaperA.Recovered δ (20000 * (↑d * √↑d) * δ) X
+PaperA.tolerance_limit : ∀ (m : ℕ),
+  4 ≤ m →
+    Even m →
+      ∃ X,
+        X.card = 2 * m ^ 2 + 2 ∧
+          Separated X ∧
+            PaperA.ContainsCross X ∧
+              IsMaxContacts (m ^ 2) (2 * m ^ 2 + 2) (2 * (m ^ 2) ^ 2) ∧
+                PaperA.shortPairs (PaperA.limitTol m) X = 2 * (m ^ 2) ^ 2 + 1
+PaperA.limitTol_order : Filter.Tendsto (fun m => PaperA.limitTol m * ↑m ^ 3) Filter.atTop (nhds 1)
+@PaperA.reconstruction : ∀ {δ : ℝ},
+  0 ≤ δ →
+    (∀ (d : ℕ),
+        3 ≤ d →
+          δ ≤ 1 / (2 * ↑d) →
+            ∀ (q : Fin d → Bool → E d),
+              PaperA.Motif δ q → ∃ F, ∀ (i : Fin d) (b : Bool), dist (q i b) (F (PaperA.vertex (i, b))) ≤ 3 * √↑d * δ) ∧
+      ∀ (d n f : ℕ) (X : Finset (E d)),
+        Separated X →
+          X.card = n →
+            n = 2 * d + 1 ∧ f = 2 * d ^ 2 - d ∧ 6 ≤ d ∧ δ ≤ 1 / (10 ^ 4 * (2 * ↑d + 1) ^ 7) ∨
+                n = 2 * d + 2 ∧ f = PaperA.twoMoreValue d ∧ 200 ≤ d ∧ δ ≤ 1 / (10 ^ 34 * (2 * ↑d + 2) ^ 23) ∨
+                  n = 2 * d + 3 ∧ f = PaperA.threeMoreValue d ∧ 200 ≤ d ∧ δ ≤ 1 / (10 ^ 38 * (2 * ↑d + 3) ^ 35) →
+              PaperA.shortPairs δ X ≤ f ∧ (PaperA.shortPairs δ X = f → PaperA.Recovered δ (20000 * (↑d * √↑d) * δ) X)
+@PaperA.graph_from_centres : ∀ {d n : ℕ} {p x : Fin n → E d} {η g : ℝ},
+  4 * η < g →
+    (∀ (i j : Fin n), i ≠ j → dist (p i) (p j) ≠ 1 → 1 + g ≤ dist (p i) (p j)) →
+      (∀ (i : Fin n), dist (x i) (p i) ≤ η) →
+        ∀ {i j : Fin n}, i ≠ j → (dist (x i) (x j) ≤ 1 + g / 2 ↔ dist (p i) (p j) = 1)
+@PaperA.normalize : ∀ {d : ℕ} {x y : E d} {ε δ : ℝ},
+  ε < 1 →
+    1 - ε ≤ dist x y ^ 2 →
+      1 ≤ dist ((√(1 - ε))⁻¹ • x) ((√(1 - ε))⁻¹ • y) ∧
+        (dist ((√(1 - ε))⁻¹ • x) ((√(1 - ε))⁻¹ • y) ^ 2 ≤ 1 + (δ + ε) / (1 - ε) ↔ dist x y ^ 2 ≤ 1 + δ)
+@PaperA.same_graph : ∀ {d n f : ℕ} {δ : ℝ},
+  1 ≤ n →
+    1 ≤ d →
+      IsMaxContacts d n f →
+        0 ≤ δ →
+          δ ≤ PaperA.tolerance d n →
+            ∀ {X : Finset (E d)}, X.card = n → Separated X → f ≤ PaperA.shortPairs δ X → PaperA.SameGraph δ f X
+@PaperA.close_all : ∀ {d n f : ℕ},
+  1 ≤ n →
+    1 ≤ d →
+      IsMaxContacts d n f →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ δ₀ > 0,
+              ∀ (δ : ℝ),
+                0 ≤ δ →
+                  δ ≤ δ₀ →
+                    ∀ (X : Finset (E d)), X.card = n → Separated X → f ≤ PaperA.shortPairs δ X → PaperA.Follows δ ε f X
+PaperA.every_dimension : PaperA.EveryDimension
+@PaperA.uniform_two : ∀ {d : ℕ} {δ : ℝ},
+  5 ≤ d →
+    0 ≤ δ →
+      δ ≤ PaperA.uniformConstant / ↑(2 * d + 2) ^ 35 →
+        ∀ {X : Finset (E d)},
+          X.card = 2 * d + 2 →
+            Separated X →
+              PaperA.allValue d 2 ≤ PaperA.shortPairs δ X →
+                PaperA.Follows δ (20000 * (↑d * √↑d) * δ) (PaperA.allValue d 2) X
+@PaperA.uniform_three : ∀ {d : ℕ} {δ : ℝ},
+  d = 5 ∨ 8 ≤ d →
+    0 ≤ δ →
+      δ ≤ PaperA.uniformConstant / ↑(2 * d + 3) ^ 35 →
+        ∀ {X : Finset (E d)},
+          X.card = 2 * d + 3 →
+            Separated X →
+              PaperA.allValue d 3 ≤ PaperA.shortPairs δ X →
+                PaperA.Follows δ (20000 * (↑d * √↑d) * δ) (PaperA.allValue d 3) X
+
+Propositions with a name
+
+def ContactProofs.PaperA.AllDimensions : Prop :=
+∀ (d k : ℕ), 1 ≤ d → 1 ≤ k → k ≤ 4 → IsMaxContacts d (2 * d + k) (PaperA.allValue d k)
+def ContactProofs.PaperA.FourContainment : Prop :=
+∀ (d : ℕ),
+  9 ≤ d →
+    ∀ (X : Finset (E d)), X.card = 2 * d + 4 → Separated X → PaperA.noncontacts X ≤ 5 * d + 3 → PaperA.ContainsCross X
+def ContactProofs.PaperA.ExactValues : Prop :=
+(∀ (d : ℕ), 3 ≤ d → IsMaxContacts d (2 * d + 1) (2 * d ^ 2 - d)) ∧
+  (∀ (d : ℕ),
+      4 ≤ d →
+        ∀ (X : Finset (E d)),
+          X.card = 2 * d + 1 →
+            Separated X →
+              (contacts X = 2 * d ^ 2 - d ↔ ∃ s, PaperA.Congruent (insert (PaperA.cap s) (PaperA.cross d)) X)) ∧
+    ∀ (d : ℕ), 4 ≤ d → IsMaxContacts d (2 * d + 2) (PaperA.twoMoreValue d)
+def ContactProofs.PaperA.Classification : Prop :=
+(∀ (d : ℕ),
+    5 ≤ d →
+      (∀ (X : Finset (E d)), PaperA.MaximizesTwo X ↔ ∃ k ∈ PaperA.typeIndices d, PaperA.HasType k X) ∧
+        (∀ k ∈ PaperA.typeIndices d, ∃ X, PaperA.HasType k X) ∧
+          (∀ (k l : ℕ) (X Y : Finset (E d)), PaperA.HasType k X → PaperA.HasType l Y → (PaperA.Congruent X Y ↔ k = l)) ∧
+            (PaperA.typeIndices d).card =
+              if Values.OddSquare d then 1 else d - ⌊PaperA.threshold d⌋₊ + 1 + if d = 5 then 1 else 0) ∧
+  (PaperA.typeIndices 5).card = 6 ∧ ¬PaperA.ContainsCross PaperA.exceptional
+def ContactProofs.PaperA.Containment : Prop :=
+∀ (d : ℕ),
+  5 ≤ d →
+    ∀ (X : Finset (E d)),
+      X.card = 2 * d + 2 →
+        Separated X → PaperA.noncontacts X ≤ 3 * d + 1 → PaperA.ContainsCross X ∨ PaperA.ExceptionalCopy X
+def ContactProofs.PaperA.MorePoints : Prop :=
+PaperA.QuadraticContainment ∧ PaperA.ManyValues ∧ PaperA.ManyCounterexamples
+def ContactProofs.PaperA.GeneralCorollary : Prop :=
+PaperA.QuadraticContainment ∧ PaperA.BudgetEquality
+def ContactProofs.PaperA.LowerBounds : Prop :=
+(∀ (d : ℕ), 3 ≤ d → 2 * d ^ 2 - d ∈ contactCounts d (2 * d + 1)) ∧
+  (∀ (d : ℕ), 4 ≤ d → PaperA.twoMoreValue d ∈ contactCounts d (2 * d + 2)) ∧
+    ∀ (d : ℕ), 5 ≤ d → Values.twoDPlusThreeValue d ∈ contactCounts d (2 * d + 3)
+def ContactProofs.PaperA.SpectrumLemma : Prop :=
+∀ (d : ℕ) (X : Finset (E d)), Separated X → PaperA.Spectrum X
+def ContactProofs.PaperA.GeometryLemma : Prop :=
+(∀ (d : ℕ) (B : Finset (E d)),
+    Separated B →
+      d + 1 ≤ B.card → ∀ (x y : E d), (∀ b ∈ B, dist x b = 1) → (∀ b ∈ B, dist y b = 1) → dist x y ^ 2 ≤ 2) ∧
+  ∀ (d : ℕ),
+    4 ≤ d →
+      ∀ (W B : Finset (E d)),
+        Separated W →
+          W.card = d - 1 →
+            (AffineIndependent ℝ fun i => ↑i) → Separated B → (∀ x ∈ B, ∀ w ∈ W, dist x w = 1) → B.card ≤ 4
+def ContactProofs.PaperA.ExtractionLemma : Prop :=
+∀ (d : ℕ) (X Y : Finset (E d)),
+  Separated X →
+    Y ⊆ X →
+      d + 2 ≤ Y.card →
+        (∀ C ∈ PaperA.components (PaperA.N Y), ¬PaperA.Supercritical (PaperA.N Y) C) → ∃ c, PaperA.Extraction X Y c
+def ContactProofs.PaperA.BlockLemma : Prop :=
+∀ (d : ℕ) (S U : Finset (E d)) (D : E d → Finset (E d)),
+  PaperA.Deletions S U D →
+    have B := PaperA.central S D;
+    B ⊆ U ∧
+      2 ≤ B.card ∧
+        PaperA.Linked B ∧
+          (∀ v ∈ B, PaperA.Linked (B.erase v)) ∧
+            (∀ (T V : Finset (E d)) (D' : E d → Finset (E d)),
+                PaperA.Deletions T V D' → T ⊆ S → PaperA.central T D' ⊆ B) ∧
+              (B.card = 2 → Module.finrank ℝ ↥(1 - PaperA.N S).mulVecLin.ker ≤ 1) ∧
+                ((∀ x ∈ B, (PaperA.neighbors B x).card ≤ 2) → Module.finrank ℝ ↥(1 - PaperA.N S).mulVecLin.ker ≤ 2)
+def ContactProofs.PaperA.SphereLemma : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (X : Finset (E d)),
+      Separated X →
+        X.card = 2 * d + 2 →
+          PaperA.noncontacts X ≤ 3 * d →
+            ∀ Y ⊆ X, d + 3 ≤ Y.card → (∃ c, ∀ y ∈ Y, dist y c = 1 / √2) → PaperA.ContainsCross X
+def ContactProofs.PaperA.ThreeComponents : Prop :=
+∀ (d : ℕ) (Z : Finset (E d)),
+  Separated Z →
+    (∀ C ∈ PaperA.components (PaperA.N Z),
+        PaperA.Supercritical (PaperA.N Z) C →
+          ∀ D ∈ PaperA.components (PaperA.N Z), D ≠ C → PaperA.Subcritical (PaperA.N Z) D) ∧
+      (∀ C ∈ PaperA.criticalParts (PaperA.N Z),
+          (∃ u,
+              PaperA.Supported C u ∧
+                (∀ i ∈ C, 0 < u i) ∧
+                  (1 - PaperA.N Z).mulVec u = 0 ∧
+                    ∀ (v : ↥Z → ℝ), PaperA.Supported C v → (1 - PaperA.N Z).mulVec v = 0 → ∃ a, v = a • u) ∧
+            ∃ c,
+              PaperA.OnSphere Z c ∧
+                ∀ (x : E d),
+                  (∀ i ∈ C, 1 ≤ dist x ↑i) → 1 / 2 ≤ dist x c ^ 2 ∧ (dist x c ^ 2 = 1 / 2 ↔ ∀ i ∈ C, dist x ↑i = 1)) ∧
+        (d + 2 ≤ Z.card →
+          (∀ C ∈ PaperA.components (PaperA.N Z), ¬PaperA.Supercritical (PaperA.N Z) C) →
+            Z.card - d ≤ (PaperA.criticalParts (PaperA.N Z)).card)
+def ContactProofs.PaperA.TreesLemma : Prop :=
+∀ (d : ℕ) (Z S U : Finset (E d)) (D : E d → Finset (E d)) (c : E d),
+  PaperA.TreeStage Z S U D c →
+    have B := PaperA.central S D;
+    have O := S \ Z;
+    B.card + 2 * O.card ≤ PaperA.noncontacts B + 3 ∧
+      (PaperA.noncontacts B + 3 = B.card + 2 * O.card →
+        3 ≤ O.card →
+          (∀ y ∈ B, (PaperA.neighbors B y).card ≤ 3) →
+            B = PaperA.branchUnion Z B ∪ O ∧
+              PaperA.AllTouch O ∧
+                ∀ C ∈ PaperA.criticalParts (PaperA.N Z),
+                  have T := PaperA.branchSet B C;
+                  PaperA.Linked T ∧
+                    T.card = PaperA.noncontacts T + 1 ∧
+                      (∀ x ∈ O, PaperA.misses T x = 1 ∧ PaperA.misses (PaperA.partPoints C) x = 1) ∧
+                        {x ∈ T | (PaperA.neighbors B x).card = 3}.card + 2 = O.card ∧
+                          ∀ x ∈ T, (PaperA.neighbors B x).card = 2 ∨ (PaperA.neighbors B x).card = 3)
+def ContactProofs.PaperA.PrismLemma : Prop :=
+∀ (a b : Fin 3 → E 3),
+  (∀ (i : Fin 3), ‖a i‖ = 1) →
+    (∀ (i : Fin 3), ‖b i‖ = 1) →
+      (∀ (i j : Fin 3), i ≠ j → inner ℝ (a i) (a j) = 1 / 3) →
+        (∀ (i j : Fin 3), i ≠ j → inner ℝ (b i) (b j) = 1 / 3) →
+          (∀ (i : Fin 3), inner ℝ (a i) (b i) = 1 / 3) → (∀ (i j : Fin 3), inner ℝ (a i) (b j) ≤ 1 / 3) → False
+def ContactProofs.PaperA.RigidityStability : Prop :=
+∀ (d : ℕ),
+  5 ≤ d →
+    (∀ (X : Finset (E d)), PaperA.MaximizesTwo X → PaperA.Rigid X) ∧ PaperA.Stable d (2 * d + 2) (PaperA.twoMoreValue d)
+def ContactProofs.PaperA.TripleClassification : Prop :=
+∀ (d : ℕ),
+  8 ≤ d →
+    (∀ (X : Finset (E d)), PaperA.MaximizesThree X → ∃! S, S ⊆ X ∧ PaperA.Congruent (PaperA.cross d) S) ∧
+      (∀ (X : Finset (E d)), PaperA.MaximizesThree X ↔ ∃ l ∈ PaperA.tripleIndices d, PaperA.HasTriple l X) ∧
+        (∀ l ∈ PaperA.tripleIndices d, ∃ X, PaperA.HasTriple l X) ∧
+          (∀ (k l : ℕ) (X Y : Finset (E d)),
+              PaperA.HasTriple k X → PaperA.HasTriple l Y → (PaperA.Congruent X Y ↔ k = l)) ∧
+            ((PaperA.tripleIndices d).card = if Values.OddSquare d then 1 else (⌊PaperA.threshold d⌋₊ + 1) / 2) ∧
+              (∀ (X : Finset (E d)), PaperA.MaximizesThree X → PaperA.Rigid X) ∧
+                PaperA.Stable d (2 * d + 3) (Values.twoDPlusThreeValue d)
+def ContactProofs.PaperA.RatesTheorem : Prop :=
+∀ (d n f : ℕ),
+  1 ≤ n →
+    IsMaxContacts d n f →
+      PaperA.FinitelyMany d n f →
+        (PaperA.Works 1 d n f ↔ ∀ (X : Finset (E d)), X.card = n → Separated X → contacts X = f → PaperA.Rigid X) ∧
+          (PaperA.Works (1 / 2) d n f ↔
+              ∀ (X : Finset (E d)), X.card = n → Separated X → contacts X = f → PaperA.SecondRigid X) ∧
+            ((∀ (X : Finset (E d)), X.card = n → Separated X → contacts X = f → PaperA.SecondRigid X) →
+              (∃ X, X.card = n ∧ Separated X ∧ contacts X = f ∧ ¬PaperA.Rigid X) →
+                ∀ (α : ℝ), 1 / 2 < α → ¬PaperA.Works α d n f)
+def ContactProofs.PaperA.EveryDimension : Prop :=
+∀ (d k : ℕ),
+  1 ≤ d →
+    1 ≤ k →
+      k ≤ 4 →
+        (∀ (δ : ℝ),
+            0 ≤ δ →
+              δ ≤ PaperA.tolerance d (2 * d + k) →
+                ∀ (X : Finset (E d)),
+                  X.card = 2 * d + k →
+                    Separated X →
+                      PaperA.allValue d k ≤ PaperA.shortPairs δ X → PaperA.SameGraph δ (PaperA.allValue d k) X) ∧
+          ∀ ε > 0,
+            ∃ δ₀ > 0,
+              ∀ (δ : ℝ),
+                0 ≤ δ →
+                  δ ≤ δ₀ →
+                    ∀ (X : Finset (E d)),
+                      X.card = 2 * d + k →
+                        Separated X →
+                          PaperA.allValue d k ≤ PaperA.shortPairs δ X → PaperA.Follows δ ε (PaperA.allValue d k) X

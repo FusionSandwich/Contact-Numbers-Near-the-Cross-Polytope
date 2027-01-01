@@ -1,0 +1,385 @@
+\section{Three critical components in dimensions six and seven}\label{sec:three_trees}
+
+For \(d=6,7\) a counterexample would have \(k\le4d+1\).
+The orthoplex bound excludes \(i=3\), and the preceding section
+excludes \(3<i<d\). It remains to exclude \(j=3,\ d=6,7,\ k\le4d+1,\ i=d\).
+Here \(q=3\) since \(4(d+1)>k\). Crucially, \(i=p=d\) by
+Lemma~\ref{j3:depth}. Thus the deleted points are \emph{exactly}
+the points of \(R\). At stage \(m=d-s\) the current set \(Q_m\)
+consists of all of \(Z\) and \(m\) outsiders. We use subscripts
+\(m\) for this section's stages and write \(B(m),c(m)\) for
+the pruned graph and its excess \(e-b\). All stages \(m\ge2\)
+are persistent, since otherwise the procedure would have stopped
+earlier.
+
+\begin{lemma}\label{j3:trees}
+For \(m\ge2\), \(c(m)\ge2m-3\).
+If equality holds and \(m\ge3\) and \(\Delta(B(m))\le3\),
+then \(B(m)\) consists of three disjoint trees joined to the
+\(m\) outsiders, with one edge from each outsider to each tree.
+Each tree has \(m-2\) vertices of degree three in \(B(m)\),
+and its other vertices have degree two there.
+\end{lemma}
+\begin{proof}
+In each critical component \(K\) of \(Z\) select one neighbour of
+each remaining outsider and a minimal tree connecting the selected
+vertices, allowing a singleton. Let \(F\) be the union of these
+trees, the outsiders and the \(3m\) selected edges. Then
+\(e(F)-|F|=2m-3\), where \(|F|\) counts vertices.
+Deleting any one vertex leaves \(F\) connected. For a tree vertex
+each remaining piece has a selected attachment and the other trees
+link all outsiders. For an outsider each tree is still connected
+to a remaining outsider.
+
+In fact \(F\subseteq B(m)\). For any vertex \(v\) of \(Q_m\),
+\(F-v\) lies in the heavy component of \(Q_m-v\), since at least
+one intact critical component is joined to a remaining outsider.
+Adding such a neighbour to a critical component makes it heavy,
+by the positive top vector and strict increase of the Rayleigh
+maximum. Any vertex of \(F\) outside \(B(m)\) would be in a light
+component separated from this heavy part by deleting its sole
+attachment, or already in a separate light component. This is
+impossible. Connectivity now gives the inequality.
+At equality there is no extra edge within \(F\), and any additional
+part of \(B(m)\) would be a tree attached by a single edge,
+contrary to minimum degree two. Also, each outsider has just one
+edge to each full critical component. A second edge, together with
+a path in that component back to its selected tree, would give
+an extra edge in \(B(m)\) or a part outside it attached at two
+vertices. In each tree on \(v\) vertices
+the degrees in \(F\) sum to \(2v-2+m\), proving the last assertion.
+\end{proof}
+
+Compare this lower bound with \eqref{j3:smalltable}. The row \(d=7,w=0\)
+is impossible. Whenever \(c(m)=2m-3\) for \(m\ge3\),
+\eqref{j3:step} and \(c(m-1)\ge2m-5\) force maximum degree three.
+In particular at \(m=3\) there is equality, and at \(m=4\)
+only \(c(4)=5,6\) can occur. We deal first with the two rows
+where equality is already forced at \(m=5\).
+
+\subsection{Five outsiders when \texorpdfstring{\(w=d-6\)}{w = d - 6}}
+
+Here \(c(5)=7\). Lemma~\ref{j3:trees} requires three tree vertices
+of degree three in each component. Together with the five outsiders
+these use all \(d+8-w=14\) available points of \(Q_5\setminus W\).
+Thus the three critical components are three-vertex paths,
+the only anchors are in \(W\), and the five outsiders touch one
+another. Each path endpoint is missed by two outsiders and its
+middle by one. There are no additional edges between outsiders. In the plane
+coordinates of the extra critical
+edge case, the two coordinates vary separately on two disjoint
+pairs of outsiders. More precisely, each is constant one except
+on its pair, where it has a fixed negative value. All anchor
+coordinates are fixed.
+
+Label the outsiders \(1,\ldots,5\). For each pair \(\{i,j\}\)
+let \(u_{ij}\) be the sum of squared jumps of the coordinates
+which vary on that pair. There are six positive contributions,
+in three groups of two disjoint pairs. Set \(T_i=\sum_{j\ne i}u_{ij}\).
+By the contact identity for \(v_i,v_j\),
+\[
+ T_i+T_j-2u_{ij}=\norm{v_i-v_j}^2=\lambda_i^2+\lambda_j^2 .
+\]
+Thus \(u_{ij}=z_i+z_j\) with \(z_i=(T_i-\lambda_i^2)/2\).
+If all \(z_i\ge0\), at most one is positive, since two would
+give at least seven positive pairs. A star cannot contain two
+disjoint pairs. Otherwise exactly one \(z_i\) is negative
+and the other four are positive. All six pairs among those four
+must occur, leaving the excluded index on no pair.
+That outsider has projection \((1,1)\) in every path plane, and
+each other outsider has a negative coordinate of magnitude
+greater than one in every plane, since the other four are paired
+in each plane. Their dot product with the excluded outsider in the
+\(v\)-coordinates is therefore at most \(w\le1\), whereas
+\(\lambda_i+\lambda_j\ge2(\sqrt{d+1}-1)>1\).
+This contradiction handles these rows.
+
+\subsection{Four outsiders and excess five}
+
+The preceding exclusions leave \(w\ge d-5\). Suppose \(c(4)=5\).
+By Lemma~\ref{j3:trees} the four outsiders have degree three in \(B(4)\),
+and each of the three trees has exactly two vertices of degree three
+there. Retain these ten vertices in a set \(D\).
+Within each tree join its two retained vertices by their unique path.
+Each has two further branches, counting an edge directly to an
+outsider as a branch. Every intermediate tree vertex has degree two
+in \(B(4)\), so each branch ends at an outsider. All four ends are
+distinct, since an outsider has only one edge to that tree. Replacing
+every such path by an edge thus gives one partition of the four
+outsiders into two pairs for each tree.
+
+\paragraph{Eliminating the intermediate vertices.}
+Put \(F=Q_4\setminus D\). Its components lie in light components of
+\(Z\) or in proper parts of the critical ones. Hence \(M_F\) is
+positive definite and on each component the inverse is strictly
+positive, by the series \(\sum_{j\ge0}N_F^j\) and connectivity.
+Block elimination gives the Schur complement
+\[
+ T=M_D-M_{D,F}M_F^{-1}M_{F,D},\qquad
+ \rank T=\rank M_{Q_4}-|F|\le d+2-(d+7-10)=5 .
+\]
+For distinct \(a,b\in D\), the subtracted entry is positive just
+when \(a,b\) have neighbours in the same component of \(F\).
+It cannot cancel a negative entry of \(M_D\). The parts outside
+\(B(4)\) attach at most once, so such a connection must follow
+a path through degree-two vertices of \(B(4)\). Conversely each
+suppressed path gives a negative entry. In particular the four
+outsiders form a diagonal block. A tree pair gives a two-by-two
+block obtained by eliminating the other vertices of its critical
+component alone, since different components of \(Z\) have no
+edges between them. This block is positive semidefinite with
+nullity one, inherited by elimination from that component, and
+has negative off-diagonal entry.
+
+\begin{lemma}\label{j3:petersen}
+The three partitions are distinct, and a positive diagonal
+congruence carries \(T\) to \(I-A\), where \(A\) is the adjacency
+matrix on the ten two-element subsets of a five-element set,
+with adjacency given by disjointness.
+\end{lemma}
+\begin{proof}
+First scale each pair block to
+\(\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)\).
+On each pair use the unit sum and difference vectors
+\((1,\pm1)/\sqrt2\). Their diagonal entries are zero and two,
+respectively. Eliminate the three difference coordinates.
+This changes only the outsider block. The remaining matrix is
+\[
+ \begin{pmatrix}0&C\\ C^T&H_0\end{pmatrix},\qquad
+ C\in\R^{3\times4},
+\]
+of rank at most two. Every entry of \(C\) is negative because each
+outsider meets exactly one vertex of each pair. If \(C\) has an
+invertible minor of order \(r\), retaining its rows and columns
+on the respective sides gives an invertible block of order \(2r\)
+(the two block equations determine the unknowns successively).
+Thus \(C\) has rank one. Its columns are positive multiples of one
+another. Scale the four outsiders by the reciprocals of these
+multipliers, so row \(j\) becomes \(-p_j\one^T/\sqrt2\) with \(p_j>0\).
+Before the basis change each edge to pair \(j\) now has weight \(p_j\).
+
+Let \(\sigma_j\) have entries \(+1\) on one part of partition \(j\)
+and \(-1\) on the other. The corresponding difference row is
+\(\pm p_j\sigma_j^T/\sqrt2\). Thus, writing \(D'\) for the scaled
+outsider diagonal before elimination, the outsider block afterwards is
+\[
+ H=D'-\tfrac14\sum_{j=1}^3 p_j^2\sigma_j\sigma_j^T .
+\]
+Only one combination of the sum coordinates couples to the outsiders,
+and only along \(\one\). In bases adapted to these two directions,
+discarding the two zero rows and columns leaves
+\[
+ \begin{pmatrix}
+ 0&a&0\\ a&b&y^T\\ 0&y&H|_{\one^\perp}
+ \end{pmatrix},\qquad a\ne0 .
+\]
+The inverse of the leading two-by-two block has lower right entry
+zero. Eliminating this block therefore leaves the restriction of the
+form \(H\) to \(\one^\perp\) unchanged. It must vanish by the rank bound.
+Represent the three possible partitions by
+\((1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)\).
+These vectors are an orthogonal basis of \(\one^\perp\), and the
+coordinatewise product of any two is the third. Cross terms of \(H\)
+therefore say that the diagonal of \(D'\) is orthogonal to all three,
+so \(D'=\gamma I\). Evaluating on any one of the signs \(\sigma\)
+gives
+\[
+ 0=4\gamma-4\sum_{j:\,\sigma_j=\pm\sigma}p_j^2 .
+\]
+At least one partition occurs, so \(\gamma>0\), and then each occurs
+exactly once. All \(p_j=\sqrt\gamma\). Scaling the outsiders by
+\(1/\sqrt\gamma\) gives diagonal one and edge entries minus one.
+Label the outsiders \(\{i,5\}\), \(1\le i\le4\), and each tree
+vertex by the two indices of the outsiders it does not meet in
+the graph. This is exactly the claimed disjointness graph.
+\end{proof}
+
+\paragraph{Recovering the original matrix.}
+The image of \(I-A\) consists exactly of the vectors
+\begin{equation}\label{j3:star}
+ h_{ij}=z_i+z_j,\qquad 1\le i<j\le5 .
+\end{equation}
+Indeed let \(s_i\) indicate the four pairs containing \(i\).
+Then \((I-A)s_i=3s_i-2\one\) and \((I-A)\one=-2\one\).
+Consequently \(s_i=(I-A)(s_i-\one)/3\). The five \(s_i\)
+are independent, since \(z_i+z_j=0\) for all pairs forces every
+\(z_i=0\). They exhaust the rank bound, proving \eqref{j3:star}
+and \(\rank M_{Q_4}=5+|F|=d+2\).
+
+If \(h\ge0\) and one \(z_i\) is negative, all four others are
+positive, giving at least six positive entries of \(h\).
+If the \(z_i\) are nonnegative, two positive ones give at least
+\(4+4-1=7\) positive entries. Thus every nonzero nonnegative
+\(h\) has support of size at least four. In case of equality
+the support is a star, whose vertices are pairwise nonadjacent
+in the disjointness graph.
+
+The all-ones column belongs to the image of \(M_{Q_4}\) by
+\eqref{j3:mass}, since the rank is now \(d+2\). Eliminating \(F\)
+and scaling by the diagonal \(L\) with \(LTL=I-A\), we obtain
+\[
+ b=L(\one-M_{D,F}M_F^{-1}\one)\in\operatorname{im}(I-A).
+\]
+Each \(T_{ii}\le1\) and \(L_{ii}=1/\sqrt{T_{ii}}\).
+In particular \(L_{ii}\ge1\). Since \(M_F^{-1}\one\) is strictly
+positive, \(b_i>1\) at every vertex adjacent to \(F\), while
+elsewhere \(T_{ii}=1\) and \(b_i=1\). Now \(b-\one\) belongs to the
+image as well. Vertices of \(W\) have no edges to \(D\). Only
+\(|F|-w=d-3-w\le2\) other eliminated vertices are available.
+Each eliminated component can meet at most two retained vertices,
+and if it meets two they are adjacent in the suppressed graph.
+Hence four affected vertices would include an adjacent pair.
+This contradicts the support test unless \(b=\one\).
+There are no edges from \(D\) to \(F\), so \(T=M_D\) has diagonal
+one, \(L=I\), and \(M_D=I-A\).
+
+\paragraph{Counting the edges to deleted points.}
+The mass equation \eqref{j3:mass} on \(Q_4\) now reads
+\[
+ 0=\one^T(-\one/2)+\one^TM_F^{-1}\one
+   =-5+\one^TM_F^{-1}\one ,
+\]
+since \((I-A)(-\one/2)=\one\). Thus \(F\) has at least one edge,
+as otherwise the last term would be \(|F|=d-3<5\).
+
+For each of the \(d-4\) points \(x\) deleted before \(Q_4\), write
+\(h=N_{D,x}\), \(g=N_{F,x}\). The exterior column of \(M\) has
+blocks \(-h\) and \(-g\). The full rank identity after
+\eqref{j3:mass} gives \(h\in\operatorname{im}(I-A)\) and, for any
+solution \((I-A)y=h\),
+\[
+ 1=h^Ty+g^TM_F^{-1}g .
+\]
+Write \(h=\sum z_i s_i\) and take \(y=\sum z_i(s_i-\one)/3\).
+As \(s_i^Ts_j\) is four on the diagonal and one off it,
+\[
+ h^Ty=-2\sum_{i<j}z_i z_j\le0 .
+\]
+For the sign, the only case needing attention has one \(z_i=-a<0\).
+The remaining four numbers \(b_j\) are at least \(a\), so
+\(2b_jb_k\ge a(b_j+b_k)\). Summing over their six pairs gives
+\(\sum_{j<k}b_jb_k\ge(3a/2)\sum b_j\), covering the negative terms.
+Hence \(g\ne0\).
+
+If \(h=0\), put coefficient one at \(x\), \(M_F^{-1}g\) on \(F\)
+and zero elsewhere. The resulting nonnegative vector annihilates
+all rows of \(M\) indexed by \(Q_4\), hence every row since these
+already span the row space. Its positive sum contradicts
+\eqref{j3:mass} applied to the full matrix, whose image contains
+\(\one\). Therefore \(h\ne0\), with at least four positive entries.
+Counting the \(10\cdot3/2\) edges on \(D\), one on \(F\), and at
+least five new edges from each deleted point gives
+\[
+ k\ge15+1+5(d-4)=5d-4>4d+1 .
+\]
+This excludes excess five.
+
+\subsection{Four outsiders and excess six}
+
+Only \((d,w)=(6,2),(6,3),(7,4)\) can have \(c(4)=6\),
+by \eqref{j3:smalltable}.
+
+\paragraph{The case \((6,2)\).}
+Here \(n=15\), \(|S|=13\). The first two steps must attain
+\((c(6),c(5),c(4))=(12,9,6)\). Indeed \(c(6)\le11\)
+would give \(c(5)\le11-1-\lceil22/13\rceil=8\), and \(c(5)\le8\)
+would give \(c(4)\le8-1-\lceil16/12\rceil=5\).
+Since
+\[
+ 12=c(6)\le e(G[S])-13=k-e(G[W])-13\le12,
+\]
+we have \(k=25\) and \(W\) is an edge-free pair.
+The maximum degree in \(B(6)\) is at most four by the drop from
+12 to 9 in \eqref{j3:step}. For \(b=|B(6)|\le13\) the degree sum
+\(2b+24\le4b\) gives \(b\ge12\) and also forces maximum degree
+at least four. If \(b=12\), exactly one of the 25 edges is outside
+\(B(6)\), attaching the remaining vertex of \(S\) as a leaf.
+Thus at most one vertex of \(G\) has degree five and all others
+have degree at most four.
+
+For an edge \(xy\) of \(G\) the union of the two open graph
+neighbourhoods already contains \(x,y\). Its complement gives at
+least \(15-\deg x-\deg y\) common contacts, hence at least six,
+and at least seven unless \(xy\) meets a vertex of degree five.
+Put \(u=N_{xy}\), so \(\norm{x-y}^2=2+2u\). In the perpendicular
+bisector the common contacts have squared radius
+\(R^2=2-(2+2u)/4=(3-u)/2\) about the midpoint.
+If \(u>1\), any two of the radius vectors have inner product at
+most \(R^2-1<0\). Seven such vectors in dimension five would
+be affinely dependent. Splitting a dependence into its positive
+and negative parts expresses the same vector as two positive
+combinations with disjoint supports. Their inner product would
+be negative, contradicting its being a squared norm. Thus at most
+five edges have \(u>1\), all incident to the possible vertex of
+degree five. In any case six common contacts have variance at
+least \(2\binom62/6^2=5/6\). This is at most \(R^2\), giving
+\(u\le4/3\).
+
+The points of \(S\) about the midpoint of \(W\) have Gram matrix
+\(P=M_S+\one\one^T/2\) of rank at most five, since they lie
+in the orthogonal complement of the segment direction and have
+squared norm \(3/2\). Thus \(\tr P=39/2\). For \(x\ne y\) the corresponding
+square is \((1/2-u)^2=1/4+u(u-1)\), taking \(u=0\) for contacts.
+The correction is nonpositive for \(u\le1\), and at most \(4/9\)
+for the at most ten ordered exceptions. Cauchy--Schwarz on the
+nonzero eigenvalues now gives
+\[
+ \frac{1521}{20}=\frac{(\tr P)^2}{5}
+ \le\tr(P^2)
+ \le 13\cdot\frac94+13\cdot12\cdot\frac14
+      +10\cdot\frac49=\frac{2617}{36}<\frac{1521}{20}.
+\]
+This excludes \((6,2)\).
+
+\paragraph{The cases \(w=d-3\).}
+There are \(d+3-w=6\) vertices of \(Z\) outside \(W\).
+Thus the three critical components are pairs, which we take to
+be \(\pm e_1,\pm e_2,\pm e_3\). At \(m=3\) the table and
+Lemma~\ref{j3:trees} force \(c(3)=3\). The three remaining outsiders
+touch one another and miss just one vertex of each pair, by the
+equality statement and its proof. The \(w=d-3\) vectors of \(W\)
+are orthogonal to the three axes and independent by positive
+definiteness. As every outsider touches all of \(W\), its
+\(v\)-projection on their span is the unique vector \(a\) with
+\(a\cdot z=1\) for all \(z\in W\). Thus for these three outsiders
+\(v_i=(s_i,a)\) with \(s_i\in\{\pm1\}^3\). Equal norms give
+a common \(\lambda\). The contact equations give a common
+\(s_i\cdot s_j=2\lambda-\norm{a}^2\) for \(i\ne j\).
+
+Three distinct equidistant binary words cannot be at distance
+one (parity) or three (unique opposite). At distance two, the
+sum of the three pairwise distances is six. A nonconstant
+coordinate contributes two, so all three coordinates vary.
+Reverse signs to make the majority positive in each. Two words
+differ in the number of columns in which either is the unique
+negative entry. The three pairwise sums of these counts are two,
+so each word is negative once. Relabelling gives
+\[
+ (-1,1,1),\qquad (1,-1,1),\qquad (1,1,-1).
+\]
+
+Both ends of each axis are therefore used by the selected
+noncontact edges of Lemma~\ref{j3:trees}. Hence \(B(3)\) contains
+all nine vertices outside \(W\). By nesting, \(B(4)\) contains
+these nine and the outsider \(x\) deleted at stage four, exhausting
+\(Q_4\setminus W\). Its average degree is \(2(10+6)/10>3\).
+The step inequality gives \(3=c(3)\le6+1-\delta\), so the
+maximum degree \(\delta\) is four. As \(x\) was chosen with this
+degree and touches \(W\), it has exactly four noncontacts in \(Q_4\).
+
+One noncontact is required on each axis. If the fourth is with
+an outsider, \(v_x=(s,a)\) for a sign triple \(s\) and
+\(\lambda_x=\lambda\). For any displayed triple \(s_i\), separation
+requires \(s\cdot s_i+\norm{a}^2\le2\lambda\), with equality at
+contact. Since \(s\cdot s_i=3-2\,\mathrm{dist}_{H}(s,s_i)\),
+the three Hamming distances would have to be \(2,2,3\).
+They have the same parity because the displayed words have the
+same parity. This is impossible.
+
+Otherwise \(x\) misses both ends of one axis and touches the
+three outsiders. Write \(v_x=(u,a)\). Now
+\(u\cdot s_i=\lambda_x+\lambda-\norm{a}^2\) is independent of \(i\).
+Subtracting the three equations gives \(u_1=u_2=u_3\).
+But touching one end gives absolute coordinate one, and missing
+both gives absolute coordinate strictly less than one.
+This final contradiction proves Theorem~\ref{th:three}.

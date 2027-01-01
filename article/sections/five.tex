@@ -1,0 +1,299 @@
+\section{Thirteen points in dimension five}\label{sec:thirteenfive}
+
+\begin{theorem}\label{th:fiveall}
+Up to congruence the unique maximizer for thirteen points in
+dimension five is $\Exc$ with $-e_5$ adjoined in the scale of
+\eqref{j3:exception}. Exactly one deletion leaves a maximizing
+twelve-point set. The contact framework is infinitesimally rigid,
+and Theorem~\ref{th:stable} holds also for $(d,n)=(5,13)$.
+\end{theorem}
+
+\begin{proof}
+Use contact length $\sqrt2$ throughout. By Theorem~\ref{th:three}
+the noncontact graph $G$ has 21 edges. Every deletion leaves at
+least 16, so its maximum degree is at most five. Our main step is
+to force degree five. Suppose to the contrary that $\Delta(G)\le4$.
+Use the heavy component $S$ and its complement $W$ from
+Lemma~\ref{j3:width}, so $w=|W|\le2$.
+
+\paragraph{Two mutually touching anchors.}
+First suppose $W$ consists of two points touching one another.
+Write $u_{xy}=|x-y|^2/2-1$ for distinct points and call an edge
+long if $u_{xy}>1$. The common contacts of an edge lie in its
+perpendicular bisector, on a sphere of squared radius
+$(3-u_{xy})/2$ about the midpoint. There are at least
+$13-\deg x-\deg y\ge5$ such points. Their variance is at least
+$4/5$ by summing squared distances, so $u_{xy}\le7/5$.
+On a long edge there are at most five common contacts, since the
+radius vectors have strictly negative pairwise products in dimension
+four. Indeed an affine dependence would give equal convex combinations
+with disjoint supports and negative scalar product. Hence both
+endpoints have degree four, and they have no common neighbour in $G$.
+
+About the midpoint of $W$ the eleven points of $S$ have Gram matrix
+$P$ of rank at most four with diagonal $3/2$ and off-diagonal
+$1/2-u_{xy}$. If $L$ counts long edges, then
+\[
+ \frac{1089}{16}=\frac{(\operatorname{tr}P)^2}{4}
+ \le\operatorname{tr}(P^2)
+ \le\frac{209}{4}+\frac{28}{25}L ,
+\]
+by expanding the squares and using $u(u-1)\le14/25$ on long edges.
+Thus $L\ge15$.
+
+No vertex can have four long edges. Its four neighbours would touch
+one another and have Gram matrix $I+J/2$, where $J$ is all ones.
+They would span the four-dimensional space, so, putting
+$a_i=u_i-1/2$ for the four incident edges, we would have
+\[
+ \frac32=\sum_i a_i^2-\frac16\left(\sum_i a_i\right)^2,
+ \qquad \frac12\le a_i\le\frac9{10}.
+\]
+This convex quadratic has maximum at a corner of the box.
+For $j=0,1,2,3,4$ upper endpoints its values are
+$1+14j/25-(2+2j/5)^2/6$, all strictly below $3/2$.
+
+Since the degree sum is 42, at most ten vertices have degree four.
+Thus exactly ten do, each with three long edges, and the remaining
+vertex of $S$ has degree two. Every triangle would have to use
+only edges that are not long, impossible since each degree-four
+vertex has just one such edge. Remove the degree-two vertex and
+its two neighbours in $S$. The eight remaining vertices induce
+$21-2-6=13$ edges. Some vertex has at least four neighbours among
+these eight. They form an independent set by triangle-freeness.
+Together with the removed degree-two vertex this gives five
+mutual contacts in $S$, impossible since their Gram matrix
+$I+J/2$ has rank five.
+
+\paragraph{Extracting the sphere in all remaining cases.}
+Run the nested deletion of Section~\ref{sec:three_deletion}.
+Put $m=5-s$ after $s$ deletions, and write $c(m)$ for the block
+excess at persistence. With $e(W)$ the number of edges within $W$,
+start at $C_5=8+w-e(W)$ and apply \eqref{j3:step} with
+$b\le8+m-w$. This gives the following upper bounds.
+\[
+\begin{array}{c|rrrrr}
+ w&C_5&C_4&C_3&C_2&C_1\\ \hline
+ 0&8&5&3&1&-1\\
+ 1&9&6&3&1&-1\\
+ 2&9&6&3&1&-1
+\end{array}
+\]
+In the last row $e(W)=1$. Nullity at least two excludes persistence
+at $m=1$, so $p\le5$. Take the full unit sphere set $Z$ and $i$
+outsiders as in \eqref{j3:simple}. We have $3+w\le i\le5$.
+The case $i=3$ gives the orthoplex and at most 56 contacts by
+Section~\ref{sec:three_constructions}. For $i=4,5$ the number
+$q$ of critical components is exactly $8-i$, since
+$q\ge8-i$ and $(i+1)q\le21$. Hence $Z$ spans about the centre.
+
+Call an outsider exact here if it misses just one vertex per
+critical component and touches every light vertex of $Z$. Each
+other outsider costs at least one extra edge. Use the coordinates
+$v_x,\lambda_x$ of Section~\ref{sec:three_small}. A critical pair
+contributes a sign to an exact outsider. A critical three-vertex
+path contributes one of $(1,1),(1,-B),(-A,1)$ with $A,B>1$, as
+there. In particular different path projections have negative
+scalar product. Two exact outsiders with the same path projection
+and the same light projection, differing in $h$ signs, are at
+distance $2\sqrt h/\lambda_x$. Thus $h=1$ is impossible when
+$\lambda_x\ge\sqrt6-1>\sqrt2$.
+
+\paragraph{Four outsiders.}
+Here $Z$ has nine points and only one edge beyond the base cost
+$5\cdot4=20$ is available. With four pairs and a singleton at
+least three outsiders are exact, giving sign vectors in five
+coordinates with $\lambda=\sqrt6-1$, no two touching. Otherwise
+there are three pairs and one path, and all four outsiders are
+exact and touch one another. Two path projections coincide.
+As in Section~\ref{sec:three_small}, a different projection
+would give total scalar product at most one, since its sign
+word has equal products with two distinct sign words of length
+three. Thus all projections coincide. The same path vertex
+is missed four times and has an internal edge, contrary to
+the degree bound.
+
+\paragraph{Five outsiders and no initial light component.}
+Here $i=p=5$, so every deletion is an outsider and at $m=4$
+there are four remaining. If $w=0$, Lemma~\ref{j3:trees} and
+the table force $c(4)=5$, $c(3)=3$ and maximum block degree
+three at $m=4$. The tree lemma applies verbatim since there are
+three critical components and every stage $m\ge2$ is persistent.
+We give the details of the short specialization of
+Lemma~\ref{j3:petersen} to avoid any dimension restriction.
+Keep the four outsiders and the two branch points in each tree
+as $D$, leaving just two vertices in $F=Q_4\setminus D$.
+The Schur complement has rank at most $7-2=5$, so the lemma
+gives the Petersen matrix $I-A$ after positive diagonal scaling.
+The rank is five and $M_{Q_4}$ has rank seven.
+
+As in the recovery argument following \eqref{j3:star}, elimination
+of $F$ and scaling carry the all-ones right hand side to a vector
+$b$ with $b-\mathbf1\ge0$ in the Petersen image, supported exactly
+on vertices meeting $F$. Each component of $F$ meets at most two
+retained vertices, adjacent after suppression if there are two.
+Thus support size is at most four, with an adjacent pair if four.
+By \eqref{j3:star} the only nonzero possibility of size at most
+four would be an independent star. Hence $F$ is detached and the
+scaling is trivial. For the deleted point $x$, the nonnegative
+columns $h=N_{D,x}$ and $g=N_{F,x}$ satisfy
+\[
+ h\in\operatorname{im}(I-A),\qquad
+ 1=h^Ty+g^TM_F^{-1}g,\qquad (I-A)y=h .
+\]
+The pair-sum calculation following \eqref{j3:star} gives $h^Ty\le0$,
+so $g\ne0$. Also $h\ne0$, since otherwise the vector equal to one
+at $x$, $M_F^{-1}g$ on $F$ and zero on $D$ is a nonnegative
+nonzero kernel vector of the full matrix, contrary to
+\eqref{j3:mass}. Thus $h$ has support at least four, forcing
+degree at least five at $x$.
+
+\paragraph{Five outsiders with light vertices.}
+Now $w\ge1$ and $Z$ has eight points. The base cost is $6\cdot3=18$.
+If there are three critical pairs and two isolated vertices in
+$G[Z]$, then $r$ exact outsiders cost at least
+$5-r+\binom r2\ge4$ extra edges, since no two exact ones touch.
+
+If the two light vertices form an edge, they constitute $W$,
+since $W$ is a union of light components of $G[Z]$. Every outsider
+has the same projection in their plane, and at least three are
+exact since two extra edges remain. Among $r\ge3$ exact outsiders
+there are at most $r-3$ mutual noncontacts. They have identical
+$\lambda\ge\sqrt6-1$, by the light-edge formula in
+Section~\ref{sec:three_small}. Hence their sign triples have
+minimum Hamming distance two. No opposite pair can occur among
+three such words, so every distance is two and $r\le4$ by parity.
+There is a touching pair, hence they all touch. For $r=3$ or $4$
+at least one inexact outsider must touch three exact ones
+(the $5-r$ inexact points leave at most $r-3$ extra edges).
+Normalize those three words to have a single negative sign each
+in distinct positions. Subtraction of the contact equations
+makes the three pair coordinates of that outsider equal.
+It touches at least one pole since its degree is at most four.
+Thus all three coordinates have absolute value one, a contradiction.
+
+Finally there can be two pairs, a critical triple and one light
+vertex. A path costs one extra edge and a triangle costs two.
+In either case $r\ge3$ outsiders are exact and have at most
+$r-3$ mutual noncontacts. Deleting one endpoint of each such
+noncontact leaves a touching triple of exact outsiders.
+
+There are at most three planar projections of exact outsiders,
+one for each choice of the two touched vertices of the critical
+triple. Any such projection has squared norm at least two,
+since the two directions have nonpositive product. Two different
+projections have product strictly less than one. Indeed they
+share a touched direction $z$. Write them as
+$z+\alpha z^\perp,z+\beta z^\perp$ in an orthonormal basis.
+The other two directions lie on opposite sides of the line
+through $z$ by the positive dependence, so $\alpha\beta<0$.
+With two signs, a repeated projection therefore occurs at most
+twice and requires opposite words since $h=1$ is impossible.
+A third point touching both would have zero sign product with
+them, and total product less than two, below $2(\sqrt6-1)$.
+For three distinct projections,
+their convex hull contains zero, since they are the vertices of
+the bounded triangle cut out by $v\cdot z_j\le1$ for the three
+critical directions $z_j$. If all three pairwise products were
+greater than $-1$, the squared norm of a positive convex
+combination giving zero would be strictly greater than
+$2\sum t_j^2-2\sum_{j<k}t_jt_k\ge0$, with $t_j$ the convex
+weights. Hence some product is at most $-1$, giving total product
+at most $-1+2+1=2$, again impossible. This exhausts $Z$
+and forces degree five.
+
+\paragraph{The entire extension locus at six or more contacts.}
+A degree-five deletion leaves 50 contacts. By Theorem~\ref{th:list}
+and the orthoplex bound it leaves $\Exc$. The old degrees in
+$G[\Exc]$ are at most three, so the new point is the unique
+degree-five vertex.
+
+We show more generally that the separated points gaining at least
+six contacts with $\Exc$ form five disjoint closed circular arcs.
+Exactly the ten endpoints gain seven, and they form one orbit.
+Write $D=\Exc\setminus\{P,Q\}$. Label the four words by $1,2,3,4$
+and label $Z_i$ by $\{i,5\}$. Label each pole by the two words
+whose points it touches. These six pairs are distinct, with opposite
+poles labelled by complementary pairs. On $D$ noncontacts are
+precisely disjoint pairs of labels, all at squared distance four.
+Thus $M_D=I-A$ as in Lemma~\ref{j3:petersen}. Every permutation
+of the five symbols and either permutation of $P,Q$ is realized
+by an isometry, since it preserves the full distance matrix.
+
+For a separated new point $x$, the column $h=N_{D,x}$ is a
+nonnegative pair-sum vector by \eqref{j3:star} and the exterior
+column rule applied to $M_{\Exc}$, of rank $5+2=7$ by its two
+diagonal blocks. At least six contacts imply at most six entries
+of $h$ are positive. By the support argument after \eqref{j3:star}
+the possibilities are zero, a star of four, or all six pairs
+on four symbols (one negative coefficient and four positive).
+In the first and last cases, after relabelling, $x$ touches all
+four $Z_\sigma$. Hence its first three coordinates vanish.
+In the zero case it also touches the poles, so lies on the unit
+circle in the last plane, where contact with $Z_\sigma$ gives
+only $P,Q$. In the six-entry case both $P,Q$ must be touched.
+Writing $a=(|x|^2-1)/2$, the last two coordinates are then
+$(a,2a)$, and contact with $Z_\sigma$ gives $5a/2=a+1/2$.
+But $a=1/3$ violates $5a^2=1+2a$.
+
+For the star at $5$, all six poles are touched. Thus the last
+two coordinates $(u,v)$ satisfy
+\[
+ u^2+v^2=1,\qquad u\le0,\qquad 4v\le3u ,
+\]
+and the first three vanish. Conversely this whole arc works,
+since $u+2v<1$ gives strict separation from the four $Z_\sigma$.
+Only the endpoints touch an anchor. Reflection exchanging $P,Q$
+interchanges them, one being $-e_5$. Distinct stars have different
+supports, so their arcs are disjoint. This proves the assertions
+about the locus and uniqueness.
+
+For rigidity fix $\Exc$ by Section~\ref{sec:rigidity}. At $-e_5$
+the contact directions to the six poles and $P$ span the space,
+so its velocity vanishes. Apply Section~\ref{sec:stability}
+to this finite list, rescaling to unit contacts.
+\end{proof}
+
+\begin{corollary}\label{cor:fiveconstant}
+For $(d,n)=(5,13)$ the displacement constant in
+Theorem~\ref{th:stable} may be taken to be $4$. For an explicit threshold one may use
+Theorem~\ref{th:basin} with $p=1$, $a=\beta/2$ and
+$R=\min\{\beta/(2\sqrt{26}),1/(150\sqrt2)\}$, using
+$\beta$ from Theorem~\ref{th:conditioning}. For the specified graph a
+sufficient local hypothesis is that, in the scale of
+\eqref{j3:exception}, the maximum absolute coordinate error
+after least-squares alignment to the displayed model is at most
+$1/150$.
+\end{corollary}
+\begin{proof}
+Let $Y$ be \eqref{j3:exception} with $-e_5$ added. In this scale
+the observed squared edge lengths lie in $[2,2+2\delta]$.
+Write the aligned observation as $Y+z$ and $U=\|z\|_\infty$
+on all 65 scalar coordinates. Use the $57$ by $65$ matrix
+$(Lz)_{ij}=(y_i-y_j)\cdot(z_i-z_j)$ on its contacts, and
+let $T$ contain as columns the five translations and ten
+coordinate rotations evaluated at $Y$. By rigidity and alignment,
+\[
+ B=(L^TL+TT^T)^{-1}L^T,\qquad BLz=z ,
+\]
+since $T^Tz=0$. The following rational calculation is supplied
+in \texttt{audit.py}:
+\[
+ K=\max_{i,\ s=\pm1}\sum_j\max(0,sB_{ij})
+   =\frac{290503}{136175}<\frac{15}7.
+\]
+For reproducibility, augment $L^TL+TT^T$ by $L^T$, divide each
+successive pivot row by its diagonal entry and clear its column
+in every other row. All pivots are positive. Take the larger of
+the positive and absolute negative sums in each resulting right
+row, then the maximum. This is the only numerical input to the
+corollary.
+
+Now $Lz=r-q$, with $0\le r_{ij}\le\delta$ and
+$q_{ij}=|z_i-z_j|^2/2\le10U^2$. Applying $B$ separately gives
+$U\le K\delta+10KU^2$. For $U\le1/150$ this implies
+$U\le(5/2)\delta$. Returning to unit distances gives displacement
+at most $\sqrt{5/2}\,U\le4\delta$. For the count hypothesis alone,
+compactness and Theorem~\ref{th:fiveall} supply the graph and the
+stated local hypothesis for all sufficiently small $\delta$.
+\end{proof}

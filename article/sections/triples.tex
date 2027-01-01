@@ -1,0 +1,78 @@
+\section{The complete list at \texorpdfstring{$2d+3$}{2d+3} from dimension eight}
+\label{sec:triples}
+
+\begin{theorem}\label{th:triples}
+For $d\ge8$ every maximizer at $2d+3$ contains a unique regular unit-edge cross-polytope. Put $r=\sqrt{d+1}$, $M=(r-1)^2/2$, $h=\lfloor M\rfloor$. The number of types up to congruence is one if $M$ is integral, otherwise $\lceil h/2\rceil$. Every such framework is infinitesimally rigid, and Theorem~\ref{th:stable} holds also for $n=2d+3$ in this range. In particular the 139-contact arrangement in dimension eight and the 172-contact arrangement in dimension nine are each unique. 
+\end{theorem}
+
+\subsection{Containment at equality}
+
+For $d\ge10$ use Moreno Ruiz \cite[Theorem~1]{Moreno} with at most $4d+2$ misses, or Proposition~\ref{prop:threebudget}. For dimensions eight and nine we prove containment at budgets $k_{\max}=32$ and $38$ respectively. Rescale by $\sqrt2$. Write $M_Q$ for the matrix with entries $1-|x-y|^2/2$ on $Q$, distinct from the scalar $M$.
+
+Use the construction of Sections~\ref{sec:three_deletion} and~\ref{sec:three_trees}. Let $W$ be the vertices outside the initial heavy component and $w=|W|$. A component is heavy when the largest eigenvalue of $I-M_Q$ on it exceeds one. At each persistent stage delete a vertex of maximum degree in the pruned block. Stop when one deletion removes all heavy components and count it in the total $p$. After $s$ deletions put $m=d-s$, and write $c(m)$ for block edges minus vertices. By Lemma~\ref{j3:width}, \eqref{j3:step} and the edge and cycle nullity bounds, $3w\le2d$ and
+\[
+c(m)\le C_m,\quad C_d=k_{\max}-2d-3+w,\quad
+C_{m-1}=C_m-1-\left\lceil \frac{2C_m}{d+3+m-w}\right\rceil .
+\]
+Apply the recurrence while persistent for $m\ge2$. Persistence requires $c(m)\ge1$ at $m\ge2$ and $c(1)\ge0$ since nullity is at least $m+1$.
+
+\begin{center}
+\small
+\begin{tabular}{cc|rrrrrrrr}
+$d$ & $w$ & $C_9$ & $C_8$ & $C_7$ & $C_6$ & $C_5$ & $C_4$ & $C_3$ & $C_2$\\\hline
+8 & 0 &  & 13 & 10 & 7 & 5 & 3 & 1 & -1 \\
+8 & 1 &  & 14 & 11 & 8 & 6 & 4 & 2 & 0 \\
+8 & 2 &  & 15 & 12 & 9 & 6 & 4 & 2 & 0 \\
+8 & 3 &  & 16 & 13 & 10 & 7 & 4 & 2 & 0 \\
+8 & 4 &  & 17 & 13 & 10 & 7 & 4 & 2 & 0 \\
+8 & 5 &  & 18 & 14 & 10 & 7 & 4 & 2 & 0 \\
+9 & 0 & 17 & 14 & 11 & 8 & 6 & 4 & 2 & 0 \\
+9 & 1 & 18 & 15 & 12 & 9 & 6 & 4 & 2 & 0 \\
+9 & 2 & 19 & 16 & 13 & 10 & 7 & 5 & 3 & 1 \\
+9 & 3 & 20 & 16 & 13 & 10 & 7 & 5 & 3 & 1 \\
+9 & 4 & 21 & 17 & 13 & 10 & 7 & 4 & 2 & 0 \\
+9 & 5 & 22 & 18 & 14 & 11 & 8 & 5 & 3 & 1 \\
+9 & 6 & 23 & 18 & 14 & 10 & 7 & 4 & 2 & 0 \\
+\end{tabular}
+\end{center}
+
+Thus $p\le d-1$ except possibly for $d=9$, $w=2,3,5$, where $C_1=-1$ gives $p\le d$. Let $Z$ contain every original point on the resulting unit sphere and put $i=|X\setminus Z|$. By \eqref{j3:simple} and \eqref{j3:edgecount}, $3\le i\le p$ and $i=3$ gives the core. For $i=4$ we need at least $5(d-1)$ misses. For $5\le i\le d-1$ we need at least $(i-1)(d+3-i)+d+2\ge5d-6$. Both exceed the respective budgets.
+
+\subsection{The remaining case in dimension nine}
+
+Suppose $i=p=d=9$. Exactly three critical components occur in $Z$ since $q\ge3$ and $10q\le38$. All deletions are outsiders, and all stages $m\ge2$ are persistent. At each stage join each surviving outsider by one chosen noncontact to each critical component and connect the chosen endpoints by a minimal tree in each component. Lemma~\ref{j3:trees} gives $c(m)\ge2m-3$. Its proof uses only these hypotheses. At equality for $m\ge3$, the drop to the next stage forces maximum degree three, and the block comprises these trees, the outsiders and the selected edges. Each tree has $m-2$ vertices of degree three in the block, the rest of degree two.
+
+In all three surviving rows $c(4)=5$. Retain the four outsiders and two degree-three vertices of each tree in $D$, and put $F=Q_4\setminus D$. Now $|F|=6$, $W\subset F$, $M_F$ is positive definite and its Schur complement $T$ has rank at most $11-6=5$. These are the tree and rank hypotheses of Lemma~\ref{j3:petersen}, whose algebra through the diagonal congruence is dimension independent. Thus $LTL=I-A$ for a positive diagonal $L$, with $A$ the Petersen adjacency matrix on pairs from five symbols, adjacent for disjoint pairs. The rank of $I-A$ is five so $M_{Q_4}$ has rank eleven. Each component of $F$ meets at most two retained vertices and, if two, those endpoints are adjacent after suppression. Such a component follows a degree-two path, possibly with singly attached branches.
+
+\subsubsection{A mass identity for attachments}
+
+Put $P=M_F^{-1}$, $U=-M_{D,F}\ge0$, $b=L(\mathbf1+UP\mathbf1)$ and $v=b-\mathbf1$. The inverse $P$ is entrywise nonnegative by the geometric series and $L_{aa}\ge1$ since $T_{aa}\le1$. Thus $v\ge0$ has support exactly the retained vertices meeting $F$. By \eqref{j3:mass} the all-ones vector is in the image of $M_{Q_4}$ and every solution against it has sum zero. Elimination puts $b$, hence $v$, in the image of $I-A$. By \eqref{j3:star} write $v_{ij}=z_i+z_j$. Then
+\begin{equation}
+\mathbf1^TP\mathbf1=5+\sum_a v_a+2\sum_{i<j}z_i z_j. \label{eq:attach}
+\end{equation}
+Indeed the inverse form against $\mathbf1$ splits into $\mathbf1^TP\mathbf1$ and the inverse form of $I-A$ on $b$. Against $\mathbf1$ take solution $-\mathbf1/2$. Against $v$ take $\sum_i z_i(s_i-\mathbf1)/3$, where $s_i$ indicates the four pairs containing $i$. Its pairing with $v$ is $-2\sum_{i<j}z_i z_j$. This proves \eqref{eq:attach}. The last sum is nonnegative. If one coefficient is $-a<0$, the others are at least $a$, and summing $2xy\ge a(x+y)$ over their six pairs suffices.
+
+For $w=5$ at most one eliminated vertex can meet $D$, affecting at most two entries. Every nonzero nonnegative pair-sum vector has support at least four, so $v=0$. Equation \eqref{eq:attach} contradicts $\mathbf1^TP\mathbf1\ge6$.
+
+For $w=2,3$ the table forces $c(5)=7$. Also $W$ is edgeless. Indeed $c(9)\le C_9-e(W)$, and decreasing the first entry by one gives at most 6 at $m=5$ in either row. At stage five each tree has three vertices of degree three. View its five edges to the outsiders as leaf edges. Removing the fifth leaf and trimming its pendant path turns the first branch point into a degree-two vertex between two still occupied branches. The reduced tree is a valid choice at stage four since the four remaining attachments are unchanged. Equality in Lemma~\ref{j3:trees} makes it the entire tree part of the block. Thus in each of three distinct critical components at least one vertex in $F$ is internal to a suppressed edge, with no direct edge between the endpoints.
+
+For such endpoints $a,b$ put $g_a=L_{aa}U_{a,*}$ and similarly for $b$. Then $g_a P g_b^T=1$ by the off-diagonal equation. Only the component on this path contributes by the tree and single-attachment description. Also $v_a\ge g_aP\mathbf1$. If $F$ is independent then $P=I$, so $v_a v_b\ge1$. Now \eqref{eq:attach} requires $6\ge5+2$, impossible.
+
+Otherwise $w=2$. The one spare vertex outside $W$ must join exactly one of the three eliminated vertices, since these are in distinct components of $Z$ and $W$ is isolated in $Q_4$. Thus $F$ has one edge of weight $0<u<1$ in $I-M_F$. The three components meeting $D$ affect at most six entries of $v$ and include adjacent endpoints. For nonnegative $z_i$ a single positive coefficient gives a star of four pairwise nonadjacent vertices and two positive coefficients give at least seven entries. Hence one $z_i$ is negative. All six pairs among the other four are positive, so all four sums involving the negative entry vanish. The coefficients are $(-t/2,t/2,t/2,t/2,t/2)$ up to permutation with $t>0$. Equation \eqref{eq:attach} becomes
+\[
+4+2/(1-u)=5+6t+t^2 .
+\]
+On the two-vertex component, $P$ has row sum $1/(1-u)$ and largest entry $1/(1-u^2)$. Restrict the two rows $g_a,g_b$ to this component on its suppressed edge. Their sums have product at least $1-u^2$ by the coupling equation. Thus $t^2=v_a v_b\ge(1+u)/(1-u)$. The left side of the displayed equation is at most $5+t^2$, a contradiction. This finishes containment.
+
+\subsection{Counting and stability}
+
+An outsider misses at least $d$ core vertices, so after removing any three points it would still miss at least $d-3>1$ if retained. Thus the core is unique. Its symmetries are signed permutations. In the integral case all three outsiders must be caps and touch each other. In each nonconstant sign column exactly one word differs from the majority. The three counts of such minority positions must each be $M/2$ since every pair differs in $M$ places. This gives one type.
+
+Otherwise the loss from $3d+3$ possible new contacts is two. With $s$ caps it is at least $3-s+\binom{s}{2}$, forcing $s=1$ or $2$. One cap would require two points touching each other, that cap and $d-1$ poles each. This is excluded by Lemma~\ref{lem:companions}. Thus there are two caps and one common companion. In \eqref{j3:hybrid} normalize the companion to $(u,a,\ldots,a)$ with the first cap positive on the free axis. Both caps have positive sign there since the required relative free coordinate is unique and $u\ne0$. Indeed $u=0$ would imply $L^2=d$, excluded in the proof of Proposition~\ref{th:extension}. Their negative masks on the other coordinates both have size $h$. The Hamming distance $2l$ must satisfy $M<2l\le2h$, and every such choice fits since $2h\le d-1$. The companion is the unique outsider with $d-1$ pole contacts.
+They determine its free axis and its signed poles elsewhere. Thus a
+congruence preserves the intersection size, even if it interchanges
+the caps. A permutation takes any pair of masks to any other with the same intersection size $h-l$. Thus $l=\lfloor h/2\rfloor+1,\ldots,h$ parametrizes the types. In dimension nine $h=2$, so only $l=2$ occurs.
+
+The core and each cap are infinitesimally fixed modulo Euclidean motions by Section~\ref{sec:rigidity}. A companion is fixed by just one cap and its $d-1$ pole contacts, as in that same section. Apply the proof of Section~\ref{sec:stability} with the new finite list. The order is optimal by dilation. \hfill$\square$
+
+

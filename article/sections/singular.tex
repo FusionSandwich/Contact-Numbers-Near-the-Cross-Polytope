@@ -1,0 +1,115 @@
+\section{Two different displacement rates at nine balls}
+\label{sec:ninesingular}
+
+Singular nine-ball clusters are known in the sticky-sphere literature
+\cite{HolmesClusters,KallusHolmes}. Here we give an exact certificate
+and a consequence for reconstruction from the number of short pairs.
+
+\begin{proposition}
+At $f_3(9)=21$ there are maximizers of rigidity ranks 21 and 20.
+The example of rank 20 has sharp local displacement exponent $1/2$.
+No larger exponent works globally at this order. The two-octahedron
+example attaining $f_3(10)=25$ has rigidity rank 24 and admits a
+local linear bound.
+\end{proposition}
+
+\begin{proof}
+Use rows numbered from zero and send a row $(a,b,c)$ to
+$(a,\sqrt3 b,\sqrt6 c)/6$ for both positions and velocities.
+Consider the positions and velocities below, in the same order.
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{Y}&\multicolumn{3}{c}{u}\\
+0&0&0&0&0&0&0\\
+1&6&0&0&0&0&0\\
+2&-3&3&0&0&0&3\\
+3&0&2&-2&-6&2&1\\
+4&3&-1&-2&0&4&-1\\
+5&3&-1&2&0&-4&-1\\
+6&3&-3&0&0&0&-3\\
+7&3&3&0&0&0&0\\
+8&0&2&2&6&-2&1
+\end{array}
+\]
+Writing $ij$ for an edge, the contacts in lexicographic order are
+\[
+\begin{gathered}
+01,02,03,04,05,06,07,08,14,15,16,17,\\23,27,28,34,37,46,56,58,78.
+\end{gathered}
+\]
+Direct squared distances give separation. Fix the triangle $0,1,7$
+by a trivial motion. With these three velocities zero, the kernel
+of the contact derivative is spanned by the displayed $u$. On
+the full matrix a left null vector in the same edge order is
+\[
+ (2,-2,-3,-3,-3,-2,2,-3,0,0,-2,-2,3,-2,3,3,0,3,3,3,0).
+\]
+Its pairing with $(|u_i-u_j|^2)_{ij}$ is $216/36=6$, so the
+second-order equations cannot hold for a nontrivial first-order
+motion. Fixing the triangle is legitimate also to second order, since
+a smooth rigid motion removes any trivial first derivative of
+a path without changing squared length errors. Thus the example
+is second-order rigid.
+
+For comparison take the two octahedra of Section~\ref{sec:lowspace},
+and also delete $(-1,0,0)$ in those coordinates to get a nine-point
+example. Their respective contact counts are 25 and 21 and their
+ranks are 24 and 21. For all these small rank checks, the supplied
+\texttt{rigid.py} uses rational elimination. Use differences of the
+displayed rows multiplied by $\operatorname{diag}(1,3,6)$ in the
+two endpoint blocks with opposite signs, dropping a common scalar.
+For the octahedra the same diagonal scaling on integer coordinates
+just changes columns by nonzero factors.
+
+Apply the local argument of Theorem~\ref{th:rates}. In the singular
+example isolation follows from second-order rigidity. Every maximizer
+nearby has the same contacts by the strict gaps and maximum count,
+so isolation holds among all maximizers up to congruence. The
+straight path $Y+tu$ stays separated and changes squared contact
+lengths by $O(t^2)$ while its distance from the congruence orbit
+is bounded below by a positive multiple of $t$. This rules out
+every global exponent above $1/2$ even without classifying the
+other maximizers.
+\end{proof}
+
+\begin{corollary}\label{cor:sitebounds}
+In the singular nine-point example take $\beta=1/2$ and
+$\kappa=1/17$ in Lemma~\ref{lem:localbounds}. For the regular
+nine- and ten-point examples take $\beta=1/\sqrt7$ and
+$1/\sqrt{10}$ respectively. In the indicated local radii, squared
+edge errors bounded in absolute value by $\delta$ give maximum
+displacement at most $13\sqrt\delta$, $25\delta$ and $32\delta$
+respectively, after alignment. All three examples have
+$\gamma>1/80$.
+\end{corollary}
+
+\begin{proof}
+For clarity we give exact arithmetic for the constants. Form
+$G=DD^T$ at unit contact length. For the first example let $s$
+be the displayed stress vector, of squared norm $118$. In the
+last example discard the edge between the first two points in
+lexicographic coordinate order before forming $G$. The resulting
+matrix still has the full rank 24, and deleting a row from $D$
+without loss of rank can only decrease the least positive
+singular value. In order, direct elimination gives
+\[
+ \tr (G+ss^T/118)^{-1}-1=\frac{458056015555}{115905813408},
+ \qquad \tr G^{-1}=\frac{31915}{5152},\qquad
+ \tr G^{-1}=\frac{14251}{1456}.
+\]
+These are the sums of reciprocals of the positive eigenvalues,
+less than $4,7,10$ respectively. To reproduce them, use the
+endpoint incidence signs times the dot product of the two edge
+difference vectors in the displayed integer coordinates, weighted
+by $(1,3,6)/9$ for the singular example and $(2,2,2)$ for the
+others. The supplementary \texttt{cert3.py} gives the operations.
+
+In the singular case the exhibited $u$ has squared norm nine.
+Its projection to $S$ generates $K$, has squared norm at most
+nine and gives the same projected quadratic residual by the skew
+identity in Proposition~\ref{prop:projection}. Pairing with $s$
+therefore gives $\kappa\ge6/(9\sqrt{118})>1/17$ for the optimal
+constant. Use $\xi\le\sqrt m\,\delta$ in
+Lemma~\ref{lem:localbounds}. Finally every squared distance
+is a multiple of $1/36$, and $\sqrt{37/36}>1+1/80$.
+\end{proof}

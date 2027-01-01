@@ -1,0 +1,171 @@
+\section{Second-order rigidity for four additions}\label{sec:allsecond}
+
+The example of Proposition~\ref{prop:square} raises a global question.
+Could another maximizer require still larger displacements at the
+same tolerance? We answer this for $d\ge29$.
+The argument uses only containment and the exact count, so we
+state its geometric part separately.
+
+\begin{theorem}\label{th:allsecond}
+Suppose $d\ge8$. Every separated configuration containing $V_d$
+with $2d+4$ points and $2d^2+2d+2+4\ind$ contacts is second-order
+rigid. There are only finitely many such configurations up to
+congruence. Consequently for every $d\ge29$ exponent $1/2$ works
+at $2d+4$ in the sense of Section~\ref{sec:rate}. This is the best
+global exponent in those dimensions which are odd squares.
+\end{theorem}
+
+\begin{proof}
+Use the scale of Proposition~\ref{prop:square}. A violation of
+second-order rigidity would give a smooth path with nontrivial
+initial velocity and all squared contact errors $O(t^3)$.
+As there, fix the poles to order two. For each extra point use
+$v=2x/(|x|^2-1)$ and $R=\sqrt{1+|v|^2}$. At the initial
+configuration each entry lies in $[-1,1]$, and a pole contact
+fixes the corresponding entry to a sign up to $O(t^3)$ along
+the path. Call a position with an interior entry free.
+A contact between two additions requires
+\[
+ R_i+R_j-v_i\cdot v_j=2
+\]
+up to $O(t^3)$. In particular a cap is fixed through order two.
+When $\ind=1$ all four are caps and we are done.
+
+Otherwise the loss of four from $4d+6$ is the number of free
+positions counted with multiplicity plus the number of noncontacts
+among the additions. With $c$ caps this costs at least
+$4-c+\binom c2$. Two additions with one free position each
+cannot touch one another and the same cap by
+Lemma~\ref{lem:companions}. With one cap, one unit of slack
+still leaves such a triangle: either one of three companions has
+an extra free position, or one pair fails to touch. With two caps
+a single missing cap-to-companion contact would still leave a
+triangle at the other cap. Thus the possibilities, specifying
+the free counts and omitting only the stated contacts, are
+\[
+\begin{array}{c|l}
+(0,0,0,1)&\text{all cap pairs absent}\\
+(0,0,1,1)&\text{cap pair and companion pair absent}\\
+(0,0,1,2)&\text{cap pair absent}\\
+(1,1,1,1)&\text{all pairs present}.
+\end{array}
+\]
+
+\paragraph{When a cap occurs.}
+Each point with one free entry $b$ touches a cap. Its equation
+fixes $\sqrt{d+b^2}\pm b$, with nonvanishing derivative, so it
+too is fixed through order two. For the point with two free entries
+write $R=\sqrt{d-1+b^2+c^2}$. Contact with a cap and with the
+one-free-entry point gives two independent affine equations on
+$(R,b,c)$. Indeed both have coefficient one on $R$. If the two
+signs at the free positions agree, the companion's free entry $a$
+is elsewhere. Equality of the constant terms would require
+$\sqrt{d+1}-\sqrt{d+a^2}\pm a$ to be an odd integer by parity of
+the remaining signs. Its absolute value is strictly below one
+since $\sqrt{d+1}-\sqrt{d+a^2}<1-|a|$.
+
+Thus the first and second derivatives lie in the same line of
+directions. A nonzero first derivative would be tangent to the
+graph of $R$, whereas its second derivative must have a nonzero
+normal component by the positive definite Hessian of $R$.
+This excludes a nonzero first derivative.
+
+\paragraph{Four points with one free entry each.}
+Write $b_i$ for these entries and $R_i=\sqrt{d+b_i^2}$. For a
+pair at the same free position the expression
+$R_i+R_j-b_ib_j$ is constant to order two. For different free
+positions the corresponding condition is
+\begin{equation}\label{eq:twoaxes}
+ R_i-\epsilon b_i+R_j-\eta b_j=d-2h_{ij}+O(t^3),
+\end{equation}
+where $\epsilon,\eta$ are the opposite point's signs at the two
+positions and $h_{ij}$ counts disagreements on common ordinary
+positions. Both derivatives in \eqref{eq:twoaxes} are nonzero
+as functions of the respective entries. If more than one position
+occurs, the graph of such pairs is connected. Thus a nonzero
+velocity would require all four speeds to be nonzero.
+
+If a position repeats and a different position occurs, take two
+points at the repeated position and a third elsewhere. Use $b_3$
+as the path parameter, and write primes for differentiation at the
+initial point. The sign $\epsilon$ from point three is
+the same in the two equations, since the repeated position is
+the same. If also the signs from points one and two at the free
+position of point three agree, subtraction gives
+\[
+ (R_1-\epsilon b_1)-(R_2-\epsilon b_2)\in 2\mathbb Z+O(t^3).
+\]
+The two terms initially belong to an open interval of length
+two, hence agree to order two. Strict monotonicity with nonzero
+derivative gives $b_1=b_2+O(t^3)$. But the same-position
+expression now becomes $2\sqrt{d+b_1^2}-b_1^2+O(t^3)$, with
+nonzero derivative in $b_1$ except at zero, where the second
+derivative is nonzero. This is impossible at nonzero speed.
+
+If the signs differ, put $p_i=b_i'$ and
+$R(b)=\sqrt{d+b^2}$. Differentiating \eqref{eq:twoaxes} shows
+$p_1p_2<0$ and
+\[
+ |p_1p_2|=\frac{1-R'(b_3)^2}
+ {|R'(b_1)-\epsilon|\,|R'(b_2)-\epsilon|}
+ \ge\frac{\sqrt{d+1}-1}{\sqrt{d+1}+1}>\frac1{\sqrt d}.
+\]
+For $i=1,2$ we have
+$(\epsilon-R'(b_i))b_i''=R''(b_i)p_i^2+R''(b_3)$.
+Consequently the second derivative of $R_1+R_2-b_1b_2$ is
+\[
+ -2p_1p_2-2R''(b_3)+
+ \sum_{i=1}^2\frac{\epsilon-b_{3-i}}{\epsilon-R'(b_i)}
+ \left(R''(b_i)p_i^2+R''(b_3)\right)>0
+\]
+since $0<R''(b)\le1/\sqrt d$. This too is impossible.
+
+If all positions differ, take any three points. Each of $R_i\pm b_i$
+is the reciprocal of the other times $d$. Let $Z$ be the term from
+point three in the equation against point one. The terms from
+points one and two against point three are therefore
+$X=K_1-Z$ and $Y=K_2-Z'$ to order two, with $Z'=Z$ or $d/Z$.
+Here $K_i>2(\sqrt{d+1}-1)$, the lower endpoint obtained at $|b|=1$.
+The third equation requires $F(X)+G(Y)=K$ to order two, where
+each of $F,G$ is either the identity or $z\mapsto d/z$.
+Clearing denominators gives a polynomial of degree at most two
+in $Z$. It cannot be identically zero. For $Z'=Z$ the two direct
+terms have slope $-2$ in sum, and any reciprocal introduces a
+pole with no cancellation. For $Z'=d/Z$, a direct $X$ term is
+unbounded at infinity and a direct $Y$ term at zero. With two
+reciprocals, coincident poles would require $K_1K_2=d$, which
+is impossible. The denominators are nonzero at the solution.
+Since $Z$ has nonzero speed, a root of order at least three would
+be needed.
+
+Finally suppose all free positions coincide. At the initial point
+\[
+ 2\sqrt{d+1}-1<R_i+R_j-b_i b_j<2\sqrt{d+1}+1,
+\]
+using $\sqrt{d+1}-R_i<(1-b_i^2)/2$ for the lower bound.
+The expressions are integers of one parity and hence equal.
+If $b_i\ne b_j$, subtraction gives
+$b_k=(b_i+b_j)/(R_i+R_j)$ for every other index $k$.
+Hence the remaining two entries agree. Applying the same
+observation to another unequal pair if needed shows that at
+least three entries have a common value $b$.
+
+If $b\ne0$, differentiating on these three pairs forces the three
+pairwise sums of velocities to vanish. Any distinct fourth entry
+is then fixed to first order since the strictly convex function
+$\sqrt{d+x^2}-bx$ takes the same value there and at $b$ and so
+has nonzero derivative there. If $b=0$, all entries vanish.
+The second-order equations are precisely those of
+Proposition~\ref{prop:square}, with $s=\sqrt d$, and force zero
+velocity. This proves second-order rigidity.
+
+For finiteness, keep the core fixed. Every addition touches a pole,
+so the configurations lie in a bounded set. Any limit retains all
+contacts along a subsequence of constant labelled graph. The
+upper count with this core, proved by the loss argument in
+Corollary~\ref{cor:corefour}, allows no
+extra contacts. The limit is therefore second-order rigid as well.
+Local isolation from Section~\ref{sec:rate} excludes infinitely
+many distinct congruence classes. Now apply Theorems~\ref{th:four}
+and~\ref{th:rates} and Proposition~\ref{prop:square}.
+\end{proof}

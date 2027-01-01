@@ -1,0 +1,114 @@
+\section{An independent proof of the value}\label{app:independent}
+
+Here we prove the $2d+2$ formula for $d\ge5$ directly by removing
+vertices of largest current degree. We use only the spectral and
+geometric arguments of Section~\ref{sec:tools} and the cap
+calculation.
+
+When $H[Y]$ has a supercritical component, a useful consequence
+of Lemma~\ref{lem:spectrum} is
+\begin{equation}\label{eq:profile}
+ \sum_{p\in Y}u_p(|z-p|^2-1)=0
+ \quad\text{for every }z\in\R^d,\quad
+ u\in\ker(I-N[Y]).
+\end{equation}
+In fact the sum is independent of $z$ by the two dependence
+identities, and is zero at each point of $Y$ by the kernel equation.
+
+\begin{lemma}\label{lem:paths}
+Suppose the edges have weights in $(0,1]$.
+The second eigenvalue of $P_4$ or $C_4$ is strictly below one.
+If the second eigenvalue of $P_5$ is one, both end edges have
+weight one. If the second and third eigenvalues of $C_6$ are
+one, all its edges have weight one.
+\end{lemma}
+\begin{proof}
+For a bipartite matrix the positive eigenvalues are the nonzero
+singular values of the block $B$ between the two parts. For $P_4$
+and $C_4$ this block is two by two with at most one zero entry.
+Its determinant has absolute value at most one and the singular
+values are distinct because the two rows have positive inner
+product. The smaller singular value is therefore less than one.
+
+For $P_5$ take
+$B=\left(\begin{smallmatrix}a&b&0\\0&c&f\end{smallmatrix}\right)$
+and put $x=1-a^2$, $y=1-f^2$. Then $BB^{\mathsf T}-I$ is
+positive semidefinite and singular, so $b^2\ge x$ and
+\[
+ 0=(b^2-x)(c^2-y)-b^2c^2=-y(b^2-x)-c^2x .
+\]
+This gives $x=y=0$. Deleting any vertex of $C_6$ leaves a $P_5$
+whose second eigenvalue is one by interlacing. Every edge occurs
+as an end edge in one of these paths.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+For $d\ge5$, any $2d+2$ separated points with $e(X)\le3d$
+contain a copy of $V_d$.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. In \eqref{eq:delete} we have $s\le d-1$,
+since $s=d$ would leave $d+2$ mutually touching points.
+Thus $|T|\ge d+3$. By Lemmas~\ref{lem:spectrum}
+and~\ref{lem:sphere} there is a supercritical component $B$ in
+$H[T]$, and $s=d-1$ or $d-2$.
+
+If $s=d-1$, then $e(T)\le3$. Besides its top eigenvalue,
+$N[B]$ must have eigenvalue one. A path with at most three
+vertices and a triangle each have just one positive eigenvalue
+on a nontrivial connected component. For the triangle this follows
+from its positive determinant and zero trace. Hence $B=P_4$.
+All deletions have degree three, so pairs of adjacent vertices
+in $H$ have degree sum at most $6\le d+1$. By \eqref{eq:weight}
+all weights are at most one, contradicting Lemma~\ref{lem:paths}.
+
+If $s=d-2$, there are at most six edges left, and eigenvalue
+one has multiplicity at least two on $B$. This requires a cycle
+of length at least five, since $C_4$ has at most two positive
+eigenvalues. A $C_5$ would touch all $d-1$ remaining points.
+These are affinely independent since their components are
+subcritical, so $I-N$ on them is positive definite and
+\eqref{eq:form} applies. Lemma~\ref{lem:geometry} excludes this.
+We are left with $C_6$ and $d-2$ isolated vertices $A$.
+Again all deletions have degree three, and
+Lemmas~\ref{lem:geometry} and~\ref{lem:paths} force every cycle
+weight to be one.
+
+The Gram matrix of the six points about their centroid is
+\[
+ G_B=\tfrac12(I-N[B])+\tfrac1{12}J .
+\]
+Its nonzero eigenvalues are $3/2,1,1$, as follows from the
+cycle eigenvalues $2\cos(2\pi j/6)$ for $0\le j<6$.
+Thus $B$ has affine dimension three and squared radius $7/12$.
+The unit simplex $A$ has dimension $d-3$ and squared radius
+$(d-3)/(2(d-2))$. Since all cross distances are one, subtracting
+squared distances shows that the two direction spaces are
+orthogonal. The centroid difference is perpendicular to each,
+since each set has constant radius about its centroid.
+The dimensions add to $d$, so the centroids coincide. Now
+\[
+ 0=1-\frac{7}{12}-\frac{d-3}{2(d-2)}
+   =\frac{8-d}{12(d-2)} .
+\]
+It follows that $d=8$.
+
+Take the common centre as origin. Averaging over $A$ gives
+$|z|^2\ge7/12$ for every deleted point $z$, whereas touching
+all of $B$ would give $|z|^2=5/12$. A single miss on $B$ is
+also impossible by \eqref{eq:profile}. Indeed, in cyclic order
+the two vectors
+\begin{equation}\label{eq:hex}
+ \bigl(\cos(\pi j/3)\bigr)_{j=0}^5,\qquad
+ \bigl(\sin(\pi j/3)\bigr)_{j=0}^5
+\end{equation}
+belong to $\ker(I-N[B])$ and have no common zero coordinate.
+The six deleted points therefore miss at least twelve members
+of $B$ counted with multiplicity. Each cycle vertex already has
+two noncontacts and can have at most one more. This allows only six.
+\end{proof}
+
+Consequently any set with $2d^2+1$ or more contacts contains $V_d$.
+By \eqref{eq:cap} both additional points must be caps, and they must
+touch. This gives at most $2d^2+1$, attained precisely when $M_d$
+is integral. Otherwise opposite caps attain the upper bound $2d^2$.

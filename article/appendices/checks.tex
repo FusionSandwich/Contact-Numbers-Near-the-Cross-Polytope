@@ -1,0 +1,60 @@
+\section{Reproducing the exact checks}\label{app:checks}
+
+For the ten-ball upper bound run \texttt{ten.py} with Strachan's
+nine-point value as input. The remaining Python files check
+Section~\ref{sec:ninesingular} (\texttt{rigid.py}, \texttt{cert3.py}),
+Corollary~\ref{cor:fiveconstant} (\texttt{audit.py}) and the tables
+and constructions of Sections~\ref{sec:twentyeight} and
+\ref{sec:eighteenseven} (\texttt{tables.py}). Use Python 3.12
+with assertions enabled. The ten-point exclusion has also been
+independently reimplemented and completely replayed in JavaScript
+(\texttt{proofs/release-audit/verify\_v6\_low\_dimensions.mjs});
+it rejects all 9,198 completed adjacency arrays using the circle
+and graph tests alone, with a separate exact lower witness.
+
+The earlier program \texttt{checks/run\_checks.py} checks the rotation parameters of Lemma~\ref{lem:prism}
+and the 36 pairs of candidates in Section~\ref{sec:circle}.
+It verifies the repeated path coordinates and the hybrid conditions
+in dimensions five and six, the distances of $\Exc$, the touching
+caps in dimension eight, and the six-cycle Gram spectrum in
+Appendix~\ref{app:independent}. It also tests the mirror substitutions
+of Appendix~\ref{app:previous} on rational examples.
+
+For a separate check on Section~\ref{sec:rigidity}, form one row
+per contact $i<j$ in lexicographic order. Place $x_i-x_j$ in the
+five columns of $i$, its negative in the five columns of $j$, and
+zeros elsewhere. For the five completions multiply the coordinates
+by $\sqrt2$ and work in $\mathbb Q(\sqrt6)$. List the pairs in
+axis order with positive vertex before negative, followed by the
+two added points. For two caps use the all-positive word and
+negate its initial $h$ signs for the second cap. In the hybrid
+negate just the initial sign of the cap and use
+\eqref{eq:hybrid-sol} for the other point. For $\Exc$ multiply
+\eqref{eq:exception} by $10\sqrt2$ and use the three pairs, $P,Q$,
+then the words $+++,+--,-+-,--+$ in that order.
+
+Determine contacts in exact arithmetic before reducing modulo 101.
+The map $\sqrt6\mapsto39$ is valid since $39^2\equiv6\pmod{101}$
+and the coordinate denominators are invertible. In the transpose
+of the resulting matrix select the leftmost pivot columns by
+elimination. Keep the corresponding rows of the original matrix
+and use the same rule to select columns. The six resulting
+$45$ by $45$ minors have determinants
+\[
+ \begin{array}{c|cccccc}
+ \text{type}&h=2&h=3&h=4&h=5&\text{hybrid}&\Exc\\ \hline
+ \det\bmod 101&8&8&64&43&36&49 .
+ \end{array}
+\]
+For instance, for $\Exc$ the zero-based row indices are $0$ through
+$44$ and the column indices are $0$ through $38$ followed by
+$40,41,42,45,46,51$. Each nonzero residue certifies a real rank
+of at least 45. The fifteen independent trivial motions give the
+matching upper bound.
+
+
+The optional JavaScript checker for
+Sections~\ref{sec:three_constructions}--\ref{sec:three_trees}
+checks the coordinates, the $495$ eight-subset systems in
+dimension five, two subset counts and the deletion table.
+It also tests planted invalid inputs.

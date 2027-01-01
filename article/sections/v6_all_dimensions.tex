@@ -1,0 +1,301 @@
+\section{The four-addition contact maximum in every positive dimension}
+\label{sec:v6-four-all}
+Let \(f_d(n)\) denote the maximum number of unordered unit-distance pairs
+in an arbitrary \(n\)-point set in \(\mathbb R^d\) at mutual distances at
+least one. Write \(\eta_d=1\) if \(d+1\) is an odd square and \(0\)
+otherwise.
+
+\begin{theorem}[Four additions in every positive dimension]\label{th:v6-all-four}
+For positive integer \(d\),
+\[
+f_d(2d+4)=\begin{cases}
+5,14,25,42,64,89,117,150,& d=1,\ldots,8\text{ respectively},\\
+2d^2+2d+2+4\eta_d,&d\ge9.
+\end{cases}\label{eq:v6-all-four}
+\]
+\end{theorem}
+The upper bound is unrestricted. Some dimensions use exact finite
+computations as constituent parts of the mathematical proofs. The
+statement concerns contact counts, not a classification of equality
+configurations. The finite computations and their mathematical hypotheses
+are detailed in the supplement. The proof below explains how the
+dimension ranges fit together.
+
+\subsection{Normalization and lower bounds}
+For \(n=2d+4\), normalize the distance threshold to \(\sqrt 2\).
+The matrix
+\[
+ M_{ij}=1-\tfrac12\|x_i-x_j\|^2
+ =1-\tfrac12\|x_i\|^2-\tfrac12\|x_j\|^2+x_i\cdot x_j
+\]
+has rank at most \(d+2\), diagonal one and negative off-diagonal
+entries precisely on the noncontact graph. On the coefficient
+hyperplane \(\sum_i z_i=0\), its quadratic form is
+\(\|\sum_i z_i x_i\|^2\), so its negative index is at most one.
+If it has a negative direction, every kernel vector has sum zero.
+The unit-distance normalization used in other proof modules is
+equivalent after replacing each $x_i$ by $x_i/\sqrt2$ and using entries $1-\|x_i/\sqrt2-x_j/\sqrt2\|^2$.
+Every strict improvement on the high-dimensional formula has at
+most \(5d+3-4\eta_d\) noncontacts. The lower witnesses in the
+large-dimensional modules use the signed poles and the cap/companion
+construction; their arithmetic and provenance are retained.
+
+For \(d=9,10\), an alternative rational witness is simple. In addition
+to the \(2d\) signed coordinate poles, take four vectors
+\(x^{(i)}=hv^{(i)}\), \(i=1,2,3,4\), whose words are \(+1\) except
+coordinate \(i\) equal to \(-1\) and an interior entry.
+In dimension nine, coordinate 9 is zero and \(h=1/2\); in dimension
+ten, coordinate \(4+i\) is \(1/6\) and \(h=6/13\).
+Each additional point contacts \(d-1\) poles and all other
+additional points. Every squared distance is rational and at least
+two. The count is \(2d(d-1)+4(d-1)+6=2d^2+2d+2\).
+The supplied exact checker tests every distance.
+
+\subsection{Classical and small-dimensional cases}
+Increasingly order a separated set on the line. Only consecutive pairs
+can contact, giving \(f_1(n)=n-1\). Harborth's planar theorem \cite{Harborth} gives
+\(f_2(n)=\lfloor3n-\sqrt{12n-3}\rfloor\); these are classical inputs,
+not claims of novelty. In three dimensions use the exact ten-point
+exclusion from Theorem~\ref{th:ten}, whose 9,198 complete adjacency
+arrays fail before distance propagation. In dimension four the
+corrected finite enumeration \cite{FiniteCompanion} leaves four arrays at the 23-miss
+budget; the axial-reflection and parallel-square-plane contradictions
+exclude them. In particular the obsolete inward-rounded filter is
+not used. The d5 affine-support enumeration has two Petersen-geometry
+survivors, excluded by the incompatible added-point contact; d6 has
+none. The corresponding exact lower witnesses give 42,64,89.
+Dimensions seven and eight use the separate analytical upper proofs
+in Theorems~\ref{th:seven} and~\ref{th:eight}, including the nested deletion, exterior-column
+and weighted-simplex arguments, with attaining counts 117,150.
+These cases must not be extrapolated from the high polynomial.
+
+\subsection{One joint upper proof in dimensions nine and ten}
+\label{subsec:v6-nine-ten}
+If an improving packing contains the signed poles, an outsider has
+\(h=(\|x\|^2-1)/2>0\), \(v=x/h\) and
+\(\|v\|_\infty\le1\). It has \(h^{-1}=\sqrt{1+\|v\|^2}-1\).
+Two all-sign words cannot contact: their dot product is integral
+whereas the necessary value \(2\sqrt{d+1}-2\) is irrational.
+With \(c\) caps among four outsiders, at least
+\(4-c+\binom c2\) further losses occur beyond \(5d\). A loss not
+exceeding three forces \(c=1\) or 2, and a contacting triangle
+containing one cap and two one-interior words. This contradicts Lemma~\ref{lem:companions}, since $d+1$ is
+nonsquare in both dimensions.
+
+For a no-core configuration, persistence of a negative direction
+after fewer than \(d\) original deletions follows from the
+critical-sphere analysis in the joint proof. A positive null vector
+of a singular positive-semidefinite block defines the critical
+sphere by the weighted-barycentre identity. Including all original
+labels on that sphere, if \(i<d\) labels are outside, and \(q\)
+singular components have combined order \(u\), then
+\[
+ q\ge d+4-i,\qquad 2q\le u\le n-i,\qquad e\ge iq+u-q .
+\]
+Counting also the noncontacts among the remaining $n-u$ points
+gives $e\ge(i-1)q+d+3$, since a contact clique has size at most $d+1$.
+The inequalities force $i\ge4$, with a core at $i=4$.
+For $5\le i\le d-2$ the bound $e\ge(i+1)(d+4-i)$
+exceeds the budget except at $(d,i)=(9,5),(9,7)$, where equality
+is necessary. Equality forces pairs and isolated labels on orthogonal
+axes spanning the space. Each outsider touches all isolated labels
+and one pole of each pair, and all outsiders must touch one another.
+Their coordinates have common modulus $a>0$ with $9a^2=1+2a$.
+A mutual contact would require Hamming distance $1/(2a^2)$,
+which is irrational.
+At $i=d-1$ the joint proof first excludes the cases of zero or
+one singular block larger than a pair by comparing sign distances
+and the midpoints of paired outsiders. With several larger blocks,
+the weighted covariance argument for the perfect outsiders gives
+a projection which is either the identity or
+rank-one deficient. In the former case the larger singular
+blocks must be cliques, contradicting their tree budget. In the
+latter case the actual omission gradients and disjointness force
+stars, and their joint probabilities and leaf dot-product bound
+give the contradiction. The full sphere equality and projection
+arguments are Sections 1--2 of the accompanying joint proof.
+They are Euclidean statements on the original labels, not
+hypotheses on abstract support graphs.
+
+A reduced matrix state has a negative direction, a strictly
+positive functional on whose kernel it is positive semidefinite,
+nullity at least \(\mu\), and persistence under fewer than
+\(\mu-2\) remaining-label deletions. The minimizing lift under
+a positive-definite Z-matrix pivot is nonnegative, preserving
+the positive functional, signed inertia and nullity.
+Physical deletion consumes one level, but such a pivot does not.
+At levels \(\mu\ge5\), suppressing leaves and degree-two paths
+and pivoting positive-definite cut sides yields a biconnected
+graph of minimum degree three. For its order \(b\), excess
+\(c=e-b\), and maximum degree \(\Delta\), we have
+\[
+ b\le2c,\quad\Delta\ge2+\lceil2c/b\rceil,\quad
+ c_{\rm child}\le c-\Delta+1.
+\]
+The finite envelope closes downward in order and excess.
+Triangular minors and signed minimal-support kernel constraints
+are necessary filters. They retain every physically possible graph.
+
+The exact base census counts \(28,663,618,041,282\) labelled
+graphs independently by residual degree demands and binomial
+multiplicities, comparing with \(b!/|\operatorname{Aut}G|\) over
+18,318 distinct representatives; of these 17,487 are biconnected
+and 414 survive the necessary rank tests. The induction
+chooses a maximum-degree vertex with the fewest cubic neighbors.
+For its reduced child \(H\), let \(L=c-\Delta+1-c_H\).
+A checked guard ensures \(L\le2\); otherwise it aborts unless
+at most two labels could have been removed, which itself proves
+the same loss bound. The inverse operations are therefore only
+subdivision, triangle attachments and pendant restoration.
+Degree caps and spent loss are tracked. Every necessary incidence
+choice is tried, and canonical graph strings are checked against
+actual adjacency-preserving permutations. Signatures are used
+only as invariant necessary membership tests; collisions retain
+additional candidates. All details of the finite induction are
+Sections 3--5 of the joint source. The recorded list sizes, including an independently implemented
+breadth-first lift from the mathematical text, are:
+\begin{center}\small
+\begin{tabular}{r|rrrrrrrr}
+Level&5&6&7&8&9&10&11&12\\\hline
+Basic&414&97,197&212,894&7,509&92&12&3&0\\
+Rooted&414&68,250&209,370&7,507&92&12&3&0\\
+Independent&414&68,249&209,370&7,507&92&12&3&0
+\end{tabular}
+\end{center}
+The Basic and Rooted computations share one lifting implementation.
+The separate implementation uses exact canonical membership and
+both greedy rank tie orders; all 28 loss-guard records are zero.
+It shares the trusted nauty/geng library but not the original lift code.
+Its stronger triangular-minor filter removes one additional rooted
+level-six graph. The independent base census is a further control. The three
+level-eleven graphs are identical in the recorded lists, and the
+level-twelve list is empty. A separate fail-closed checker verifies
+all terminal contradictions and both lower witnesses exactly.
+In the positive-functional rank test a forbidden nonnegative null
+vector is a vector of the principal matrix after all neighbors of the
+vertex have been deleted, not necessarily of the original state;
+the preserved functional excludes it in that reduced state.
+
+At level eleven the three terminal graphs \(H_s\), \(s=0,1,2\),
+have \(21+s\) vertices and 48 edges. Each has nine independent
+points and twelve three-point lines in four classes of three;
+two lines of distinct classes meet in exactly one point, each
+point meets one line of each class. Each class is a triangle,
+except for \(s\) special replacements by three spokes.
+In dimension ten, deleting any maximum-degree vertex $v$ and
+reducing must leave 48 edges. Thus the parent has at least
+$48+\Delta$ edges on at most 24 vertices, so $\Delta>4$.
+The bound of 53 forces $\Delta=5$ and leaves no edge for
+a further suppression. Nor can deletion create isolates, by
+minimum degree three. All such children are the same $H_s$ up
+to isomorphism, since their order fixes $s$.
+
+Suppose restoring $v$ promotes $x$ centres and $y$ points.
+Exactly $s-x$ vertices remain cubic, and no degree-five vertex
+can be adjacent to a cubic vertex, since its deletion would
+leave degree two. Each degree-five vertex therefore has exactly
+$x$ neighbours of degree four to restore the $s$ cubics upon
+deletion. Each ordinary line has two degree-five triangle
+neighbours and hence contains $3-x$ promoted points. Counting
+incidences gives
+\[
+ (4-s)y=3(4-s)(3-x),\qquad y\le5-x,\qquad x\le s\le2.
+\]
+Thus $x=s=2$ and $y=3$. The neighbours of $v$ are independent,
+whereas an ordinary line belongs to a triangle. Their deletions
+give different triangle counts, a contradiction. This argument
+only needs coverage through level eleven.
+
+In dimension nine only \(H_0,H_1\) fit. All 48 available edges survive reduction. Each connected suppression or cut-side pivot would remove an edge, so the only omitted vertices are isolates. Restore an isolate
+for \(H_0\). Pivot the nine points and the isolate or spoke
+centre: an identity pivot of order ten. The twelve-line
+Schur matrix has rank at most one and strictly negative
+off-diagonal entries, so it is \(-uu^\mathsf T\) for positive
+\(u_i\). At any point the four incident magnitudes divided by the corresponding $u_i$ are positive with all pair products one, by uniqueness of the common point. They therefore equal one, as do the three analogous ratios for the spokes. Every point-line incidence magnitude equals \(u_i\);
+the diagonal equations give \(u_i^2=1/2\) on ordinary lines
+and \(1/3\) on special lines. Euclidean rank eleven additionally
+forces \(My=\mathbf1\) to be soluble with
+\(\mathbf1^\mathsf T y=0\), by factoring
+\(M=XBX^\mathsf T\) with rows \((1,x_i^\mathsf T,\|x_i\|^2)\)
+and \((B^{-1})_{11}=0\).
+Transformed line right-hand sides are \(1+3u_i\) or
+\(1+4u_i\). In \(H_1\), their proportionality to \(u\)
+would imply \(3+\sqrt2=4+\sqrt3\), impossible.
+In \(H_0\), the equation instead gives
+\(\mathbf1^\mathsf T y=10-(3+\sqrt2)^2<0\), impossible.
+This rules out both configurations and completes the joint count
+argument using the reproduced finite coverage.
+
+\subsection{Eleven, twelve, and the middle interval}
+In dimension eleven the lower construction consists of 22 poles,
+three cap words with negative masks of size three, pairwise
+intersection one and no triple intersection, and the one-interior
+companion. Its contact count is \(220+33+10+3=266\).
+A strict improvement reduces to 58 original misses. The final
+argument on the graphs obtained by deleting original vertices excludes
+all profiles except three to five cubics and one or two sixes.
+The joint local third-moment proof eliminates the original
+profiles \(103\)--\(105\), \(203\)--\(205\), \(603\)--\(605\)
+on 218 exact rectangles and 87,019 row-sum strips.
+The nine profile checks are listed in the supplement.
+In dimension twelve, 315 contacts require 63 misses; the sixes
+form a clique of size at most five, and each degree-six deletion
+child has 57 misses, maximum five and order at least 24 under
+the inherited guards. The paired-path argument prices both ends
+of the original length-three paths, couples this budget to
+weighted rank and variance and yields the strictly impossible
+score below 161. All 52 continuous weight domains are covered.
+The actual construction gives 314. The geometric arguments and
+exact certificate are included in the corresponding supplements.
+
+The middle-dimensional recurrence and
+physical negative-component and degree-suppression argument
+force the necessary core at strict budget in \(13\le d\le23\);
+the independent free-Schur route for \(15\le d\le18\) also
+gives those values. The supplement gives the recurrence and the finite inequalities.
+
+\subsection{High and exceptional dimensions}
+The high-dimensional argument establishes the common-cap upper
+and lower prescription for every \(d\ge27\), as well as \(d=24\).
+The strengthened branch-suppression inequality in no-core
+counterexamples with $d\ge12$ and $B\le4$,
+\[
+ e_{\mathrm{inc}}(A)\le5|A|+B+2
+ \quad (|A|\le d-8,\ e\le5d+B),
+\]
+implies core containment at $e\le5d+3$ in $d=25,26$.
+For the incidence inequality see Sections 1--3 of
+\texttt{proofs/d25-26-global/Report.md}. Here is the final step
+in the notation of Section~\ref{sec:fouradd}. Set $B=3$.
+Three successive degrees at least seven would exceed the allowance
+five. After two maximum-degree deletions the maximum is thus at most
+six, and the boundary threshold is now $r=d$. If the maximum is at
+most five, connected subsets in a closed neighbourhood have boundary
+at most $20<r$, leaving no large rows despite $E>0$. Otherwise at most three excess edges remain.
+For a connected subset of $b\le6$ neighbours omitting the centre,
+count the centre only once to bound the boundary by $3b+5\le23$.
+For the centre and $b\le5$ leaves the bound is $3b+9\le24$.
+Thus a large row needs all six weights, so $c_i=5$ and $e_i\le1/5$.
+Four independent large rows would exceed the remaining allowance.
+The closed neighbourhoods of a maximal independent set therefore
+cover at most 21 large rows. Hence $E\le21/5$ and $\lambda<2$,
+whereas \eqref{eq:concentration} gives $5\le U/E\le f(\lambda)<21/5$.
+All incidence tests here use at most nine original labels.
+The completion step uses Lemma~\ref{lem:companions} and the construction in Section~\ref{sec:fouradd}.
+This exhausts the dimension partition of \eqref{eq:v6-all-four}.
+
+\subsection{Equality, stability and scope}
+The additional exact values do not by themselves extend the
+four-addition stability theorem below \(d=29\).
+Additional equality containment is available at some dimensions;
+lowering that stability cutoff requires checking each equality
+type and recovery hypothesis separately. The new nine--ten and
+eleven--twelve modules settle the value alone, not all equality
+classes. The offset-three formula for \(d\ge6\) is
+\(2d^2+d+1+2\eta_d\), with small-dimensional exceptions
+\(4,12,21,37,57\) for \(d=1,\ldots,5\). Offset one and two,
+general \(2d+k\) and population regimes \(3d+k,4d+k,5d+k\)
+are separate claims, not deductions from the four-addition value.
+The finite problem is distinct from the unrestricted asymptotic
+Erd\H{o}s 1084 question.
+

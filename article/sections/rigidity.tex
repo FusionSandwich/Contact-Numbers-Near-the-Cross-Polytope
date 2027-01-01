@@ -1,0 +1,83 @@
+\section{Infinitesimal rigidity}\label{sec:rigidity}
+
+Give each point $x$ a velocity $v_x$. An infinitesimal motion of
+the contact framework satisfies
+\begin{equation}\label{eq:motion}
+ (x-y)\cdot(v_x-v_y)=0\qquad\text{whenever $x,y$ touch}.
+\end{equation}
+It is trivial if $v_x=b+\Omega x$ for a single vector $b$ and
+skew-symmetric matrix $\Omega$. We prove that all motions of
+the maximizers are trivial. Throughout this section lengths are
+multiplied by $\sqrt2$, which leaves \eqref{eq:motion} unchanged.
+
+\subsection{Fixing the antipodal pairs}
+Both kinds of configuration contain pairs $\pm e_i$, $1\le i\le k$,
+with all contacts between different pairs. Here $k=d$ or $k=3$.
+Write $U=\operatorname{span}\{e_1,\ldots,e_k\}$, $F=U^\perp$ and
+$v_{s e_i}=c_i+s a_i$ for $s=\pm1$. Comparing coefficients of
+$1,s,t,st$ in \eqref{eq:motion} for $se_i,te_j$ with $i\ne j$ gives
+\[
+ \begin{split}
+ e_i\cdot a_i+e_j\cdot a_j&=0,\qquad
+ e_i\cdot a_j+e_j\cdot a_i=0,\\
+ e_i\cdot(c_i-c_j)&=e_j\cdot(c_i-c_j)=0 .
+ \end{split}
+\]
+Since $k\ge3$, all $e_i\cdot a_i$ vanish. Hence the map
+$e_i\mapsto a_i$ extends to a skew-symmetric map on $\R^d$.
+Indeed its $U$ block is skew-symmetric and its $F$ components
+specify the opposite block by negative transposition. Subtracting
+this rotation leaves velocity $c_i$ at both ends of pair $i$.
+All $c_i$ have the same projection on $U$.
+
+When $k=d$ a translation now fixes all pairs. When $k=3$ we
+have the two independent vectors $P,Q\in F$ in \eqref{eq:exception},
+rescaled as above. For $x=P,Q$, adding and subtracting the contact
+equations with $\pm e_i$ shows
+\[
+ x\cdot c_i=x\cdot v_x,\qquad e_i\cdot c_i=e_i\cdot v_x .
+\]
+Because $P,Q$ span $F$, the projections of the $c_i$ on $F$ also
+agree. Again subtract a translation to fix every pair. We then
+have $v_P,v_Q\in F$, perpendicular to $P,Q$ respectively.
+
+\subsection{The cap and the hybrid}
+If a point touches $d$ fixed, affinely independent points and is
+off their affine hyperplane, its velocity vanishes. Indeed the
+$d$ contact directions span $\R^d$. This fixes each cap, since
+its facet has equation $\sigma\cdot x=1$ and
+$\sigma\cdot p=d/(\sqrt{d+1}-1)>1$ in our scale.
+
+For a hybrid, the fixed points $e_1,\ldots,e_{d-1},p$ are affinely
+independent since $p_d\ne0$. Their common contact locus includes
+both $e_d$ and the second added point $z$ of \eqref{eq:hybrid-sol}.
+Every fixed point therefore lies on the perpendicular bisector
+of $e_d,z$. This is exactly their affine hyperplane, so $z$ is
+off it. The same argument fixes $z$.
+
+\subsection{The four remaining points of the exception}
+Subtract a rotation in the plane $F$ to make $v_P=0$, keeping
+the antipodal pairs fixed. Write
+\[
+ r=\tfrac12 e_4+e_5,\qquad
+ z=Z_\sigma=\tfrac12\sigma+r,\qquad
+ v_z=u_\sigma+w_\sigma\quad(u_\sigma\in U,\ w_\sigma\in F),
+\]
+identifying a sign triple with its vector in $U$.
+Put $\lambda_\sigma=z\cdot v_z$. Contact with the three fixed
+points $\sigma_i e_i$ gives
+$\sigma_i(u_\sigma)_i=\lambda_\sigma$, so
+$u_\sigma=\lambda_\sigma\sigma$.
+Now the contact between $Z_\sigma$ and $Z_\tau$ gives
+\[
+ 0=\tfrac12(\sigma-\tau)\cdot
+       (\lambda_\sigma\sigma-\lambda_\tau\tau)
+   =2(\lambda_\sigma+\lambda_\tau),
+\]
+since $\sigma\cdot\tau=-1$ for distinct triples.
+The triangles of the tetrahedron force all four scalars to vanish.
+Thus $w_\sigma$ is perpendicular to $r$, and the contact with $P$
+also makes it perpendicular to $P$. These two vectors span $F$,
+so every $Z_\sigma$ is fixed. Finally $v_Q$ is perpendicular to
+$Q$ and, by any one of these four contacts, to $r$. Hence $v_Q=0$.
+This proves infinitesimal rigidity in every case.

@@ -1,0 +1,129 @@
+\section{Explicit bounds for recovering contacts and positions}\label{sec:explicit}
+
+There are two different tolerances here. A gap between lengths
+suffices to read off the neighbours of a known arrangement. If
+only the \emph{number} of short pairs is given, we must first
+show that a nearby maximizing arrangement exists. We give bounds
+for both problems. All errors below refer to unit contacts.
+
+\subsection{Local estimates}
+Use $D,Q,S$ from Section~\ref{sec:rate}. Write $m$ for the number
+of edges, $B=\sqrt{2n}$ and $\beta>0$ for a lower bound on the
+least positive singular value of $D$. Write $K=S\cap\ker D$ and
+$\Pi$ for orthogonal projection onto $(\operatorname{im}D)^\perp$.
+After least-squares alignment, write $z\in S$ for the displacement,
+$\rho=\|z\|_2$ and $\xi=\|Dz+Q(z)\|_2$.
+
+\begin{lemma}\label{lem:localbounds}
+If $K=0$, then $\xi\ge\beta\rho/2$ for $\rho\le\beta/(2B)$.
+If $0<\kappa\le B$ satisfies
+\[
+ \|\Pi Q(u)\|_2\ge\kappa\|u\|_2^2\quad(u\in K),
+\]
+then $\xi\ge\kappa\rho^2/2$ for $\rho\le\kappa\beta/(16B^2)$.
+\end{lemma}
+
+\begin{proof}
+The bilinear form polarizing $Q$ has norm at most $B$.
+Indeed $\max_{ij}|z_i-z_j|\le\sqrt2\|z\|_2$, and the sum of
+squared differences over all unordered pairs is at most
+$n\|z\|_2^2$ by centring. This proves the first estimate.
+For the second, suppose $\xi<\kappa\rho^2/2$. Write $z=u+w$
+with $u\in K$, $w\perp K$. Then
+\[
+ \|w\|_2\le(\xi+B\rho^2)/\beta\le2B\rho^2/\beta
+ \le\kappa\rho/(8B).
+\]
+But $\kappa(\rho^2-\|w\|_2^2)\le\xi+2B\rho\|w\|_2$ by projection
+and polarization, a contradiction.
+\end{proof}
+
+\subsection{Conditioning of the classified arrangements}
+Put $r=\sqrt{d+1}$ and let $\gamma$ denote the minimum noncontact
+length minus one.
+
+\begin{theorem}\label{th:conditioning}
+For $n=2d+2$, $d\ge5$, or $n=2d+3$, $d=5$ or $d\ge8$, every
+maximizer has
+\[
+ \gamma\ge g=\frac1{100r^3}.
+\]
+For those containing $V_d$ one may take
+$\beta=1/(10\sqrt d)$, improved to $1/4$ if all additions are
+caps. When a companion occurs the least positive singular value
+is at most $10/\sqrt d$. For the two exceptional configurations
+in dimension five one may take
+$\beta=10^{-k}(2\sqrt m)^{1-k}$ with $k=5n-15$.
+\end{theorem}
+
+\begin{proof}
+In coordinates $Y$ scaled by $\sqrt2$, write
+$(\mathcal L w)_{ij}=(Y_i-Y_j)\cdot(w_i-w_j)$, so
+$D=\sqrt2\mathcal L$ on the same velocity vectors. In the two
+exceptional cases use \eqref{j3:exception}, adjoining $-e_5$
+for thirteen points. The gap follows by inspection. The matrix
+$10\mathcal L$ is integral of rank $k$ by rigidity and full
+affine span. An order-$k$ minor of $\mathcal L$ has modulus
+at least $10^{-k}$, hence so does the product of its nonzero
+singular values by Cauchy--Binet. Its Frobenius norm is $2\sqrt m$.
+
+In the other cases use $c=1/(r-1)$ and \eqref{j3:hybrid}.
+For nonintegral $M_d$ its distance from the integers is at least
+$1/(10r)$: compare $r$ with the nearest member of
+$(d+2)/2+\mathbb Z$ by taking squares, which differ by at least
+$1/4$. A noncontact between caps therefore has squared length
+exceeding one by at least $1/(10rM_d)$, also valid in the
+integral case. The squared excess for opposite poles is one,
+and for an unmatched pole opposite a contact it is $2c$ or $2a$.
+The companion has $a\ge c$ by $1+2a\le da^2$.
+On its free axis the smaller excess is $a(1-|u/a|)$.
+Here $u/a=(d/L-L)/2$ decreases from one to minus one on
+$[r-1,r+1]$ with slope at most $-1/2$, and
+$L=r-1+2(M_d-\lfloor M_d\rfloor)$. This proves the gap bound
+upon converting back to lengths, since all lengths are below
+four ($a\le1/(\sqrt d-1)$).
+
+Let $E=\|\mathcal L w\|_2$. By subtracting trivial velocities
+we may write pole velocities as $b_i\pm A_i$, where $(b_i)_i=0$
+and the matrix $A$ of columns $A_i$ is symmetric. Sum the four
+squared residuals for each pair of axes by orthogonality of the
+four sign characters. This gives
+\[
+ E^2\ge4\left(\sum_i|b_i|^2+2\sum_{i\ne j}A_{ij}^2
+ +(d-2)\sum_i A_{ii}^2+(\tr A)^2\right).
+\]
+Indeed the constant term is $A_{ii}+A_{jj}$, the mixed
+coefficient is $-2A_{ij}$ and the other coefficients are
+$-(b_j)_i,-(b_i)_j$. The combined norm $U$ of pole velocities
+is therefore at most $E/\sqrt2$. At a cap $p$, the rows
+$p-\sigma_i e_i$ have Gram matrix $I+\one\one^T$. The velocity
+there has norm at most $E+\sqrt2 U\le2E$.
+
+At a companion $x$ use its $d-1$ pole rows and the row $x-p$
+to one cap. The pole rows have Gram matrix $G=I+\one\one^T$.
+The last column above the diagonal is $b=\one-2c\one_H$,
+where $H$ is the negative mask of size $h=\lfloor M_d\rfloor$.
+Since $G^{-1}=I-\one\one^T/d$,
+\[
+ 2-b^TG^{-1}b=(r-2ch)^2/d,\qquad
+ 1\le r-2ch<1+2c,\qquad
+ \|G^{-1}b\|_2\le1/\sqrt d+2c\sqrt h\le2 .
+\]
+The velocity component in the span of the pole rows has norm
+at most $2E$ as before. Subtract the combination with coefficients
+$G^{-1}b$ from the last equation. Its new right hand side has
+modulus at most $E+2\sqrt2 E+2(2E)\le8E$, and the remaining
+row has length at least $1/\sqrt d$. Hence the velocity at $x$
+has norm at most $9\sqrt d E$. Summing squares gives the stated
+lower bounds since subtracting the optimal trivial velocity can
+only reduce this norm.
+
+Conversely give only $x$ a unit velocity normal to the pole rows.
+There are at most two cap rows, with normal components of
+magnitude $(r-2ch)/\sqrt d$, so the $D$-norm is at most
+$5/\sqrt d$. A trivial field $b_0+\Omega Y$ has squared norm
+$2d|b_0|^2+2\|\Omega\|_F^2$ on the poles. Its value at $x$
+has norm at most $\sqrt2$ times this pole norm by $|x|^2<3$
+and Cauchy--Schwarz. Thus the test velocity has distance at
+least $1/\sqrt3$ from the trivial fields, proving the upper bound.
+\end{proof}

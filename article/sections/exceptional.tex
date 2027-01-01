@@ -1,0 +1,44 @@
+\section{The exceptional set in \texorpdfstring{$\R^5$}{dimension five}}
+\label{sec:exceptional}
+
+Let $\Sigma$ consist of the four triples of signs with product one.
+The exception $\Exc$ in Theorem~\ref{th:contain} consists of the
+following twelve points in the original unit of length.
+\begin{equation}\label{eq:exception}
+ \begin{aligned}
+ A_i^\pm&=\frac{\pm e_i}{\sqrt2}\quad(1\le i\le3),&
+ P&=\frac{e_4}{\sqrt2},\qquad
+ Q=\frac{-3e_4+4e_5}{5\sqrt2},\\
+ Z_\sigma&=\frac{(\sigma_1,\sigma_2,\sigma_3,1,2)}{2\sqrt2}
+ \quad(\sigma\in\Sigma).
+ \end{aligned}
+\end{equation}
+Any two words in $\Sigma$ differ in two positions, so the four
+$Z_\sigma$ form a regular tetrahedron of edge one. Each touches
+both $P$ and $Q$ and the three points $A_i^{\sigma_i}$.
+Each of $P,Q$ touches all six $A_i^\pm$.
+
+\begin{table}[htbp]
+\centering
+\caption{All edges of the noncontact graph of $\Exc$.}
+\label{tab:exception}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Endpoints & Indices & Number & Squared distance\\
+\midrule
+$A_i^+, A_i^-$ & $1\le i\le3$ & 3 & $2$\\
+$Z_\sigma,A_i^{-\sigma_i}$ & $\sigma\in\Sigma$, $1\le i\le3$ & 12 & $2$\\
+$P,Q$ & & 1 & $8/5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining distances follow by squaring the differences in
+\eqref{eq:exception}, giving Table~\ref{tab:exception}. There are
+$66-16=50$ contacts, as required. Neither $P$ nor $Q$ has a point
+at distance $\sqrt2$, so neither could be in a copy of $V_5$.
+The remaining ten points have fifteen noncontacts, whereas $V_5$
+has five. This proves that $\Exc$ is distinct from every completion
+in Section~\ref{sec:completion}. Since $1<M_5<2$, the four cap
+pairs and one hybrid there give five other types. This completes
+the proof of Theorem~\ref{th:list}.

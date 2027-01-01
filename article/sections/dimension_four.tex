@@ -1,0 +1,130 @@
+\subsection{Ten points in four dimensions}\label{sec:four}
+Suppose $d=4$ and $e(X)\le12$. The cap calculation excludes $V_4$,
+since $M_4$ is nonintegral. Deleting any point leaves at least
+nine noncontacts by the value and uniqueness for nine points in
+Appendix~\ref{app:previous}. Indeed, equality at eight noncontacts
+would already exhibit $V_4$. Thus the maximum degree is at most
+three.
+
+In \eqref{eq:delete} we have $s\le3$, since four deletions
+would leave six mutually touching points. There are at least
+seven points left, so Lemmas~\ref{lem:spectrum} and~\ref{lem:sphere}
+force a supercritical component $B$ in $H[T]$. Thus $s=2$ or $3$.
+For $s=3$ at most three edges remain, and $B$ needs two positive
+eigenvalues. This forces $P_4$, since smaller paths and a triangle
+have only one positive eigenvalue (a triangle has positive
+determinant and trace zero). For $s=2$ at most six edges remain,
+and $B$ needs eigenvalue one twice below its largest eigenvalue.
+Only a cycle of length at least five can do this, since a bipartite
+four-cycle has at most two positive eigenvalues. A five-cycle would
+touch the three other points, which are affinely independent by
+\eqref{eq:form} and subcriticality. Lemma~\ref{lem:geometry} excludes
+this. We are left with $C_6$ and two isolated vertices or $P_4$ and
+three isolated vertices. In both cases all deleted degrees are three.
+
+\subsubsection{Two triangles on a sphere}\label{sec:prism}
+For the six-cycle, the isolated vertices form a unit segment.
+All six points touch both endpoints. They lie on a sphere of
+squared radius $3/4$ in a perpendicular three-space. Their
+contact graph is the complement of $C_6$, a triangular prism.
+Upon normalizing to the unit sphere, the contacts have inner
+product $c=1/3$.
+
+\begin{lemma}\label{lem:prism}
+For $c=1/3$, six unit vectors in $\R^3$ with pairwise
+inner products at most $c$ cannot have inner product $c$ on
+every edge of a triangular prism.
+\end{lemma}
+\begin{proof}
+Write the two triangles as $a_1,a_2,a_3$ and $b_1,b_2,b_3$, with
+$a_i\cdot b_i=c$. They have the same positive definite Gram matrix
+$G=(1-c)I+cJ$. Hence $b_i=Ra_i$ for an orthogonal $R$.
+Set $\epsilon=\det R$ and let $\epsilon R$ have unit rotation
+axis $n$ and rotation cosine $h$. The matching equations are
+\[
+ c=\epsilon\bigl(h+(1-h)(n\cdot a_i)^2\bigr).
+\]
+Thus $h\ne1$ and $n\cdot a_i=t s_i$ for a common $t>0$ and
+signs $s_i$. Since $t^2 s^{\mathsf T}G^{-1}s=1$, we have
+\[
+ t^2=\begin{cases}
+ (1+2c)/3&\text{if the signs agree},\\
+ (1-c)(1+2c)/(3+5c)&\text{otherwise}.
+ \end{cases}
+ \qquad h=\frac{\epsilon c-t^2}{1-t^2}.
+\]
+For $i\ne j$ the mean of $a_i\cdot b_j$ and $a_j\cdot b_i$ is
+$M=\epsilon(hc+(1-h)t^2s_i s_j)$. Substitution gives the following
+values, choosing an equal-sign pair for $\epsilon=1$ and an
+opposite-sign pair for mixed signs with $\epsilon=-1$.
+\[
+\begin{array}{cc|ccc}
+ \epsilon&\text{signs}&t^2&h&M\\ \hline
+ +1&\text{equal}&5/9&-1/2&2/3\\
+ +1&\text{mixed}&5/21&1/8&1/4\\
+ -1&\text{equal}&5/9&-2&\text{--}\\
+ -1&\text{mixed}&5/21&-3/4&2/3
+\end{array}
+\]
+Either $h<-1$ or $M>c$, except in the positive mixed case. By the rotation formula the squared
+half-difference of the two inner products is
+\[
+ (1-h^2)\det\operatorname{Gram}(n,a_i,a_j)
+ =(1-h^2)(1-c^2-2t^2+2ct^2)=9/16 .
+\]
+The larger inner product is $1/4+3/4=1$, again impossible.
+\end{proof}
+
+\subsubsection{Four points on a circle}\label{sec:circle}
+Let $A=\{a_0,a_1,a_2\}$ be the isolated unit triangle, centred
+at zero in a plane $U$. The other four points $B$ lie in $U^\perp$
+on a circle of squared radius $2/3$. Their contact graph is itself
+a four-vertex path. Each contact must join consecutive points,
+since each gap has angle at least $\theta=\arccos(1/4)$.
+In cyclic order starting after the long gap the points
+$b_0,\ldots,b_3$ therefore occur at angles $j\theta$.
+The noncontact squared distances for index differences two and
+three are $5/2$ and $9/4$, respectively.
+
+Each deleted point $z$ misses at least two points of $B$. Indeed,
+averaging over $A$ gives $|z|^2\ge2/3$. If $z$ touched three
+members of $B$, its projection onto their plane would be their
+circumcentre, giving $|z|^2=1/3$. The four points of $B$ have at
+most $4\cdot3-2\cdot3=6$ noncontacts with the three deleted
+points, so each deleted point misses exactly two of $B$ and
+one of $A$. The deleted points touch one another. No two missed
+points of $B$ can be adjacent in $H$, for their common neighbour
+$z$ would make the union in \eqref{eq:weight} of size at most
+five, forcing their squared distance to be at most two.
+Thus the two points of $B$ touched by $z$ have indices
+$\{0,1\},\{2,3\}$ or $\{0,3\}$.
+
+Suppose $z$ misses $a_k$ and touches $b_i,b_j$. Write $u=|z|^2$,
+$\gamma=\cos((i-j)\theta)$, and decompose $z=z_U+z_\perp$.
+The contact equations give
+\[
+ z_U=(2-3u)a_k,\qquad
+ z_\perp=\frac{3(u-1/3)}{4(1+\gamma)}(b_i+b_j),\qquad
+ u=\frac{(2-3u)^2}{3}+\frac{3(u-1/3)^2}{4(1+\gamma)} .
+\]
+For $\gamma=1/4,-11/16$ one root is $1/3$, which is too small.
+The other roots are $7/6,8/9$, respectively. Hence the only
+possibilities, for $0\le k\le2$, are
+\[
+ L_k=-\tfrac32 a_k+\tfrac12(b_0+b_1),\quad
+ R_k=-\tfrac32 a_k+\tfrac12(b_2+b_3),\quad
+ D_k=-\tfrac23 a_k+\tfrac43(b_0+b_3).
+\]
+For equal letters and distinct indices the squared distances are
+$9/4$ or $4/9$. For different letters use $a_k\cdot a_l=-1/6$
+when $k\ne l$ and $b_i\cdot b_j=(2/3)\cos((i-j)\theta)$.
+The resulting squared distances are
+\[
+\begin{array}{c|cc}
+ & k=l & k\ne l\\ \hline
+ L_k,R_l &25/16&61/16\\
+ L_k,D_l\ \text{or}\ R_k,D_l &5/3&8/3
+\end{array}
+\]
+None is one, so even two distinct deleted points cannot touch.
+This disposes of the four-vertex path and proves $f_4(10)=32$.

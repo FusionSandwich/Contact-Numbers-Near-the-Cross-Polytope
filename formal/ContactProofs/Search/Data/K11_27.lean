@@ -1,0 +1,25 @@
+/- SPDX-License-Identifier: LicenseRef-MITNC-1.0 -/
+import ContactProofs.Search.Data.S4
+import ContactProofs.Search.Data.S5
+
+namespace ContactProofs.Search
+
+nodes K11_27 "26 74 10 ee9 7 0 20e121845 7ff 382 99f 5 3 5a02a31440 78 8 dd6 7 0 2540198a4 5c 40 75d 7 0
+144b4a0e1 782 200 7da 7 0 292058cc2 6c 4 bb6 7 0 292011466 703 100 bba 7 0 14480a920 683 2 9db 7 0
+14413a920 74 20 3f6 7 0 c8b3a920 583 400 e3b 7 0 144a020e1 78 20 5fa 7 0 8ab3a540 383 1 e3b 7 0
+14404a0e1 7ff 582 99f 5 3 59c2931440 3c 8 5be 7 0 106b3a920 6c 20 5ee 7 0 c8b3a920 6c 40 6ed 7 0
+106b49d01 781 80 7d9 7 0 20e1590a2 3f 2 1bf 4 4 290625a920 7ff 4c 9cf 6 2 5982a49480 3e 2 3be 4 4
+290625a920 7ff 34 9af 6 2 5942a49860 7ff 68 99f 5 3 5906152440 7ff 701 e1f 5 3 5a40731441 7ff 2c
+9b7 5 3 59481524c0 7ff 78 99f 5 3 5906152440 3c 4 5be 7 0 144b3a920 7ff 64 9af 6 2 5882a49060 7ff
+6c 9cf 5 3 5984152480 7ff 681 e1f 5 3 5a80831441 7ff 54 9af 5 3 5944152460 3e 0 3be 4 4 290620a920
+7ff 5c 9cf 5 3 59861524a0 7ff 74 9af 5 3 5944152460 7ff 3c 9b7 5 3 59481524c0 7ff 38 99f 6 2
+5902a49840 7ff 70 99f 5 3 5906152440 7ff 58 99f 6 2 58c2a49440 7ff 1c 9b7 5 3 59481524c0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0"
+
+noncomputable def F11_27 : Bool :=
+  run₄ (nat_lit 5) (nat_lit 11) (nat_lit 34) (nat_lit 145) S12 S11 K11_27 (nat_lit 2236)
+
+set_option maxRecDepth 20000 in
+checked H11_27 : F11_27
+
+end ContactProofs.Search

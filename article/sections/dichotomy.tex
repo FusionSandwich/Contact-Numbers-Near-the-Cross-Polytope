@@ -1,0 +1,152 @@
+\section{When is the square root necessary?}\label{sec:dichotomy}
+
+\begin{theorem}\label{th:dichotomy}
+Suppose $d\ge8$ and a separated $2d+4$ point configuration
+contains $V_d$ and has $2d^2+2d+2+4\ind$ contacts. Unless $d$
+is an odd square, its contact framework is infinitesimally rigid.
+In particular, for $d\ge29$ the optimal
+global displacement exponent is one except in odd square
+dimensions, where it is $1/2$.
+\end{theorem}
+
+\begin{proof}
+Use the loss table and variables of Theorem~\ref{th:allsecond}.
+Fix the poles infinitesimally. If every addition is a cap or
+touches a cap with just one free position, all velocities vanish.
+
+\paragraph{Two free entries.}
+Consider the case $(0,0,1,2)$. Only the point with two free
+entries $b,c$ can move. Write $r=\sqrt{d+1}>3$ and
+$R=\sqrt{d-1+b^2+c^2}$. Its contact with a cap, normalized to
+have signs $(1,1)$ on these positions, gives
+\[
+ R-b-c=A-r,\qquad A\in\mathbb Z .
+\]
+Any second contact used below gives $R-\alpha b-\beta c=B-z$
+for constants specified by the other point. A nonzero velocity
+requires $(b/R,c/R)$ to lie on the line through $(1,1)$ and
+$(\alpha,\beta)$ whenever these are distinct, by differentiation.
+In particular another sign pair differing in just one entry
+is impossible. The opposite sign pair requires $b=c$.
+
+Use the one-free-entry point, whose free entry and radius are
+$v=(d/L-L)/2$, $q=(d/L+L)/2$ by \eqref{j3:hybrid}, measured
+relative to the chosen cap. Here $L=D-r$, $D=d+1-2\lfloor M_d\rfloor$
+and $r-1<L<r+1$. If its free position is elsewhere, identical
+sign pairs are excluded by the parity argument in
+Theorem~\ref{th:allsecond}. Thus they are opposite and $b=c$.
+Here $z=q\pm v$ is $L$ or $d/L$, and $B$ is an integer. Put
+$P=A-r$, $Q=B-z$. Then
+\[
+ 2R=P+Q,\quad 4b=Q-P,\qquad P^2+6PQ+Q^2=8(d-1).
+\]
+If $r$ is integral it is even, $L=r$, and $2R$ is integral or an
+integer plus $1/r$. This contradicts $0<2r-2R<1-1/r$.
+For irrational $r$ and $z=L$, $2R$ is integral. Then $b^2$
+is rational, impossible since $2b=R-A+r$ and $A>R$.
+For $z=d/L$ apply conjugation $r\mapsto-r$ in $\mathbb Q(r)$,
+denoting conjugates by primes. Then $L'>3r-1$,
+$0<z'<r/2$, and $P'=A+r>2r$, $Q'=B-z'>3r/2-7/2>r/3$ since
+$R>r-1/2$, $z>r-1$ and $|2b|<2$. These contradict the
+conjugated quadratic identity.
+
+If instead the free entry is at $b$, the pair is $(v,-1)$,
+since a second entry one would again force $c/R=1$.
+Now $Q=B-q$, $B\in\mathbb Z$, $P=A-r$ as before. Eliminate
+$c=(Q-P-(1-v)b)/2$ and $R=P+b+c$. A nonzero velocity must
+change $b$ to first order, so the quadratic
+\[
+ -(1-v)b^2+(Q+vP)b+PQ-(d-1)=0
+\]
+must have discriminant zero. Equivalently
+\[
+ (Q+(2-v)P)^2=4(1-v)(P^2+d-1).
+\]
+If $r$ is irrational then $3r-1<L'<3r+1$, $d/L'<r/2$,
+so $q'<2r$. We also have $-v'>4$. Indeed
+$-v'>(4r^2-3r+1)/(3r-1)>4$ for $r\ge\sqrt{12}$.
+For $d=9,10$ we have $D=6,7$ respectively, so $L'>d$ and
+$d/L'<1$. Since $B=R-vb+c+q>0$ and
+$P'>2r$, we have $Q'>-P'$. Conjugation therefore implies
+$(1-v')^2<5(1-v')$, impossible. For integral $r$ we have
+$v=-1/(2r)$, and the line condition gives
+$1+v=(2b-(1-v)c)/R<(3-v)/R$, impossible for $r\ge4$ since $(3-v)/R\le25/(8\sqrt{14})<7/8$.
+
+\paragraph{Four single free entries.}
+It suffices to exclude motion when $d$ is not an odd square.
+If the free position is common to all, the proof of
+Theorem~\ref{th:allsecond} already excludes motion except when
+all entries are zero. In that case $2\sqrt d$ is an integer
+of parity $d+1$ by contact, forcing an odd square.
+
+Otherwise all four speeds are nonzero by \eqref{eq:twoaxes}.
+Two entries sharing a position cannot have speeds of the same
+sign. Indeed, in their equations with any third point at a
+different position the signs on the third entry must then
+agree by differentiation. The equal-sign argument in
+Theorem~\ref{th:allsecond} makes the repeated entries equal and
+forces their common value to be zero already at first order.
+This again requires an odd square.
+
+Take three points at distinct free positions and orient those
+axes so all three speeds are positive. Put $X_i=R_i-b_i$,
+$Y_i=R_i+b_i$, $a_i=b_i'/R_i>0$ using any path with the
+given infinitesimal velocity. Each pair must have opposite
+signs in \eqref{eq:twoaxes}, since $X_i'=-a_iX_i$,
+$Y_i'=a_iY_i$. Direct the edge $i\to j$ if the equation reads
+$X_i+Y_j=d-2h_{ij}$. Then $a_iX_i=a_jY_j$.
+A transitive triangle $i\to j\to k$, $i\to k$ would force
+$X_j=Y_j=\sqrt d$ and $X_i=Y_k$. For the latter, $X_i-Y_k$ is an even integer
+of modulus below two by the other two integer sums. Subtraction gives
+$X_i-\sqrt d\in2\mathbb Z$, so $X_i=\sqrt d$ since the
+difference has modulus below two. Thus $d$ is an even square
+and $h=(d-2\sqrt d)/2$ is even on all three edges. The products
+of the ordinary signs in the three words would be pairwise
+opposite, since each pair has even ordinary disagreement and
+opposite signs at the two free positions. This is impossible.
+
+Four distinct positions always give a transitive triangle by
+taking a vertex with two outgoing edges. With three positions
+the two points sharing an axis have opposite speeds. Substituting
+one for the other in a triangle and reorienting their common
+axis reverses precisely the two edges incident to that point.
+One triangle is therefore transitive.
+
+Only two pairs of repeated positions remain. Number them $1,2$
+and $3,4$ with positive speeds at $1,3$, negative at $2,4$.
+Interchange the roles of the two pairs if necessary so that
+the equation at $1,3$ uses $X_1,Y_3$. Since each point has just
+one sign at the other axis, differentiation forces the four
+integer sums
+\[
+ K_{13}=X_1+Y_3,\quad K_{23}=X_2+X_3,\quad
+ K_{14}=Y_1+Y_4,\quad K_{24}=Y_2+X_4.
+\]
+Multiplying the derivative equalities in absolute value and
+cancelling the speeds gives
+$X_1X_3Y_2Y_4=Y_1Y_3X_2X_4$.
+Thus $b_1-b_2$ and $b_4-b_3$ have the same sign or are both
+zero, since $X_i/Y_i$ decreases strictly with $b_i$.
+
+The same-position equation on $1,2$ gives
+$(b_1/R_1-b_2)b_1'+(b_2/R_2-b_1)b_2'=0$.
+Opposite speeds imply $b_1,b_2$ have the same sign or are both
+zero, so $|b_1-b_2|<1$, and likewise $|b_4-b_3|<1$.
+Across the four mixed pairs the total number of disagreements
+on common ordinary axes is even, by counting signs on each
+axis. Hence
+\[
+ 2(b_1-b_2+b_4-b_3)=K_{14}+K_{23}-K_{13}-K_{24}
+ \in4\mathbb Z .
+\]
+Both differences must vanish. Comparing $K_{13}$ to $K_{23}$
+and $K_{14}$ then gives $2b_3,2b_1\in2\mathbb Z$, so all
+entries vanish, again requiring an odd square. This proves
+the first assertion. Apply Theorems~\ref{th:allsecond}
+and~\ref{th:rates} and Proposition~\ref{prop:square} for the
+global statement. For optimality in the rigid case dilate a maximizer
+by $\sqrt{1+\delta}$. Its old contacts are short. Since every pair
+now has distance at least $\sqrt{1+\delta}$, attaining even one
+unit contact requires a displacement of at least
+$(\sqrt{1+\delta}-1)/2$ at some vertex.
+\end{proof}
